@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Boya kovası gövdesi -->
+  <ellipse cx="100" cy="68" rx="52" ry="14" fill="#e8b84b" opacity="0.9"/>
+  <path d="M48 68 Q44 130 48 148 Q50 162 100 165 Q150 162 152 148 Q156 130 152 68 Z" fill="#F5C400"/>
+  <!-- Kova parlama -->
+  <path d="M56 78 Q54 120 56 140 Q58 150 72 154" stroke="rgba(255,255,255,0.35)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Kova alt elips -->
+  <ellipse cx="100" cy="148" rx="52" ry="14" fill="#d4a017" opacity="0.8"/>
+  <!-- Kova üst kenar koyu -->
+  <ellipse cx="100" cy="68" rx="52" ry="14" fill="none" stroke="#b8860b" stroke-width="2"/>
+  <!-- Kova gövde kenar -->
+  <path d="M48 68 Q44 130 48 148" fill="none" stroke="#b8860b" stroke-width="1.5"/>
+  <path d="M152 68 Q156 130 152 148" fill="none" stroke="#b8860b" stroke-width="1.5"/>
+
+  <!-- Kova kulpu -->
+  <path d="M66 62 Q66 40 100 38 Q134 40 134 62" fill="none" stroke="#8a6a00" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="66" cy="63" r="5" fill="#8a6a00"/>
+  <circle cx="134" cy="63" r="5" fill="#8a6a00"/>
+
+  <!-- Fırça sapı -->
+  <rect x="130" y="28" width="8" height="70" rx="4" fill="#c8a05a" transform="rotate(30, 134, 63)"/>
+  <!-- Fırça metal kelepçe -->
+  <rect x="129" y="72" width="10" height="12" rx="2" fill="#aaa" transform="rotate(30, 134, 63)"/>
+  <!-- Fırça kılları -->
+  <path d="M126 86 L122 110 Q124 116 130 114 Q136 116 138 110 L134 86 Z" fill="#333" transform="rotate(30, 130, 100)"/>
+  <!-- Fırçadan dökülen boya damlaları -->
+  <ellipse cx="158" cy="98" rx="5" ry="7" fill="#F5C400" opacity="0.8" transform="rotate(-15, 158, 98)"/>
+  <ellipse cx="166" cy="112" rx="4" ry="6" fill="#F5C400" opacity="0.6" transform="rotate(10, 166, 112)"/>
+  <circle cx="172" cy="122" r="3" fill="#F5C400" opacity="0.5"/>
+
+  <!-- Boya sıçraması sol -->
+  <circle cx="52" cy="155" r="5" fill="#F5C400" opacity="0.4"/>
+  <circle cx="44" cy="145" r="3" fill="#F5C400" opacity="0.3"/>
+  <!-- Boya sıçraması sağ -->
+  <circle cx="160" cy="150" r="4" fill="#F5C400" opacity="0.35"/>
+
+  <!-- Kova üzerindeki boya taşması -->
+  <path d="M85 65 Q82 85 80 95 Q82 98 86 96 Q88 92 90 72 Z" fill="#e8d060" opacity="0.7"/>
+  <path d="M108 65 Q110 80 115 92 Q118 96 122 93 Q120 89 116 72 Z" fill="#e8d060" opacity="0.6"/>
+</svg>

@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f1923">
+<title>PVC Çizim — Biga Tamir</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1923;--card:#1a2535;--card2:#212f42;--border:#2a3d56;
+  --accent:#3b82f6;--green:#10b981;--red:#ef4444;--orange:#f59e0b;
+  --cyan:#06b6d4;--purple:#8b5cf6;
+  --text:#e2e8f0;--muted:#64748b;--font:'Outfit',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;padding-bottom:80px}
+.header{background:linear-gradient(135deg,#1a2535,#0f1923);border-bottom:1px solid var(--border);padding:10px 16px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:12px}
+.back-btn{background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:10px;padding:7px 13px;color:var(--muted);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.header-title{font-size:16px;font-weight:900}
+.header-sub{font-size:10px;color:var(--muted)}
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:53px;z-index:99}
+.tab{flex:1;padding:11px 4px;text-align:center;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;text-transform:uppercase;letter-spacing:.5px;font-family:var(--font)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.page{display:none;padding:12px}.page.active{display:block}
+/* ACCORDION */
+.acc{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;cursor:pointer;user-select:none}
+.acc-head-left{display:flex;align-items:center;gap:10px}
+.acc-ico{font-size:18px;width:28px;text-align:center}
+.acc-lbl{font-size:13px;font-weight:800}
+.acc-val{font-size:11px;color:var(--cyan);font-weight:600;margin-top:2px}
+.acc-arrow{color:var(--muted);font-size:14px;transition:transform .2s}
+.acc.open .acc-arrow{transform:rotate(180deg)}
+.acc-body{display:none;padding:0 14px 14px;border-top:1px solid var(--border)}
+.acc.open .acc-body{display:block}
+/* FORM */
+input,select{width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:10px;padding:10px 13px;color:var(--text);font-size:14px;font-family:var(--font);outline:none;-webkit-appearance:none;margin-top:4px}
+input:focus,select:focus{border-color:var(--accent)}
+.lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-weight:700;display:block;margin-top:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* PILL */
+.pill-group{display:flex;background:var(--card2);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:8px}
+.pill-btn{flex:1;padding:9px 4px;text-align:center;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;border:none;background:none;font-family:var(--font);transition:all .15s}
+.pill-btn.active{background:var(--accent);color:#fff}
+/* KANAT */
+.kanat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.kanat-btn{background:var(--card2);border:1.5px solid var(--border);border-radius:8px;padding:8px 4px;cursor:pointer;text-align:center;font-size:10px;font-weight:700;color:var(--muted);transition:all .15s}
+.kanat-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.1)}
+.kanat-btn svg{display:block;margin:0 auto 4px}
+/* BOLME */
+.bolme-item{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:8px}
+.bolme-no{font-size:10px;font-weight:800;color:var(--accent);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+/* SAYAÇ */
+.sayac{display:flex;align-items:center;gap:10px;margin-top:8px}
+.sayac-btn{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--border);background:var(--card2);color:var(--text);font-size:22px;font-weight:700;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.sayac-val{flex:1;background:var(--card2);border:1.5px solid var(--accent);border-radius:10px;height:42px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--accent)}
+/* ÇİZİM */
+.cizim-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px}
+.cizim-wrap>div{display:block;margin:0 auto;max-width:100%}
+/* TOGGLE SWITCH */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-lbl{font-size:13px;font-weight:600}
+.toggle-sub{font-size:10px;color:var(--muted);margin-top:2px}
+.toggle{position:relative;width:44px;height:24px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:var(--card2);border:1.5px solid var(--border);border-radius:24px;cursor:pointer;transition:.2s}
+.toggle-slider:before{content:'';position:absolute;width:16px;height:16px;left:3px;top:50%;transform:translateY(-50%);background:var(--muted);border-radius:50%;transition:.2s}
+.toggle input:checked + .toggle-slider{background:rgba(59,130,246,.2);border-color:var(--accent)}
+.toggle input:checked + .toggle-slider:before{background:var(--accent);left:21px}
+/* SEPETTEKİ ÜRÜNLER */
+.urun-kart{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px;border-left:4px solid var(--accent)}
+.urun-kart-ust{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.urun-kart-adi{font-size:14px;font-weight:800}
+.urun-kart-fiyat{font-size:14px;font-weight:900;color:var(--green)}
+.urun-kart-detay{font-size:11px;color:var(--muted);line-height:1.6}
+.urun-kart-sil{background:rgba(239,68,68,.12);border:none;border-radius:8px;color:var(--red);font-size:11px;font-weight:700;padding:4px 10px;cursor:pointer;margin-top:6px}
+/* ÖZET */
+.ozet-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.ozet-row:last-child{border-bottom:none}
+.ozet-lbl{font-size:12px;color:var(--muted)}
+.ozet-val{font-size:12px;font-weight:700}
+.toplam-kutu{background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(6,182,212,.1));border:1px solid rgba(16,185,129,.3);border-radius:14px;padding:16px;text-align:center;margin-top:12px}
+.toplam-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.toplam-tutar{font-size:30px;font-weight:900;color:var(--green)}
+/* EK HİZMET */
+.ek-hizmet-kart{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:11px 13px;margin-top:8px;display:flex;align-items:center;justify-content:space-between}
+.ek-hizmet-sil{background:none;border:none;color:var(--red);font-size:16px;cursor:pointer;padding:4px}
+/* BUTON */
+.btn{border:none;border-radius:10px;padding:12px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);transition:opacity .15s;width:100%;margin-top:8px}
+.btn:active{opacity:.8}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
+.btn-orange{background:var(--orange);color:#000}
+.btn-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.chip{background:var(--card2);border-radius:6px;padding:2px 7px;font-size:10px;font-weight:700;display:inline-block;margin:2px 1px 0 0}
+.chip.b{color:var(--accent)}.chip.g{color:var(--green)}.chip.p{color:var(--purple)}.chip.o{color:var(--orange)}
+.empty{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px}
+.ekle-banner{background:linear-gradient(135deg,rgba(59,130,246,.15),rgba(6,182,212,.1));border:1px solid rgba(59,130,246,.3);border-radius:12px;padding:13px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.ekle-banner-sol{font-size:12px;color:var(--muted)}
+.ekle-banner-sol strong{display:block;font-size:14px;color:var(--text);margin-bottom:2px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(3,8,18,.78);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:500}
+.modal.show{display:flex}
+.modal-sheet{width:min(760px,100%);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#182334,#101925);border:1px solid var(--border);border-top-left-radius:18px;border-top-right-radius:18px;padding:16px 14px 20px;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-title{font-size:15px;font-weight:900}
+.modal-close{background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer}
+.detay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.detay-kart{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.detay-kart h4{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.detay-kart p{font-size:12px;line-height:1.6;margin-bottom:4px}
+.detay-table{width:100%;border-collapse:collapse;margin-top:8px}
+.detay-table th,.detay-table td{padding:8px 10px;border-bottom:1px solid var(--border);font-size:11px;text-align:left;vertical-align:top}
+.detay-table th{color:#fff;background:rgba(59,130,246,.14);font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+.detay-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+@media(max-width:560px){.detay-grid{grid-template-columns:1fr}.modal-sheet{padding-bottom:28px}}
+/* ── TAKVİM ── */
+.takvim-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;align-items:flex-end;justify-content:center}
+.takvim-overlay.ac{display:flex}
+.takvim-kutu{background:#1a2535;border:1px solid var(--border);border-radius:20px 20px 0 0;padding:20px 16px 32px;width:100%;max-width:420px}
+.takvim-ust{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.takvim-ay-adi{font-size:15px;font-weight:800}
+.takvim-nav{background:rgba(255,255,255,.08);border:none;border-radius:9px;padding:7px 13px;color:var(--text);font-size:16px;cursor:pointer}
+.takvim-gunler-baslik{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.takvim-gunler{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.takvim-gun{text-align:center;padding:9px 2px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--text)}
+.takvim-gun:hover{background:rgba(59,130,246,.2)}
+.takvim-gun.bugün{border:1.5px solid var(--accent);color:var(--accent)}
+.takvim-gun.secili{background:var(--accent);color:#fff;font-weight:800}
+.takvim-gun.bos{visibility:hidden}
+.takvim-gun.pasif{color:var(--muted);opacity:.4}
+.takvim-input-wrap{position:relative;margin-top:4px}
+.takvim-input-wrap input{padding-right:38px;cursor:pointer}
+.takvim-input-wrap .takvim-ikon{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}
+.takvim-temizle{background:none;border:1px solid var(--border);border-radius:9px;padding:8px 16px;color:var(--muted);font-size:13px;cursor:pointer;width:100%;margin-top:12px;font-family:var(--font)}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="back-btn" href="index.html">← Geri</a>
+  <div><div class="header-title">PVC Çizim</div><div class="header-sub">Doğrama tasarım & teklif</div></div>
+</div>
+<div class="tabs">
+  <div class="tab active" onclick="goster('cizim')">✏️ Çizim</div>
+  <div class="tab" onclick="goster('teklif')">🛒 Teklif <span id="sepetSayiBadge" style="display:none;background:var(--accent);color:#fff;border-radius:10px;padding:1px 6px;font-size:9px;margin-left:3px">0</span></div>
+  <div class="tab" onclick="goster('tekliflerim')">🧾 Tekliflerim</div>
+</div>
+
+<!-- ===== ÇİZİM ===== -->
+<div class="page active" id="page-cizim">
+
+  <!-- Sepete ekle banner -->
+  <div class="ekle-banner" id="ekleBanner" style="display:none">
+    <div class="ekle-banner-sol">
+      <strong id="ekleUrunAdi">—</strong>
+      <span id="ekleUrunDetay">—</span>
+    </div>
+    <button class="btn btn-primary" style="width:auto;margin:0;padding:9px 16px;font-size:12px" onclick="sepeteEkle()">+ Ekle</button>
+  </div>
+
+  <!-- ÜRÜN TİPİ -->
+  <div class="acc open" id="acc-urun">
+    <div class="acc-head" onclick="toggleAcc('acc-urun')">
+      <div class="acc-head-left"><span class="acc-ico">🏠</span><div><div class="acc-lbl">Ürün Tipi</div><div class="acc-val" id="lbl-urun">Pencere</div></div></div>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <div class="pill-group" style="margin-top:0">
+        <button class="pill-btn active" onclick="urunSec(this,'pencere')">🪟 Pencere</button>
+        <button class="pill-btn" onclick="urunSec(this,'kapi')">🚪 Kapı</button>
+        <button class="pill-btn" onclick="urunSec(this,'camkapi')">🏗️ Cam Kapı</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÖLÇÜLER -->
+  <div class="acc open" id="acc-olcu">
+    <div class="acc-head" onclick="toggleAcc('acc-olcu')">
+      <div class="acc-head-left"><span class="acc-ico">📐</span><div><div class="acc-lbl">Kasa Ölçüleri</div><div class="acc-val" id="lbl-olcu">120 × 120 cm</div></div></div>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <div class="row2" style="margin-top:4px">
+        <div><label class="lbl">Genişlik (cm)</label><input type="number" id="genislik" value="120" min="20" max="500" oninput="stateGuncelle()"></div>
+        <div><label class="lbl">Yükseklik (cm)</label><input type="number" id="yukseklik" value="120" min="20" max="300" oninput="stateGuncelle()"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BÖLME -->
+  <div class="acc open" id="acc-bolme">
+    <div class="acc-head" onclick="toggleAcc('acc-bolme')">
+      <div class="acc-head-left"><span class="acc-ico">⊞</span><div><div class="acc-lbl">Bölme & Dikmeler</div><div class="acc-val" id="lbl-bolme">Bölmesiz</div></div></div>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <label class="lbl">Dikey Dikme Sayısı (0–10)</label>
+      <div class="sayac">
+        <button class="sayac-btn" onclick="dikmeAyarla(-1)">−</button>
+        <div class="sayac-val" id="dikmeGoster">0</div>
+        <button class="sayac-btn" onclick="dikmeAyarla(+1)">+</button>
+      </div>
+      <div style="text-align:center;font-size:10px;color:var(--muted);margin-top:5px" id="dikmeAciklama">Bölmesiz (tek parça)</div>
+
+      <label class="lbl">Yatay Dikme</label>
+      <div class="pill-group">
+        <button class="pill-btn active" onclick="yatayDikmeSec(this,0)">Yok</button>
+        <button class="pill-btn" onclick="yatayDikmeSec(this,1)">1 tane</button>
+        <button class="pill-btn" onclick="yatayDikmeSec(this,2)">2 tane</button>
+      </div>
+      <div id="yatayYWrap" style="display:none">
+        <label class="lbl">1. Yatay Dikme — Alttan (cm)</label>
+        <input type="number" id="yatayY1" value="80" min="10" oninput="stateGuncelle()">
+        <div id="yatayY2Wrap" style="display:none">
+          <label class="lbl">2. Yatay Dikme — Alttan (cm)</label>
+          <input type="number" id="yatayY2" value="120" min="10" oninput="stateGuncelle()">
+        </div>
+      </div>
+      <div id="bolmeListesi"></div>
+    </div>
+  </div>
+
+  <!-- ÇİZİM -->
+  <div class="cizim-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-size:11px;font-weight:900;color:var(--accent);letter-spacing:1px;text-transform:uppercase">📐 Teknik Çizim</span>
+      <span id="camOzet" style="font-size:10px;color:var(--muted)"></span>
+    </div>
+    <div id="cizimSvgWrap" style="width:100%;max-width:340px;margin:0 auto;background:#ffffff;border-radius:8px;border:1px solid #dde3ec;overflow:hidden"></div>
+  </div>
+
+  <!-- CAM -->
+  <div class="acc" id="acc-cam">
+    <div class="acc-head" onclick="toggleAcc('acc-cam')">
+      <div class="acc-head-left"><span class="acc-ico">🪟</span><div><div class="acc-lbl">Cam Tipi</div><div class="acc-val" id="lbl-cam">Isıcam · Şeffaf</div></div></div>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <label class="lbl">Yapı</label>
+      <div class="pill-group">
+        <button class="pill-btn" onclick="camYapiSec(this,'tek')">Tek Cam</button>
+        <button class="pill-btn active" onclick="camYapiSec(this,'isicam')">Isıcam</button>
+      </div>
+      <label class="lbl">Görünüm</label>
+      <div class="pill-group">
+        <button class="pill-btn active" onclick="camRenkSec(this,'seffaf')">Şeffaf</button>
+        <button class="pill-btn" onclick="camRenkSec(this,'fume')">Füme</button>
+        <button class="pill-btn" onclick="camRenkSec(this,'buzlu')">Buzlu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFİL RENGİ -->
+  <div class="acc" id="acc-renk">
+    <div class="acc-head" onclick="toggleAcc('acc-renk')">
+      <div class="acc-head-left"><span class="acc-ico">🎨</span><div><div class="acc-lbl">Profil Rengi</div><div class="acc-val" id="lbl-renk">Beyaz</div></div></div>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <div class="pill-group">
+        <button class="pill-btn active" onclick="renkSec(this,'beyaz')">⬜ Beyaz</button>
+        <button class="pill-btn" onclick="renkSec(this,'antrasit')">◼ Antrasit</button>
+        <button class="pill-btn" onclick="renkSec(this,'ahsap')">🟫 Ahşap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EKSTRALAR -->
+  <div class="acc" id="acc-ekstra">
+    <div class="acc-head" onclick="toggleAcc('acc-ekstra')">
+      <div class="acc-head-left"><span class="acc-ico">⚙️</span><div><div class="acc-lbl">Ekstralar</div><div class="acc-val" id="lbl-ekstra">Seçilmedi</div></div></div>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <div class="toggle-row">
+        <div><div class="toggle-lbl">🌬️ Menfez</div><div class="toggle-sub">Hava sirkülasyon deliği</div></div>
+        <label class="toggle"><input type="checkbox" id="tog-menfez" onchange="ekstraGuncelle()"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><div class="toggle-lbl">🔥 Kombi Deliği</div><div class="toggle-sub">Boru geçiş deliği</div></div>
+        <label class="toggle"><input type="checkbox" id="tog-kombi" onchange="ekstraGuncelle()"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><div class="toggle-lbl">🦟 Sineklik</div><div class="toggle-sub">Sürgülü sineklik dahil</div></div>
+        <label class="toggle"><input type="checkbox" id="tog-sineklik" onchange="ekstraGuncelle()"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><div class="toggle-lbl">🔒 Gizli Kilit</div><div class="toggle-sub">Çok noktalı kilit sistemi</div></div>
+        <label class="toggle"><input type="checkbox" id="tog-kilit" onchange="ekstraGuncelle()"><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ADET + EKLE -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="flex:1">
+        <label class="lbl" style="margin-top:0">Adet</label>
+        <div class="sayac" style="margin-top:6px">
+          <button class="sayac-btn" onclick="adetAyarla(-1)">−</button>
+          <div class="sayac-val" id="adetGoster">1</div>
+          <button class="sayac-btn" onclick="adetAyarla(+1)">+</button>
+        </div>
+      </div>
+      <div style="flex:2">
+        <label class="lbl" style="margin-top:0">Birim Fiyat (₺/m²)</label>
+        <input type="number" id="birimFiyat" value="2800" oninput="bannerGuncelle()" onblur="pvcFiyatKaydet()" style="margin-top:6px">
+      </div>
+    </div>
+    <button class="btn btn-green" style="margin-top:12px" onclick="sepeteEkle()">✅ Sepete Ekle</button>
+  </div>
+
+</div>
+
+
+<!-- ===== TEKLİF ===== -->
+<div class="page" id="page-teklif">
+
+  <!-- Müşteri -->
+  <div class="acc open">
+    <div class="acc-head"><div class="acc-head-left"><span class="acc-ico">👤</span><div class="acc-lbl">Müşteri</div></div></div>
+    <div class="acc-body" style="display:block">
+      <input type="hidden" id="musteriDbId">
+      <label class="lbl">Ad Soyad</label>
+      <input type="text" id="musteriAdi" placeholder="Müşteri adı" oninput="pvcMusteriOneri(this.value)" autocomplete="off">
+      <div id="pvcMusteriOneriL" style="display:none;background:var(--card2);border:1px solid var(--border);border-radius:8px;margin-top:-6px;margin-bottom:8px;overflow:hidden;z-index:50;position:relative"></div>
+      <label class="lbl">Telefon</label><input type="tel" id="musteriTel" placeholder="0555 000 00 00">
+      <label class="lbl">Tarih</label>
+      <div class="takvim-input-wrap">
+        <input type="text" id="pvcTarih" placeholder="Tarih seçin" readonly onclick="takvimiAc('pvcTarih')" style="cursor:pointer">
+        <span class="takvim-ikon">📅</span>
+      </div>
+      <label class="lbl">Adres / Not</label><input type="text" id="musteriNot" placeholder="Adres veya not...">
+    </div>
+  </div>
+
+  <!-- Sepet -->
+  <div class="acc open">
+    <div class="acc-head"><div class="acc-head-left"><span class="acc-ico">🛒</span><div><div class="acc-lbl">Seçilen Ürünler</div><div class="acc-val" id="lbl-sepet">Boş</div></div></div></div>
+    <div class="acc-body" style="display:block">
+      <div id="sepetListesi"><div class="empty" style="padding:20px">Henüz ürün eklenmedi<br><small>Çizim sekmesinden ürün ekleyin</small></div></div>
+      <button class="btn btn-ghost" onclick="goster('cizim')" style="margin-top:4px">+ Yeni Ürün Çiz</button>
+    </div>
+  </div>
+
+  <!-- Ek Hizmetler -->
+  <div class="acc" id="acc-ekhizmet">
+    <div class="acc-head" onclick="toggleAcc('acc-ekhizmet')">
+      <div class="acc-head-left"><span class="acc-ico">🔧</span><div><div class="acc-lbl">Ek Hizmetler</div><div class="acc-val" id="lbl-ekhizmet">Eklenmedi</div></div></div>
+      <span class="acc-arrow">▾</span>
+    </div>
+    <div class="acc-body">
+      <label class="lbl">Hizmet Adı</label>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <input type="text" id="ekHizmetAdi" placeholder="Örn: Söküm & Montaj" style="margin-top:0">
+        <input type="number" id="ekHizmetFiyat" placeholder="₺" style="margin-top:0;width:100px">
+        <button class="btn btn-primary" style="width:auto;margin:0;padding:0 14px;font-size:12px" onclick="ekHizmetEkle()">+</button>
+      </div>
+      <!-- Hazır şablonlar (dinamik) -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;margin-bottom:6px">
+        <span style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-weight:700">Hazır Şablonlar</span>
+        <button onclick="hizmetAyarlariAc()" style="background:none;border:1px solid var(--border);border-radius:7px;padding:3px 9px;font-size:10px;color:var(--muted);cursor:pointer;font-weight:700">⚙️ Düzenle</button>
+      </div>
+      <div id="hizmetSablonBtnler" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      <div id="ekHizmetListesi"></div>
+    </div>
+  </div>
+
+  <!-- Toplam -->
+  <div class="acc open">
+    <div class="acc-head"><div class="acc-head-left"><span class="acc-ico">💰</span><div class="acc-lbl">Özet & Toplam</div></div></div>
+    <div class="acc-body" style="display:block">
+      <div id="teklifOzet"></div>
+      <div class="toplam-kutu">
+        <div class="toplam-lbl">GENEL TOPLAM</div>
+        <div class="toplam-tutar" id="genelToplam">0 ₺</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:4px" id="toplamDetay"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-green" onclick="siparisKaydet()">💾 Teklifi Kaydet & İş Takibe Gönder</button>
+</div>
+
+
+<!-- ===== TEKLİFLERİM (Supabase) ===== -->
+<div class="page" id="page-tekliflerim">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div style="font-size:14px;font-weight:700">Kaydedilen PVC Teklifleri</div>
+    <button class="btn btn-ghost" style="width:auto;padding:7px 14px;font-size:11px;margin-top:0" onclick="pvcTeklifleriYenile()">🔄 Yenile</button>
+  </div>
+  <div id="pvcTeklifListesi"><div style="text-align:center;padding:30px;color:var(--muted)">⏳ Yükleniyor...</div></div>
+</div>
+
+<!-- Teklif Detay Modal -->
+<div id="pvcTeklifDetayModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;overflow-y:auto">
+  <div style="background:var(--card2,#1a2332);border-radius:16px;margin:16px;padding:18px;position:relative;z-index:2;pointer-events:auto">
+    <button onclick="document.getElementById('pvcTeklifDetayModal').style.display='none'" style="position:absolute;top:12px;right:12px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>
+    <div id="pvcTeklifDetayIcerik"></div>
+  </div>
+</div>
+
+<!-- PVC Randevu Tarih Modal -->
+<div id="pvcRandevuModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:300;display:none;align-items:center;justify-content:center">
+  <div style="background:var(--card2,#1a2332);border-radius:16px;margin:16px;padding:20px;width:100%;max-width:320px;position:relative">
+    <button onclick="document.getElementById('pvcRandevuModal').style.display='none'" style="position:absolute;top:12px;right:12px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">&#x2715;</button>
+    <div style="font-size:16px;font-weight:800;margin-bottom:16px">&#128197; Randevu Tarihi</div>
+    <label style="font-size:11px;color:var(--muted);font-weight:700;display:block;margin-bottom:6px">Randevu günü seçin</label>
+    <input type="date" id="pvcRandevuTarihInp" style="width:100%;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:16px;box-sizing:border-box">
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button onclick="document.getElementById('pvcRandevuModal').style.display='none'" style="flex:1;padding:11px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:9px;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer">İptal</button>
+      <button onclick="pvcRandevuOnayla()" style="flex:2;padding:11px;background:rgba(245,158,11,.9);border:none;border-radius:9px;color:#111;font-size:13px;font-weight:800;cursor:pointer">&#9989; Randevu Oluştur</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hizmet Şablonları Ayar Modalı -->
+<div id="hizmetAyarModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;overflow-y:auto">
+  <div style="background:#0f1923;border:1px solid var(--border);border-radius:16px;margin:16px;padding:18px;position:relative">
+    <button onclick="document.getElementById('hizmetAyarModal').style.display='none'" style="position:absolute;top:12px;right:12px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>
+    <div style="font-size:15px;font-weight:900;margin-bottom:4px">⚙️ Ek Hizmet Şablonları</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:14px">Şablon fiyatlarını buradan düzenleyin. Değişiklikler cihazınızda kaydedilir.</div>
+    <div id="hizmetAyarListesi"></div>
+    <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:14px">
+      <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:8px">YENİ ŞABLON EKLE</div>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="yeniSablonAdi" placeholder="Hizmet adı" style="margin-top:0;flex:1">
+        <input type="number" id="yeniSablonFiyat" placeholder="₺" style="margin-top:0;width:90px">
+        <button class="btn btn-primary" style="width:auto;margin:0;padding:0 14px;font-size:12px" onclick="yeniSablonEkle()">+</button>
+      </div>
+    </div>
+    <button onclick="document.getElementById('hizmetAyarModal').style.display='none'" class="btn btn-primary" style="margin-top:14px">✅ Tamam</button>
+  </div>
+</div>
+
+<div class="modal" id="siparisDetayModal" onclick="if(event.target===this)kapatSiparisDetay()">
+  <div class="modal-sheet" style="pointer-events:auto">
+    <div class="modal-head">
+      <div class="modal-title">PVC Teklif Detayı</div>
+      <button class="modal-close" onclick="kapatSiparisDetay()">Kapat</button>
+    </div>
+    <div id="siparisDetayIcerik"></div>
+  </div>
+</div>
+
+<!-- TAKVİM MODALI -->
+<div class="takvim-overlay" id="takvimiOverlay" onclick="if(event.target===this)takvimiKapat()">
+  <div class="takvim-kutu">
+    <div class="takvim-ust">
+      <button class="takvim-nav" onclick="takvimiGezin(-1)">‹</button>
+      <div class="takvim-ay-adi" id="takvimiAyAdi"></div>
+      <button class="takvim-nav" onclick="takvimiGezin(1)">›</button>
+    </div>
+    <div class="takvim-gunler-baslik">
+      <div>Pzt</div><div>Sal</div><div>Çar</div><div>Per</div><div>Cum</div><div>Cmt</div><div>Paz</div>
+    </div>
+    <div class="takvim-gunler" id="takvimiGunler"></div>
+    <button class="takvim-temizle" onclick="takvimiTemizle()">Temizle</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+// ===== TAKVİM =====
+const TR_AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+let _takvimiHedefId = null;
+let _takvimiYil, _takvimiAy;
+
+function takvimiAc(inputId){
+  _takvimiHedefId = inputId;
+  const bugun = new Date();
+  const mevcut = document.getElementById(inputId).value;
+  if(mevcut){
+    const p = mevcut.split('.');
+    if(p.length===3){ _takvimiAy=parseInt(p[1])-1; _takvimiYil=parseInt(p[2]); }
+    else { _takvimiAy=bugun.getMonth(); _takvimiYil=bugun.getFullYear(); }
+  } else {
+    _takvimiAy=bugun.getMonth(); _takvimiYil=bugun.getFullYear();
+  }
+  takvimiCiz();
+  document.getElementById('takvimiOverlay').classList.add('ac');
+}
+function takvimiKapat(){ document.getElementById('takvimiOverlay').classList.remove('ac'); }
+function takvimiGezin(yon){
+  _takvimiAy+=yon;
+  if(_takvimiAy>11){_takvimiAy=0;_takvimiYil++;}
+  if(_takvimiAy<0){_takvimiAy=11;_takvimiYil--;}
+  takvimiCiz();
+}
+function takvimiCiz(){
+  document.getElementById('takvimiAyAdi').textContent=TR_AYLAR[_takvimiAy]+' '+_takvimiYil;
+  const ilkGun=new Date(_takvimiYil,_takvimiAy,1).getDay();
+  const bosluk=(ilkGun+6)%7; // Pazartesi başlangıç
+  const sonGun=new Date(_takvimiYil,_takvimiAy+1,0).getDate();
+  const bugun=new Date();
+  const mevcutDeger=_takvimiHedefId?document.getElementById(_takvimiHedefId).value:'';
+  let html='';
+  for(let i=0;i<bosluk;i++) html+='<button class="takvim-gun bos"></button>';
+  for(let g=1;g<=sonGun;g++){
+    const tarihStr=String(g).padStart(2,'0')+'.'+String(_takvimiAy+1).padStart(2,'0')+'.'+_takvimiYil;
+    const bugünMu=g===bugun.getDate()&&_takvimiAy===bugun.getMonth()&&_takvimiYil===bugun.getFullYear();
+    const seciliMu=tarihStr===mevcutDeger;
+    html+=`<button class="takvim-gun${bugünMu?' bugün':''}${seciliMu?' secili':''}" onclick="takvimiSec('${tarihStr}')">${g}</button>`;
+  }
+  document.getElementById('takvimiGunler').innerHTML=html;
+}
+function takvimiSec(tarihStr){
+  if(_takvimiHedefId) document.getElementById(_takvimiHedefId).value=tarihStr;
+  takvimiKapat();
+}
+function takvimiTemizle(){
+  if(_takvimiHedefId) document.getElementById(_takvimiHedefId).value='';
+  takvimiKapat();
+}
+</script>
+<script>
+const S = {
+  urun:'pencere', genislik:120, yukseklik:120,
+  dikme:0, yDikme:0, yY1:80, yY2:120,
+  camYapi:'isicam', camRenk:'seffaf', profil:'beyaz',
+  bolmeler:[],
+  ekstralar:{menfez:false,kombi:false,sineklik:false,kilit:false},
+  adet:1
+};
+
+// Sepet (birden fazla ürün)
+let sepet = [];
+let ekHizmetler = [];
+
+// ===== ACCORDION =====
+function toggleAcc(id){document.getElementById(id).classList.toggle('open');}
+function pillAktif(btn){btn.closest('.pill-group').querySelectorAll('.pill-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+
+// ===== SEÇİCİLER =====
+function urunSec(btn,val){pillAktif(btn);S.urun=val;document.getElementById('lbl-urun').textContent={pencere:'Pencere',kapi:'Kapı',camkapi:'Cam Kapı'}[val];bannerGuncelle();ciz();}
+
+function stateGuncelle(){
+  S.genislik=parseFloat(document.getElementById('genislik').value)||120;
+  S.yukseklik=parseFloat(document.getElementById('yukseklik').value)||120;
+  S.yY1=parseFloat(document.getElementById('yatayY1').value)||80;
+  const y2=document.getElementById('yatayY2');if(y2)S.yY2=parseFloat(y2.value)||120;
+  document.getElementById('lbl-olcu').textContent=S.genislik+' × '+S.yukseklik+' cm';
+  bannerGuncelle();ciz();
+}
+
+function dikmeAyarla(d){
+  S.dikme=Math.max(0,Math.min(10,S.dikme+d));
+  document.getElementById('dikmeGoster').textContent=S.dikme;
+  const a=['Bölmesiz','1 dikme → 2 parça','2 dikme → 3 parça','3 dikme → 4 parça','4 dikme → 5 parça','5 dikme → 6 parça','6 dikme → 7 parça','7 dikme → 8 parça','8 dikme → 9 parça','9 dikme → 10 parça','10 dikme → 11 parça'];
+  document.getElementById('dikmeAciklama').textContent=a[S.dikme];
+  bolmeleriGuncelle();document.getElementById('lbl-bolme').textContent=bolmeLbl();ciz();
+}
+
+function yatayDikmeSec(btn,adet){
+  pillAktif(btn);S.yDikme=adet;
+  document.getElementById('yatayYWrap').style.display=adet>0?'block':'none';
+  document.getElementById('yatayY2Wrap').style.display=adet>=2?'block':'none';
+  bolmeleriGuncelle();ciz();
+}
+
+function camYapiSec(btn,val){pillAktif(btn);S.camYapi=val;camLbl();ciz();}
+function camRenkSec(btn,val){pillAktif(btn);S.camRenk=val;camLbl();ciz();}
+function camLbl(){document.getElementById('lbl-cam').textContent={tek:'Tek Cam',isicam:'Isıcam'}[S.camYapi]+' · '+{seffaf:'Şeffaf',fume:'Füme',buzlu:'Buzlu'}[S.camRenk];}
+function renkSec(btn,val){pillAktif(btn);S.profil=val;document.getElementById('lbl-renk').textContent={beyaz:'Beyaz',antrasit:'Antrasit',ahsap:'Ahşap'}[val];ciz();}
+
+function ekstraGuncelle(){
+  S.ekstralar.menfez=document.getElementById('tog-menfez').checked;
+  S.ekstralar.kombi=document.getElementById('tog-kombi').checked;
+  S.ekstralar.sineklik=document.getElementById('tog-sineklik').checked;
+  S.ekstralar.kilit=document.getElementById('tog-kilit').checked;
+  const aktif=Object.entries(S.ekstralar).filter(([k,v])=>v).map(([k])=>({menfez:'Menfez',kombi:'Kombi',sineklik:'Sineklik',kilit:'Kilit'}[k]));
+  document.getElementById('lbl-ekstra').textContent=aktif.length?aktif.join(', '):'Seçilmedi';
+  ciz();
+}
+
+function adetAyarla(d){
+  S.adet=Math.max(1,Math.min(99,S.adet+d));
+  document.getElementById('adetGoster').textContent=S.adet;
+  bannerGuncelle();
+}
+
+// ===== BÖLME SİSTEMİ =====
+function bolmeLbl(){if(!S.dikme&&!S.yDikme)return'Bölmesiz';return(S.dikme+1)+'D × '+(S.yDikme+1)+'Y = '+((S.dikme+1)*(S.yDikme+1))+' bölme';}
+
+const KANATLAR=[
+  {id:'sabit',lbl:'Sabit'},
+  {id:'sol',lbl:'← Sol'},
+  {id:'sag',lbl:'Sağ →'},
+  {id:'vasistas',lbl:'Vasistas'},
+  {id:'sol-vas',lbl:'← +Vas'},
+  {id:'sag-vas',lbl:'→ +Vas'},
+  {id:'lambiri',lbl:'Lambiri'},
+];
+
+function bolmeleriGuncelle(){
+  const top=(S.dikme+1)*(S.yDikme+1);
+  while(S.bolmeler.length<top)S.bolmeler.push({kanat:'sabit'});
+  S.bolmeler=S.bolmeler.slice(0,top);
+  bolmeRender();
+}
+
+function bolmeRender(){
+  const dikey=S.dikme+1,yatay=S.yDikme+1;
+  const wrap=document.getElementById('bolmeListesi');
+  if(!S.bolmeler.length){wrap.innerHTML='';return;}
+  let html='';
+  // Kapı/cam kapı için "Tümüne Uygula" kısayol butonları
+  if(S.urun==='kapi'||S.urun==='camkapi'){
+    html+=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;padding:10px;background:rgba(59,130,246,.08);border-radius:10px;border:1px solid rgba(59,130,246,.2)">
+      <div style="grid-column:1/-1;font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">🚪 Tümüne Uygula</div>
+      <button type="button" onclick="tumunuKanat('sol')" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:7px 4px;color:#60a5fa;font-size:11px;font-weight:700;cursor:pointer">← Sol</button>
+      <button type="button" onclick="tumunuKanat('sag')" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);border-radius:8px;padding:7px 4px;color:#60a5fa;font-size:11px;font-weight:700;cursor:pointer">Sağ →</button>
+      <button type="button" onclick="tumunuKanat('sabit')" style="background:rgba(100,116,139,.15);border:1px solid rgba(100,116,139,.3);border-radius:8px;padding:7px 4px;color:#94a3b8;font-size:11px;font-weight:700;cursor:pointer">Sabit</button>
+      <button type="button" onclick="tumunuKanat('sol-vas')" style="background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.25);border-radius:8px;padding:7px 4px;color:#38bdf8;font-size:11px;font-weight:700;cursor:pointer">←+Vas</button>
+      <button type="button" onclick="tumunuKanat('sag-vas')" style="background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.25);border-radius:8px;padding:7px 4px;color:#38bdf8;font-size:11px;font-weight:700;cursor:pointer">→+Vas</button>
+      <button type="button" onclick="tumunuKanat('lambiri')" style="background:rgba(180,140,80,.1);border:1px solid rgba(180,140,80,.25);border-radius:8px;padding:7px 4px;color:#d4a254;font-size:11px;font-weight:700;cursor:pointer">Lambiri</button>
+    </div>`;
+  }
+  for(let yi=0;yi<yatay;yi++){
+    for(let xi=0;xi<dikey;xi++){
+      const i=yi*dikey+xi;
+      const b=S.bolmeler[i];
+      const ySatir=yatay>1?(yi===yatay-1?'Üst ':(yi===0?'Alt ':'Orta ')):'';
+      const xSutun=dikey>1?(xi+1)+'. Kolon ':'';
+      html+=`<div class="bolme-item">
+        <div class="bolme-no">${ySatir}${xSutun}Bölme ${i+1}</div>
+        <div class="kanat-grid">
+          ${KANATLAR.map(k=>`<div class="kanat-btn ${b.kanat===k.id?'active':''}" onclick="bolmeKanat(${i},'${k.id}')">${kanatSvg(k.id)}<span>${k.lbl}</span></div>`).join('')}
+        </div>
+      </div>`;
+    }
+  }
+  wrap.innerHTML=html;
+}
+
+function tumunuKanat(kid){
+  const dolgu=['lambiri','sabit'];
+  if(dolgu.includes(kid)){
+    // Dolgu tiplerinde sadece zaten dolgu olan bölmeleri değiştir
+    // Açılır bölmelere dokunma
+    S.bolmeler=S.bolmeler.map(b=>{
+      if(dolgu.includes(b.kanat)) return {...b,kanat:kid};
+      return b; // açılır bölmeye dokunma
+    });
+  } else {
+    // Yön tiplerinde tümüne uygula ama lambiri bölmeleri koru
+    S.bolmeler=S.bolmeler.map(b=>{
+      if(b.kanat==='lambiri') return b; // lambiriyi koru
+      return {...b,kanat:kid,_oncekiKanat:undefined};
+    });
+  }
+  bolmeRender();ciz();
+}
+
+function kanatSvg(tip){
+  const f=(c)=>`<svg width="34" height="28" viewBox="0 0 34 28" fill="none">${c}</svg>`;
+  const K=`<rect x="1" y="1" width="32" height="26" rx="1.5" fill="none" stroke="#3b82f6" stroke-width="1.5"/>`;
+  const KM=`<rect x="1" y="1" width="32" height="26" rx="1.5" fill="none" stroke="#64748b" stroke-width="1.5"/>`;
+  switch(tip){
+    case'sabit':return f(`${KM}<line x1="3" y1="3" x2="31" y2="25" stroke="#64748b" stroke-width="1" opacity=".35"/><line x1="31" y1="3" x2="3" y2="25" stroke="#64748b" stroke-width="1" opacity=".35"/>`);
+    case'sol':return f(`${K}
+      <line x1="32" y1="3" x2="3" y2="14" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="2.5,1.5"/>
+      <line x1="32" y1="25" x2="3" y2="14" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="2.5,1.5"/>
+      <rect x="30" y="10" width="3" height="8" rx="1" fill="#9aaabb"/>
+      <line x1="9" y1="14" x2="4" y2="14" stroke="#06b6d4" stroke-width="1.5"/>
+      <polygon points="4,11.5 4,16.5 0,14" fill="#06b6d4"/>
+      <line x1="4" y1="14" x2="4" y2="18" stroke="#06b6d4" stroke-width="1.5"/>`);
+    case'sag':return f(`${K}
+      <line x1="2" y1="3" x2="31" y2="14" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="2.5,1.5"/>
+      <line x1="2" y1="25" x2="31" y2="14" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="2.5,1.5"/>
+      <rect x="1" y="10" width="3" height="8" rx="1" fill="#9aaabb"/>
+      <line x1="25" y1="14" x2="30" y2="14" stroke="#06b6d4" stroke-width="1.5"/>
+      <polygon points="30,11.5 30,16.5 34,14" fill="#06b6d4"/>
+      <line x1="30" y1="14" x2="30" y2="18" stroke="#06b6d4" stroke-width="1.5"/>`);
+    case'vasistas':return f(`${K}<line x1="2" y1="26" x2="17" y2="2" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="2.5,1.5"/><line x1="32" y1="26" x2="17" y2="2" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="2.5,1.5"/><polygon points="14,7 20,7 17,2" fill="#06b6d4"/>`);
+    case'sol-vas':return f(`${K}
+      <line x1="32" y1="3" x2="3" y2="14" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="2.5,1.5"/>
+      <line x1="32" y1="25" x2="3" y2="14" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="2.5,1.5"/>
+      <line x1="2" y1="26" x2="17" y2="3" stroke="#06b6d4" stroke-width="1" stroke-dasharray="2,2" opacity=".55"/>
+      <line x1="32" y1="26" x2="17" y2="3" stroke="#06b6d4" stroke-width="1" stroke-dasharray="2,2" opacity=".55"/>
+      <rect x="30" y="10" width="3" height="8" rx="1" fill="#9aaabb"/>
+      <line x1="9" y1="14" x2="4" y2="14" stroke="#06b6d4" stroke-width="1.5"/>
+      <polygon points="4,11.5 4,16.5 0,14" fill="#06b6d4"/>
+      <line x1="4" y1="14" x2="4" y2="18" stroke="#06b6d4" stroke-width="1.5"/>`);
+    case'sag-vas':return f(`${K}
+      <line x1="2" y1="3" x2="31" y2="14" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="2.5,1.5"/>
+      <line x1="2" y1="25" x2="31" y2="14" stroke="#3b82f6" stroke-width="1.1" stroke-dasharray="2.5,1.5"/>
+      <line x1="2" y1="26" x2="17" y2="3" stroke="#06b6d4" stroke-width="1" stroke-dasharray="2,2" opacity=".55"/>
+      <line x1="32" y1="26" x2="17" y2="3" stroke="#06b6d4" stroke-width="1" stroke-dasharray="2,2" opacity=".55"/>
+      <rect x="1" y="10" width="3" height="8" rx="1" fill="#9aaabb"/>
+      <line x1="25" y1="14" x2="30" y2="14" stroke="#06b6d4" stroke-width="1.5"/>
+      <polygon points="30,11.5 30,16.5 34,14" fill="#06b6d4"/>
+      <line x1="30" y1="14" x2="30" y2="18" stroke="#06b6d4" stroke-width="1.5"/>`);
+    case'lambiri':return f(`<rect x="1" y="1" width="32" height="26" rx="1.5" fill="rgba(180,140,80,0.15)" stroke="#b88c50" stroke-width="1.5"/><line x1="7" y1="1" x2="7" y2="27" stroke="#b88c50" stroke-width="1" opacity=".5"/><line x1="13" y1="1" x2="13" y2="27" stroke="#b88c50" stroke-width="1" opacity=".5"/><line x1="19" y1="1" x2="19" y2="27" stroke="#b88c50" stroke-width="1" opacity=".5"/><line x1="25" y1="1" x2="25" y2="27" stroke="#b88c50" stroke-width="1" opacity=".5"/>`);
+  }
+}
+
+function bolmeKanat(i,kid){
+  const dolgu=['lambiri','sabit'];
+  const b=S.bolmeler[i];
+  // Dolgu tipine geçiyorsa mevcut yönü sakla
+  if(dolgu.includes(kid)&&!dolgu.includes(b.kanat)){
+    b._oncekiKanat=b.kanat;
+  }
+  // Dolgu tipinden çıkıyorsa önceki yönü geri yükle
+  if(!dolgu.includes(kid)&&dolgu.includes(b.kanat)&&b._oncekiKanat){
+    kid=b._oncekiKanat;
+    delete b._oncekiKanat;
+  }
+  b.kanat=kid;
+  bolmeRender();ciz();
+}
+
+// ===== BANNER GÜNCELLE =====
+function bannerGuncelle(){
+  const ca=((S.genislik-7)*(S.yukseklik-7)/10000);
+  const birim=parseFloat(document.getElementById('birimFiyat').value)||0;
+  let c=1;
+  if(S.camYapi==='isicam')c+=.15;
+  if(S.camRenk==='fume')c+=.08;
+  if(S.camRenk==='buzlu')c+=.05;
+  if(S.profil!=='beyaz')c+=.10;
+  const fiyat=Math.round(ca*birim*c*S.adet);
+  document.getElementById('ekleBanner').style.display='flex';
+  document.getElementById('ekleUrunAdi').textContent={pencere:'🪟 Pencere',kapi:'🚪 Kapı',camkapi:'🏗️ Cam Kapı'}[S.urun]+' — '+S.genislik+'×'+S.yukseklik+' cm';
+  document.getElementById('ekleUrunDetay').textContent=S.adet+' adet · '+fiyat.toLocaleString('tr-TR')+' ₺';
+}
+
+// ===== SEPETE EKLE =====
+function sepeteEkle(){
+  const ca=(S.genislik-7)*(S.yukseklik-7)/10000;
+  const birim=parseFloat(document.getElementById('birimFiyat').value)||0;
+  let c=1;
+  if(S.camYapi==='isicam')c+=.15;
+  if(S.camRenk==='fume')c+=.08;
+  if(S.camRenk==='buzlu')c+=.05;
+  if(S.profil!=='beyaz')c+=.10;
+  const fiyat=Math.round(ca*birim*c*S.adet);
+  const ekstraslar=Object.entries(S.ekstralar).filter(([k,v])=>v).map(([k])=>({menfez:'Menfez',kombi:'Kombi Deliği',sineklik:'Sineklik',kilit:'Gizli Kilit'}[k]));
+
+  sepet.push({
+    id:Date.now(),
+    urun:S.urun, genislik:S.genislik, yukseklik:S.yukseklik,
+    dikme:S.dikme, yDikme:S.yDikme, yY1:S.yY1, yY2:S.yY2,
+    bolmeler:JSON.parse(JSON.stringify(S.bolmeler)),
+    camYapi:S.camYapi, camRenk:S.camRenk, profil:S.profil,
+    ekstralar:ekstraslar, adet:S.adet, birim, fiyat
+  });
+
+  sepetBadgeGuncelle();
+  // Küçük başarı animasyonu
+  const btn=event.currentTarget;
+  btn.textContent='✓ Eklendi!';
+  setTimeout(()=>{btn.textContent='✅ Sepete Ekle';},1200);
+  goster('teklif');
+}
+
+function sepetBadgeGuncelle(){
+  const badge=document.getElementById('sepetSayiBadge');
+  if(sepet.length>0){badge.style.display='inline';badge.textContent=sepet.length;}
+  else badge.style.display='none';
+  document.getElementById('lbl-sepet').textContent=sepet.length?sepet.length+' ürün':'Boş';
+}
+
+function sepettenCikar(id){
+  sepet=sepet.filter(x=>x.id!==id);
+  sepetBadgeGuncelle();
+  sepetRender();
+  teklifOzetGuncelle();
+}
+
+function sepetRender(){
+  const el=document.getElementById('sepetListesi');
+  if(!sepet.length){el.innerHTML='<div class="empty" style="padding:20px">Henüz ürün eklenmedi<br><small>Çizim sekmesinden ürün ekleyin</small></div>';return;}
+  el.innerHTML=sepet.map(s=>`
+    <div class="urun-kart">
+      <div class="urun-kart-ust">
+        <div class="urun-kart-adi">${{pencere:'🪟 Pencere',kapi:'🚪 Kapı',camkapi:'🏗️ Cam Kapı'}[s.urun]}</div>
+        <div class="urun-kart-fiyat">${s.fiyat.toLocaleString('tr-TR')} ₺</div>
+      </div>
+      <div class="urun-kart-detay">
+        ${s.genislik} × ${s.yukseklik} cm · ${s.adet} adet · ${s.dikme>0?s.dikme+' dikme · ':''}{tek:'Tek Cam',isicam:'Isıcam'}['${s.camYapi}'] · ${{seffaf:'Şeffaf',fume:'Füme',buzlu:'Buzlu'}[s.camRenk]}
+        ${s.ekstralar.length?'<br>+ '+s.ekstralar.join(', '):''}
+      </div>
+      <button class="urun-kart-sil" onclick="sepettenCikar(${s.id})">🗑 Kaldır</button>
+    </div>
+  `).join('');
+}
+
+// ===== EK HİZMET =====
+function ekHizmetEkle(){
+  const adi=document.getElementById('ekHizmetAdi').value.trim();
+  const fiyat=parseFloat(document.getElementById('ekHizmetFiyat').value)||0;
+  if(!adi)return;
+  ekHizmetler.push({id:Date.now(),adi,fiyat});
+  document.getElementById('ekHizmetAdi').value='';
+  document.getElementById('ekHizmetFiyat').value='';
+  ekHizmetRender();teklifOzetGuncelle();
+}
+// ===== EK HİZMET ŞABLONLARI (Supabase — bt_hizmet_sablonlar) =====
+let _hizmetSablonlar = [];
+
+async function sablonlariYukle(){
+  try{
+    const r = await fetch(`${_PVC_SU}/rest/v1/bt_hizmet_sablonlar?modul=eq.pvc&order=sira.asc,id.asc`,{
+      headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK}
+    });
+    if(r.ok) _hizmetSablonlar = await r.json();
+  }catch(e){ console.warn('Sablonlar yuklenemedi:',e); }
+  hizmetSablonBtnlerGuncelle();
+}
+
+function hizmetSablonBtnlerGuncelle(){
+  const el = document.getElementById('hizmetSablonBtnler');
+  if(!el) return;
+  if(!_hizmetSablonlar.length){
+    el.innerHTML='<div style="font-size:11px;color:var(--muted)">Yükleniyor...</div>';
+    return;
+  }
+  el.innerHTML = _hizmetSablonlar.map(s=>`
+    <button onclick="ekHizmetSablon('${(s.adi||'').replace(/'/g,"\\'")}',${s.fiyat||0})"
+      style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700;color:var(--cyan);cursor:pointer">
+      + ${s.adi} <span style="color:var(--muted);font-weight:500">${Number(s.fiyat||0).toLocaleString('tr-TR')}₺</span>
+    </button>`).join('');
+}
+
+function hizmetAyarlariAc(){
+  const el = document.getElementById('hizmetAyarListesi');
+  el.innerHTML = _hizmetSablonlar.map(s=>`
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+      <input type="text" value="${s.adi||''}" onchange="sablonGuncelle(${s.id},'adi',this.value)"
+        style="margin:0;flex:1;padding:8px 10px;font-size:13px">
+      <input type="number" value="${s.fiyat||0}" onchange="sablonGuncelle(${s.id},'fiyat',this.value)"
+        style="margin:0;width:90px;padding:8px 10px;font-size:13px">
+      <button onclick="sablonSil(${s.id})"
+        style="background:none;border:1px solid rgba(248,81,73,.3);border-radius:8px;padding:7px 10px;color:var(--red);cursor:pointer;font-size:14px;flex-shrink:0">🗑</button>
+    </div>`).join('');
+  document.getElementById('hizmetAyarModal').style.display='block';
+}
+
+async function sablonGuncelle(id, alan, deger){
+  const degerIslenmis = alan==='fiyat' ? parseFloat(deger)||0 : deger;
+  try{
+    await fetch(`${_PVC_SU}/rest/v1/bt_hizmet_sablonlar?id=eq.${id}`,{
+      method:'PATCH',
+      headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK,'Content-Type':'application/json'},
+      body:JSON.stringify({[alan]:degerIslenmis})
+    });
+    _hizmetSablonlar = _hizmetSablonlar.map(s=>s.id===id?{...s,[alan]:degerIslenmis}:s);
+    hizmetSablonBtnlerGuncelle();
+  }catch(e){ alert('Güncelleme hatasi: '+e.message); }
+}
+
+async function sablonSil(id){
+  if(!confirm('Bu sablon silinsin mi?')) return;
+  try{
+    await fetch(`${_PVC_SU}/rest/v1/bt_hizmet_sablonlar?id=eq.${id}`,{
+      method:'DELETE',
+      headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK}
+    });
+    _hizmetSablonlar = _hizmetSablonlar.filter(s=>s.id!==id);
+    hizmetAyarlariAc();
+    hizmetSablonBtnlerGuncelle();
+  }catch(e){ alert('Silme hatasi: '+e.message); }
+}
+
+async function yeniSablonEkle(){
+  const adi = document.getElementById('yeniSablonAdi').value.trim();
+  const fiyat = parseFloat(document.getElementById('yeniSablonFiyat').value)||0;
+  if(!adi){ alert('Hizmet adi giriniz'); return; }
+  const sira = (_hizmetSablonlar.length ? Math.max(..._hizmetSablonlar.map(s=>s.sira||0)) : 0) + 1;
+  try{
+    const r = await fetch(`${_PVC_SU}/rest/v1/bt_hizmet_sablonlar`,{
+      method:'POST',
+      headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK,'Content-Type':'application/json','Prefer':'return=representation'},
+      body:JSON.stringify({modul:'pvc', adi, fiyat, sira})
+    });
+    const txt = await r.text();
+    if(!r.ok) throw new Error(txt);
+    const d = JSON.parse(txt);
+    _hizmetSablonlar.push(Array.isArray(d)?d[0]:d);
+    document.getElementById('yeniSablonAdi').value='';
+    document.getElementById('yeniSablonFiyat').value='';
+    hizmetAyarlariAc();
+    hizmetSablonBtnlerGuncelle();
+  }catch(e){ alert('Ekleme hatasi: '+e.message); }
+}
+
+function ekHizmetSablon(adi,fiyat){
+  ekHizmetler.push({id:Date.now(),adi,fiyat});
+  ekHizmetRender();teklifOzetGuncelle();
+}
+function ekHizmetCikar(id){ekHizmetler=ekHizmetler.filter(x=>x.id!==id);ekHizmetRender();teklifOzetGuncelle();}
+function ekHizmetRender(){
+  const el=document.getElementById('ekHizmetListesi');
+  if(!ekHizmetler.length){el.innerHTML='';document.getElementById('lbl-ekhizmet').textContent='Eklenmedi';return;}
+  document.getElementById('lbl-ekhizmet').textContent=ekHizmetler.length+' hizmet';
+  el.innerHTML=ekHizmetler.map(h=>`
+    <div class="ek-hizmet-kart">
+      <div><div style="font-size:13px;font-weight:700">${h.adi}</div><div style="font-size:11px;color:var(--orange)">${h.fiyat.toLocaleString('tr-TR')} ₺</div></div>
+      <button class="ek-hizmet-sil" onclick="ekHizmetCikar(${h.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+// ===== ÖZET & TOPLAM =====
+function teklifOzetGuncelle(){
+  const urunTop=sepet.reduce((a,b)=>a+b.fiyat,0);
+  const hizmetTop=ekHizmetler.reduce((a,b)=>a+b.fiyat,0);
+  const genel=urunTop+hizmetTop;
+  let ozetHtml='';
+  if(sepet.length){ozetHtml+=`<div class="ozet-row"><span class="ozet-lbl">Ürünler (${sepet.length} kalem)</span><span class="ozet-val" style="color:var(--accent)">${urunTop.toLocaleString('tr-TR')} ₺</span></div>`;}
+  if(ekHizmetler.length){ozetHtml+=`<div class="ozet-row"><span class="ozet-lbl">Ek Hizmetler</span><span class="ozet-val" style="color:var(--orange)">${hizmetTop.toLocaleString('tr-TR')} ₺</span></div>`;}
+  document.getElementById('teklifOzet').innerHTML=ozetHtml;
+  document.getElementById('genelToplam').textContent=genel.toLocaleString('tr-TR')+' ₺';
+  document.getElementById('toplamDetay').textContent=sepet.length+' ürün'+(ekHizmetler.length?' + '+ekHizmetler.length+' hizmet':'');
+}
+
+// ===== KAYDET (Supabase — bt_pvc_teklifler) =====
+async function siparisKaydet(){
+  const adi=document.getElementById('musteriAdi').value.trim();
+  if(!adi){alert('Müşteri adı giriniz');return;}
+  if(!sepet.length){alert('En az bir ürün ekleyin');return;}
+  const btn=document.querySelector('button[onclick="siparisKaydet()"]');
+  if(btn){btn.textContent='⏳ Kaydediliyor...';btn.disabled=true;}
+  try{
+    const urunTop=sepet.reduce((a,b)=>a+b.fiyat,0);
+    const hizmetTop=ekHizmetler.reduce((a,b)=>a+b.fiyat,0);
+    const now=new Date();
+    const isoTarih=(()=>{
+      const t=document.getElementById('pvcTarih').value;
+      if(t&&t.includes('.')){const p=t.split('.');return `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`;}
+      return now.toISOString().split('T')[0];
+    })();
+    const sipNo='PVC-'+now.getFullYear().toString().slice(-2)+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0')+'-'+String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0');
+    const kayitId='pvc-'+Date.now()+'-'+Math.floor(Math.random()*1000);
+    const musteriId=await pvcMusteriKaydetVeyaBul();
+    const urunlerKopya=JSON.parse(JSON.stringify(sepet));
+    const hizmetlerKopya=ekHizmetler.map(h=>({id:h.id,adi:h.adi||h.ad,fiyat:h.fiyat}));
+    const telVal=(document.getElementById('musteriTel').value||'').trim()||null;
+    const notVal=document.getElementById('musteriNot').value||null;
+
+    // ── 1. Ana teklif detayını bt_pvc_teklifler'e kaydet ──
+    // SVG string kaydet - PDF'de beyaz zemin üstünde inline gösterim için
+    const cizimGorseliData=(()=>{try{const sv=document.getElementById('cizimSvgWrap');if(!sv)return null;const svgEl=sv.querySelector('svg');if(!svgEl)return null;return new XMLSerializer().serializeToString(svgEl);}catch(e){return null;}})();
+    const teklifData={
+      id: kayitId,
+      sip_no: sipNo,
+      tarih: isoTarih,
+      musteri: adi,
+      tel: telVal,
+      musteri_not: notVal,
+      urunler: urunlerKopya,
+      hizmetler: hizmetlerKopya,
+      urun_top: urunTop,
+      hizmet_top: hizmetTop,
+      toplam: urunTop+hizmetTop,
+      cizim_gorseli: cizimGorseliData,
+      genel_bilgi:{
+        urunSayisi: urunlerKopya.length,
+        urunOzet: urunlerKopya.map(s=>({pencere:'Pencere',kapi:'Kapı',camkapi:'Cam Kapı'}[s.urun]||s.urun)+' '+s.genislik+'×'+s.yukseklik),
+        toplamAlan: urunlerKopya.reduce((a,u)=>a+(((Number(u.genislik)||0)/100)*((Number(u.yukseklik)||0)/100)*(Number(u.adet)||1)),0),
+        profil: urunlerKopya[0]?.profil||null,
+        camYapi: urunlerKopya[0]?.camYapi||null,
+        camRenk: urunlerKopya[0]?.camRenk||null
+      }
+    };
+    const sbRes=await pvcPost('bt_pvc_teklifler', teklifData);
+    if(sbRes && sbRes.error){
+      // Supabase yazamazsa lokale düş
+      console.warn('bt_pvc_teklifler kayıt hatası:', sbRes.error);
+      pvcLocalEkle({
+        ...teklifData,
+        sipNo: teklifData.sip_no,
+        urunTop: teklifData.urun_top,
+        hizmetTop: teklifData.hizmet_top,
+        urunOzet: teklifData.genel_bilgi.urunOzet,
+        not: notVal
+      });
+    }
+
+    // ── 2. bt_isler'e özet kayıt (İş Takip bağlantısı) ──
+    try{
+      const urunOzet=urunlerKopya.map(s=>({pencere:'Pencere',kapi:'Kapı',camkapi:'Cam Kapı'}[s.urun]||s.urun)+' '+s.genislik+'×'+s.yukseklik).join(', ');
+      const isData={
+        musteri_ad:adi,
+        musteri_tel:telVal||null,
+        tarih:isoTarih,
+        durum:'teklif',
+        modul:'pvc',
+        aciklama:'PVC — '+urunOzet+' ('+sipNo+')',
+        notlar:notVal||null,
+        iscilik:Math.round(urunTop+hizmetTop)
+      };
+      if(musteriId) isData.musteri_id=musteriId;
+      const postRes=await fetch(`${_PVC_SU}/rest/v1/bt_isler`,{
+        method:'POST',
+        headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK,'Content-Type':'application/json','Prefer':'return=representation'},
+        body:JSON.stringify(isData)
+      });
+      if(!postRes.ok){
+        const errTxt=await postRes.text();
+        console.error('bt_isler kayıt hatası:', errTxt);
+        // Hata olsa bile teklif kaydedildi, devam et
+      }
+    }catch(ie){console.error('bt_isler kayıt hatası:',ie);}
+
+    sepet=[];ekHizmetler=[];
+    sepetBadgeGuncelle();
+    _pvcTeklifYuklendi=false;
+    goster('tekliflerim');
+  }catch(e){
+    alert('Kayıt hatası: '+e.message);
+  }finally{
+    if(btn){btn.textContent='💾 Teklifi Kaydet';btn.disabled=false;}
+  }
+}
+
+function yeniTeklif(){sepet=[];ekHizmetler=[];sepetBadgeGuncelle();goster('cizim');}
+function paraFmt(v){return Number(v||0).toLocaleString('tr-TR')+' ₺';}
+function urunAdTr(k){return {pencere:'Pencere',kapi:'Kapı',camkapi:'Cam Kapı'}[k]||k||'Ürün';}
+function camYapiTr(k){return {tekcam:'Tek Cam',isicam:'Isıcam'}[k]||k||'—';}
+function camRenkTr(k){return {seffaf:'Şeffaf',fume:'Füme',buzlu:'Buzlu'}[k]||k||'—';}
+function profilTr(k){return {beyaz:'Beyaz',antrasit:'Antrasit',ahsap:'Ahşap'}[k]||k||'—';}
+function maskeleMusteri(ad){
+  const parcalar=String(ad||'').trim().split(/\s+/).filter(Boolean);
+  if(!parcalar.length) return '—';
+  return parcalar.map((p,i)=>i===parcalar.length-1&&parcalar.length>1?p.charAt(0)+'***':p).join(' ');
+}
+function siparisGetir(id){
+  // 1. Bellekteki Supabase tekliflerinde ara
+  const sbTeklifler = (_pvcTeklifler&&_pvcTeklifler.teklifler)||[];
+  let kayit = sbTeklifler.find(s=>String(s.id)===String(id));
+  if(kayit) return {
+    id:kayit.id,
+    sipNo:kayit.sip_no,
+    tarih:kayit.tarih,
+    musteri:kayit.musteri,
+    tel:kayit.tel,
+    not:kayit.musteri_not,
+    urunler:kayit.urunler||[],
+    hizmetler:(kayit.hizmetler||[]).map(h=>({...h,ad:h.adi||h.ad})),
+    urunTop:kayit.urun_top,
+    hizmetTop:kayit.hizmet_top,
+    toplam:kayit.toplam,
+    cizimGorseli:kayit.cizim_gorseli||null,
+    genelBilgi:kayit.genel_bilgi||null,
+    urunSayisi:kayit.genel_bilgi?.urunSayisi
+  };
+  // 2. Bellekteki lokal listede ara
+  const bellekListesi = (_pvcTeklifler&&_pvcTeklifler.local)||[];
+  let fromLocal = bellekListesi.find(s=>String(s.id)===String(id));
+  // 3. Bellekte yoksa direkt localStorage'dan oku
+  if(!fromLocal){
+    const localTum = pvcLocalOku();
+    fromLocal = localTum.find(s=>String(s.id)===String(id));
+  }
+  if(fromLocal) return {
+    id:fromLocal.id,
+    sipNo:fromLocal.sip_no||fromLocal.sipNo,
+    tarih:fromLocal.tarih,
+    musteri:fromLocal.musteri_ad||fromLocal.musteri,
+    tel:fromLocal.musteri_tel||fromLocal.tel,
+    not:fromLocal.musteri_not||fromLocal.not,
+    urunler:fromLocal.urunler||[],
+    hizmetler:(fromLocal.hizmetler||[]).map(h=>({...h,ad:h.adi||h.ad})),
+    urunTop:fromLocal.urun_top||fromLocal.urunTop,
+    hizmetTop:fromLocal.hizmet_top||fromLocal.hizmetTop,
+    toplam:fromLocal.toplam,
+    cizimGorseli:fromLocal.cizimGorseli||null,
+    genelBilgi:fromLocal.genelBilgi||null,
+    urunSayisi:fromLocal.urunSayisi||fromLocal.genelBilgi?.urunSayisi
+  };
+  return null;
+}
+
+// Supabase'deki bt_pvc_teklifler kaydını detay modalda aç
+function pvcSbTeklifDetayAc(id){
+  const sbTeklifler=(_pvcTeklifler&&_pvcTeklifler.teklifler)||[];
+  const s=sbTeklifler.find(x=>String(x.id)===String(id));
+  if(!s){alert('Kayıt bulunamadı');return;}
+  const urunler=s.urunler||[];
+  const hizmetler=s.hizmetler||[];
+
+  let h=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;padding-right:30px">
+      <div>
+        <div style="font-size:10px;background:rgba(16,185,129,.15);color:#10b981;padding:2px 8px;border-radius:10px;font-weight:700;display:inline-block;margin-bottom:6px">PVC Doğrama</div>
+        <div style="font-size:20px;font-weight:900">${s.musteri||'—'}</div>
+        ${s.tel?`<div style="font-size:12px;color:var(--muted)">📞 ${s.tel}</div>`:''}
+        ${s.musteri_not?`<div style="font-size:12px;color:var(--muted)">📝 ${s.musteri_not}</div>`:''}
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--muted)">${s.sip_no||''}</div>
+        <div style="font-size:11px;color:var(--muted)">${s.tarih||''}</div>
+      </div>
+    </div>`;
+
+  if(urunler.length){
+    h+=`<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">ÜRÜNLER</div>`;
+    h+=urunler.map((u,i)=>`
+      <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:11px 13px;margin-bottom:7px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div style="font-size:13px;font-weight:800">${i+1}. ${urunAdTr(u.urun)}</div>
+          <div style="font-size:13px;font-weight:900;color:#3fb950">${paraFmt(u.fiyat)}</div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7">
+          📐 ${u.genislik}×${u.yukseklik} cm &nbsp;·&nbsp; ${u.adet||1} adet<br>
+          🪟 ${camYapiTr(u.camYapi)} · ${camRenkTr(u.camRenk)} · Profil: ${profilTr(u.profil)}
+          ${u.dikme?`<br>📏 ${u.dikme} dikey · ${u.yDikme||0} yatay dikme`:''}
+          ${(u.ekstralar||[]).length?`<br>➕ ${u.ekstralar.join(', ')}`:''}
+        </div>
+      </div>`).join('');
+  }
+
+  if(hizmetler.length){
+    h+=`<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin:10px 0 8px">EK HİZMETLER</div>`;
+    h+=hizmetler.map(hz=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.04);border-radius:9px;padding:9px 12px;margin-bottom:6px">
+        <div style="font-size:13px;font-weight:700">🔧 ${hz.adi||hz.ad||'—'}</div>
+        <div style="font-size:13px;font-weight:800;color:var(--orange)">${paraFmt(hz.fiyat)}</div>
+      </div>`).join('');
+  }
+
+  h+=`<div style="background:linear-gradient(135deg,rgba(63,185,80,.15),rgba(63,185,80,.08));border:1px solid rgba(63,185,80,.25);border-radius:10px;padding:14px;margin:12px 0;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <div style="font-size:11px;color:var(--muted)">Ürünler: ${paraFmt(s.urun_top)}</div>
+      ${s.hizmet_top?`<div style="font-size:11px;color:var(--muted)">Hizmetler: ${paraFmt(s.hizmet_top)}</div>`:''}
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">Genel Toplam</div>
+    </div>
+    <div style="font-size:24px;font-weight:900;color:#3fb950">${paraFmt(s.toplam)}</div>
+  </div>`;
+
+  h+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px">
+    <button type="button" data-pvc-action="musteri-pdf" data-pvc-id="${s.id}" style="background:rgba(29,78,216,.15);border:1px solid rgba(29,78,216,.3);border-radius:9px;padding:11px;color:#60a5fa;font-size:12px;font-weight:700;cursor:pointer;position:relative;z-index:3">📋 Müşteri PDF</button>
+    <button type="button" data-pvc-action="imalat-pdf" data-pvc-id="${s.id}" style="background:rgba(245,196,0,.1);border:1px solid rgba(245,196,0,.25);border-radius:9px;padding:11px;color:#F5C400;font-size:12px;font-weight:700;cursor:pointer;position:relative;z-index:3">🔧 İmalat PDF</button>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px">
+    <button type="button" data-pvc-action="musteri-wa" data-pvc-id="${s.id}" style="background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.35);border-radius:9px;padding:11px;color:#25D366;font-size:12px;font-weight:700;cursor:pointer;position:relative;z-index:3">💬 Müşteri WhatsApp</button>
+    <button type="button" data-pvc-action="imalat-wa" data-pvc-id="${s.id}" style="background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.35);border-radius:9px;padding:11px;color:#25D366;font-size:12px;font-weight:700;cursor:pointer;position:relative;z-index:3">🛠 WhatsApp İmalat</button>
+  </div>
+  <button onclick="pvcSbTeklifSil('${s.id}')" style="background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.2);border-radius:9px;padding:10px;color:var(--red);font-size:12px;font-weight:700;cursor:pointer;width:100%">🗑 Kaydı Sil</button>`;
+
+  document.getElementById('pvcTeklifDetayIcerik').innerHTML=h;
+  document.getElementById('pvcTeklifDetayModal').style.display='block';
+}
+
+async function pvcSbTeklifSil(id){
+  if(!confirm('Bu kayıt silinsin mi?')) return;
+  try{
+    await fetch(`${_PVC_SU}/rest/v1/bt_pvc_teklifler?id=eq.${id}`,{
+      method:'DELETE',
+      headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK}
+    });
+  }catch(e){ console.warn('Silme hatası:',e); }
+  document.getElementById('pvcTeklifDetayModal').style.display='none';
+  if(_pvcTeklifler.teklifler) _pvcTeklifler.teklifler=_pvcTeklifler.teklifler.filter(x=>String(x.id)!==String(id));
+  pvcTeklifleriRender();
+}
+
+function siparisDetayAc(id){
+  const s=siparisGetir(id);
+  if(!s){alert('Kayıt bulunamadı');return;}
+  const urunler=s.urunler||[];
+  const hizmetler=s.hizmetler||[];
+  const urunRows=urunler.length?urunler.map((u,i)=>`<tr>
+    <td><b>${i+1}. ${urunAdTr(u.urun)}</b><br><span style="color:var(--muted)">${u.adet||1} adet</span></td>
+    <td>${u.genislik}×${u.yukseklik} cm</td>
+    <td>${camYapiTr(u.camYapi)}<br>${camRenkTr(u.camRenk)}</td>
+    <td>${profilTr(u.profil)}</td>
+    <td>${(u.ekstralar||[]).length?(u.ekstralar||[]).join(', '):'—'}</td>
+    <td style="text-align:right;font-weight:800;color:var(--green)">${paraFmt(u.fiyat)}</td>
+  </tr>`).join(''):`<tr><td colspan="6" style="color:var(--muted)">Eski kayıtta detay tutulmamış. Yeni oluşturulan teklifler tam detaylı görünür.</td></tr>`;
+  const hizmetHtml=hizmetler.length?`<div class="detay-kart"><h4>Ek Hizmetler</h4>${hizmetler.map(h=>`<p><b>${h.ad}</b> · ${paraFmt(h.fiyat)}</p>`).join('')}</div>`:'';
+  document.getElementById('siparisDetayIcerik').innerHTML=`
+    <div class="detay-grid">
+      <div class="detay-kart">
+        <h4>Müşteri</h4>
+        <p><b>${s.musteri||'—'}</b></p>
+        <p>📞 ${s.tel||'—'}</p>
+        <p>📝 ${s.not||'Not yok'}</p>
+      </div>
+      <div class="detay-kart">
+        <h4>Teklif Özeti</h4>
+        <p><b>Sipariş No:</b> ${s.sipNo||('PVC-'+s.id)}</p>
+        <p><b>Tarih:</b> ${s.tarih||'—'}</p>
+        <p><b>Ürün:</b> ${s.urunSayisi||urunler.length}</p>
+        <p><b>Toplam:</b> <span style="color:var(--green);font-weight:900">${paraFmt(s.toplam)}</span></p>
+      </div>
+    </div>
+    <div class="detay-kart">
+      <h4>Ürün Dökümü</h4>
+      <table class="detay-table">
+        <tr><th>Ürün</th><th>Ölçü</th><th>Cam</th><th>Profil</th><th>Ekstralar</th><th style="text-align:right">Tutar</th></tr>
+        ${urunRows}
+      </table>
+    </div>
+    ${hizmetHtml}
+    <div class="btn-grid2">
+      <button type="button" class="btn btn-primary" data-pvc-action="musteri-pdf" data-pvc-id="${s.id}">📥 Müşteri Teklif PDF</button>
+      <button type="button" class="btn btn-green" data-pvc-action="imalat-pdf" data-pvc-id="${s.id}">🔧 İmalat PDF</button>
+    </div>
+    <div class="btn-grid2" style="margin-top:8px">
+      <button type="button" class="btn" style="background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.35);color:#25D366" data-pvc-action="musteri-wa" data-pvc-id="${s.id}">💬 Müşteri WhatsApp</button>
+      <button type="button" class="btn" style="background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.35);color:#25D366" data-pvc-action="imalat-wa" data-pvc-id="${s.id}">🛠 WhatsApp İmalat</button>
+    </div>`;
+  document.getElementById('siparisDetayModal').classList.add('show');
+}
+function kapatSiparisDetay(){document.getElementById('siparisDetayModal').classList.remove('show');}
+const PVC_LOGO_SVG=`<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="44" height="44" rx="6" fill="#F5C400"/>
+  <rect x="10" y="28" width="4" height="10" fill="#111"/>
+  <rect x="17" y="22" width="4" height="16" fill="#111"/>
+  <rect x="24" y="16" width="4" height="22" fill="#111"/>
+  <rect x="10" y="28" width="18" height="3" fill="#111"/>
+</svg>`;
+
+function pvcFirmaBaslik(d){
+  return `<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="background:#F5C400;border-radius:8px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        ${PVC_LOGO_SVG}
+      </div>
+      <div>
+        <div style="font-size:22px;font-weight:900;letter-spacing:-0.5px;line-height:1.1">BİGA TAMİR</div>
+        <div style="font-size:11px;color:#555;margin-top:2px">Ev Tamir Hizmetleri</div>
+        <div style="font-size:11px;color:#333;margin-top:3px">📞 0541 345 00 17 &nbsp;·&nbsp; 🌐 bigatamir.com</div>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:9px;color:#888;text-transform:uppercase;letter-spacing:1px">Belge No</div>
+      <div style="font-size:16px;font-weight:900;color:#F5C400;text-shadow:0 1px 0 #ccc">${d.sipNo||('PVC-'+d.id)}</div>
+      <div style="font-size:11px;color:#666;margin-top:2px">${d.tarih||''}</div>
+    </div>
+  </div>
+  <div style="height:4px;background:linear-gradient(90deg,#F5C400,#111,#F5C400);border-radius:2px;margin-bottom:16px"></div>`;
+}
+
+function pvcOpenPrintWindow(title){
+  let w=null;
+  try{ w=window.open('', '_blank'); }catch(e){}
+  if(!w){
+    alert('Açılır pencere engellendi. Tarayıcı izinlerini kontrol et.');
+    return null;
+  }
+  try{
+    w.document.open();
+    if(title) w.document.title=title;
+  }catch(e){}
+  return w;
+}
+function pvcWhatsAppAc(msg){
+  const url=`https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+}
+// ===== PDF/WA YARDIMCI FONKSİYONLAR =====
+function pvcGenelBilgi(s){
+  // Kayıtlı genel_bilgi veya genelBilgi varsa kullan
+  const gb = s.genelBilgi || s.genel_bilgi || {};
+  const urunler = s.urunler || [];
+  return {
+    urunSayisi: gb.urunSayisi || urunler.length || 0,
+    toplamAlan: Number(gb.toplamAlan) || urunler.reduce((a,u)=>a+(((Number(u.genislik)||0)/100)*((Number(u.yukseklik)||0)/100)*(Number(u.adet)||1)),0),
+    profil: gb.profil || urunler[0]?.profil || '—',
+    camYapi: gb.camYapi || urunler[0]?.camYapi || '—',
+    camRenk: gb.camRenk || urunler[0]?.camRenk || '—'
+  };
+}
+function pvcAcilisYonuTr(u){
+  if(!u) return '—';
+  const tip = u.urun||'';
+  const yon = u.acilisYonu||u.kanatYonu||'';
+  // Bölmeler varsa ilk açılan bolmeyi kontrol et
+  const bolmeler = u.bolmeler||[];
+  const ilkAcilan = bolmeler.find(b=>b.kanat&&b.kanat!=='sabit'&&b.kanat!=='lambiri');
+  const tumSabit = bolmeler.length>0 && bolmeler.every(b=>!b.kanat||b.kanat==='sabit'||b.kanat==='lambiri');
+  if(tumSabit) return '⬜ Sabit Cam';
+  if(ilkAcilan){
+    const k=ilkAcilan.kanat;
+    if(k==='sol') return '↰ Sola Açılan';
+    if(k==='sag') return '↱ Sağa Açılan';
+    if(k==='vasistas') return '↑ Vasistas';
+    if(k==='sol-vas') return '↰↑ Sol + Vasistas';
+    if(k==='sag-vas') return '↱↑ Sağ + Vasistas';
+  }
+  if(tip==='pencere'){
+    if(yon==='sol') return '↰ Sola Açılan';
+    if(yon==='sag') return '↱ Sağa Açılan';
+    if(yon==='ikikanat') return '↔ Çift Kanatlı';
+    if(yon==='sabit') return '⬜ Sabit Cam';
+    if(!yon) return '⬜ Sabit Cam';
+    return yon;
+  }
+  if(tip==='kapi'||tip==='camkapi'){
+    if(yon==='sol') return '↰ Sol Menteşe';
+    if(yon==='sag') return '↱ Sağ Menteşe';
+    if(yon==='ciftkanat') return '↔ Çift Kanatlı';
+    if(!yon) return '⬜ Sabit Cam';
+    return yon;
+  }
+  return yon||'—';
+}
+function pvcOzelDurumlarTr(u){
+  if(!u) return '—';
+  const parts = [];
+  if(u.dikme) parts.push(`${u.dikme} dikey dikme`);
+  if(u.yDikme) parts.push(`${u.yDikme} yatay dikme`);
+  if(u.lambiri) parts.push('Lambiri var');
+  if((u.ekstralar||[]).length) parts.push(...u.ekstralar);
+  return parts.length ? parts.join(' · ') : '—';
+}
+function pvcCizimGorseli(s){
+  // SVG string varsa döndür (PDF'e direkt göm)
+  return s.cizimGorseli || s.cizim_gorseli || null;
+}
+// Her ürün için bağımsız SVG çizimi üret (S global state'ini değiştirmez)
+function pvcUrunSvgOlustur(u, VW, VH){
+  if(!u) return '';
+  VW = VW||260; VH = VH||210;
+  const mg=38;
+  const usableW = VW - mg*2;
+  const usableH = VH - mg*2;
+  const gW = Number(u.genislik)||100, gH = Number(u.yukseklik)||120;
+  const oran = Math.min(usableW/gW, usableH/gH);
+  const cW = gW*oran, cH = gH*oran;
+  const x0 = (VW-cW)/2, y0 = (VH-cH)/2 - 4;
+
+  const profil = u.profil||'beyaz';
+  const camYapi = u.camYapi||'tek';
+  const camRenk = u.camRenk||'seffaf';
+  const pr = profilR(profil);
+  const cr = camR(camRenk);
+  const KK=6, DK=4;
+
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${VW}" height="${VH}" viewBox="0 0 ${VW} ${VH}" style="background:#f8fafc;display:block">`;
+  svg += `<defs><pattern id="grid${VW}" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M 15 0 L 0 0 0 15" fill="none" stroke="#e2e8f0" stroke-width="0.4"/></pattern></defs>`;
+  svg += `<rect width="${VW}" height="${VH}" fill="url(#grid${VW})"/>`;
+
+  // Kasa gölgesi
+  svg += `<rect x="${x0}" y="${y0}" width="${cW}" height="${cH}" rx="2" fill="rgba(0,0,0,0.07)" transform="translate(2,3)"/>`;
+
+  // Dış kasa
+  svg += `<rect x="${x0}" y="${y0}" width="${cW}" height="${KK}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+  svg += `<rect x="${x0}" y="${y0+cH-KK}" width="${cW}" height="${KK}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+  svg += `<rect x="${x0}" y="${y0}" width="${KK}" height="${cH}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+  svg += `<rect x="${x0+cW-KK}" y="${y0}" width="${KK}" height="${cH}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+  svg += `<rect x="${x0}" y="${y0}" width="${cW}" height="${cH}" fill="none" stroke="${pr.kenar}" stroke-width="1.1"/>`;
+
+  // Dikmeler
+  const dikme = Number(u.dikme)||0;
+  const yDikme = Number(u.yDikme)||0;
+  const dikey = dikme+1, yatay = yDikme+1;
+  for(let i=1;i<=dikme;i++){
+    const dx = x0+(cW/dikey)*i - DK/2;
+    svg += `<rect x="${dx}" y="${y0}" width="${DK}" height="${cH}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.6"/>`;
+  }
+  const yatayYler=[];
+  if(yDikme>=1) yatayYler.push(y0+cH-((Number(u.yY1)||cH*0.4)*oran));
+  if(yDikme>=2) yatayYler.push(y0+cH-((Number(u.yY2)||cH*0.65)*oran));
+  yatayYler.forEach(yy=>{
+    svg += `<rect x="${x0}" y="${yy-DK/2}" width="${cW}" height="${DK}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.6"/>`;
+  });
+
+  // Bölme sınırları
+  const xS=[x0+KK];
+  for(let i=1;i<=dikme;i++) xS.push(x0+(cW/dikey)*i-DK/2);
+  xS.push(x0+cW-KK);
+  // yS: yukarıdan aşağıya sıralı (yi=0 = üst koordinat)
+  // yatayYler alttan ölçülüyor, küçük pixel-y = yukarıda
+  const yatayYlerSirali = yatayYler.slice().sort((a,b)=>a-b); // küçükten büyüğe
+  const yS=[y0+KK];
+  yatayYlerSirali.forEach(yy=>yS.push(yy+DK/2));
+  yS.push(y0+cH-KK);
+  // bolmeler[0]=alt bölme, yi=0=üst → idx=(yatay-1-yi)*dikey+xi ile eşleştir
+
+  const bolmeler = u.bolmeler||[];
+  for(let yi=0;yi<yatay;yi++){
+    for(let xi=0;xi<dikey;xi++){
+      // bolmeler[0]=alt, yi=0=üst → (yatay-1-yi) ile al
+      const idx=(yatay-1-yi)*dikey+xi;
+      const b=bolmeler[idx]||{kanat:'sabit'};
+      const bx=xS[xi], bw=xS[xi+1]-xS[xi];
+      const by=yS[yi], bh=yS[yi+1]-yS[yi];
+      svg += svgBolme(bx,by,bw,bh,b,cr,pr,KK);
+    }
+  }
+
+  // Ölçü çizgileri
+  const olcuRenk='#3b82f6';
+  const altY = y0+cH+12;
+  svg += `<line x1="${x0}" y1="${altY}" x2="${x0+cW}" y2="${altY}" stroke="${olcuRenk}" stroke-width="0.8"/>`;
+  svg += `<line x1="${x0}" y1="${altY-3}" x2="${x0}" y2="${altY+3}" stroke="${olcuRenk}" stroke-width="0.8"/>`;
+  svg += `<line x1="${x0+cW}" y1="${altY-3}" x2="${x0+cW}" y2="${altY+3}" stroke="${olcuRenk}" stroke-width="0.8"/>`;
+  svg += `<text x="${x0+cW/2}" y="${altY+9}" text-anchor="middle" fill="${olcuRenk}" font-size="7" font-weight="700" font-family="Arial">${gW} cm</text>`;
+  const sagX = x0+cW+13;
+  svg += `<line x1="${sagX}" y1="${y0}" x2="${sagX}" y2="${y0+cH}" stroke="${olcuRenk}" stroke-width="0.8"/>`;
+  svg += `<line x1="${sagX-3}" y1="${y0}" x2="${sagX+3}" y2="${y0}" stroke="${olcuRenk}" stroke-width="0.8"/>`;
+  svg += `<line x1="${sagX-3}" y1="${y0+cH}" x2="${sagX+3}" y2="${y0+cH}" stroke="${olcuRenk}" stroke-width="0.8"/>`;
+  svg += `<text x="${sagX+9}" y="${y0+cH/2}" text-anchor="middle" fill="${olcuRenk}" font-size="7" font-weight="700" font-family="Arial" transform="rotate(-90,${sagX+9},${y0+cH/2})">${gH} cm</text>`;
+
+  // Başlık bar
+  svg += `<rect x="0" y="0" width="${VW}" height="14" fill="#1e3a5f" opacity="0.85"/>`;
+  const tipAd = {pencere:'Pencere',kapi:'Kapı',camkapi:'Cam Kapı'}[u.urun]||'';
+  svg += `<text x="5" y="10" fill="#93c5fd" font-size="6.5" font-weight="700" font-family="Arial">İÇ GÖRÜNÜŞ · ${tipAd} ${gW}×${gH}</text>`;
+
+  svg += '</svg>';
+  return svg;
+}
+function svgStringAlMevcut(){
+  // Mevcut çizimdeki SVG'yi al
+  const wrap = document.getElementById('cizimSvgWrap');
+  if(!wrap) return null;
+  const svgEl = wrap.querySelector('svg');
+  if(!svgEl) return null;
+  return new XMLSerializer().serializeToString(svgEl);
+}
+function pvcMusteriWa(id){
+  const s=siparisGetir(id); if(!s){alert('Kayıt bulunamadı');return;}
+  const urunler=s.urunler||[];
+  const bilgi=pvcGenelBilgi(s);
+  const urunMetin=urunler.length?urunler.map((u,i)=>`▪ ${i+1}. ${urunAdTr(u.urun)} · ${u.genislik}x${u.yukseklik} cm · ${u.adet||1} adet`).join('\n'):'▪ Ürün detayı yok';
+  const msg=
+    `📋 *PVC MÜŞTERİ TEKLİFİ*
+`+
+    `━━━━━━━━━━━━━━━━
+`+
+    `👤 *Müşteri:* ${s.musteri||'—'}
+`+
+    `${s.tel?`📞 *Telefon:* ${s.tel}
+`:''}`+
+    `📅 *Tarih:* ${s.tarih||'—'}
+`+
+    `🧾 *Teklif No:* ${s.sipNo||('PVC-'+s.id)}
+`+
+    `━━━━━━━━━━━━━━━━
+`+
+    `🪟 *Ürün Sayısı:* ${bilgi.urunSayisi||urunler.length}
+`+
+    `🔷 *Cam:* ${camYapiTr(bilgi.camYapi)} / ${camRenkTr(bilgi.camRenk)}
+`+
+    `🎨 *Profil:* ${profilTr(bilgi.profil)}
+`+
+    `📐 *Toplam Alan:* ${Number(bilgi.toplamAlan||0).toFixed(2)} m²
+`+
+    `━━━━━━━━━━━━━━━━
+`+
+    `*ÜRÜNLER*
+${urunMetin}
+`+
+    `━━━━━━━━━━━━━━━━
+`+
+    `💰 *Toplam Teklif:* ${paraFmt(s.toplam)}
+`+
+    `ℹ️ Fiyata montaj işçiliği dahildir. KDV dahil değildir.
+
+`+
+    `Biga Tamir
+📞 0541 345 00 17
+🌐 bigatamir.com`;
+  pvcWhatsAppAc(msg);
+}
+function pvcImalatWa(id){
+  const s=siparisGetir(id); if(!s){alert('Kayıt bulunamadı');return;}
+  const urunler=s.urunler||[];
+  const bilgi=pvcGenelBilgi(s);
+  const gizli=maskeleMusteri(s.musteri);
+  const urunMetin=urunler.length?urunler.map((u,i)=>{
+    let satir=`▪ ${i+1}. ${urunAdTr(u.urun)}: ${u.genislik}x${u.yukseklik} cm · ${u.adet||1} adet`;
+    satir+=`
+  ${pvcAcilisYonuTr(u)} · ${camYapiTr(u.camYapi)} / ${camRenkTr(u.camRenk)} · Profil: ${profilTr(u.profil)}`;
+    const ozel=pvcOzelDurumlarTr(u);
+    if(ozel && ozel!=='—') satir+=`
+  ${ozel.replace(/<br\s*\/?/gi,' | ').replace(/>/g,'')}`;
+    return satir;
+  }).join('\n'):'▪ Ürün detayı yok';
+  const msg=
+    `🛠️ *PVC İMALAT FORMU*
+`+
+    `━━━━━━━━━━━━━━━━
+`+
+    `🧾 *Sipariş No:* ${s.sipNo||('PVC-'+s.id)}
+`+
+    `📅 *Tarih:* ${s.tarih||'—'}
+`+
+    `👤 *Müşteri Ref:* ${gizli}
+`+
+    `━━━━━━━━━━━━━━━━
+`+
+    `🪟 *Ürün Sayısı:* ${bilgi.urunSayisi||urunler.length}
+`+
+    `🔷 *Cam:* ${camYapiTr(bilgi.camYapi)} / ${camRenkTr(bilgi.camRenk)}
+`+
+    `🎨 *Profil:* ${profilTr(bilgi.profil)}
+`+
+    `📐 *Toplam Alan:* ${Number(bilgi.toplamAlan||0).toFixed(2)} m²
+`+
+    `━━━━━━━━━━━━━━━━
+`+
+    `*İMALAT DETAYLARI*
+${urunMetin}
+
+`+
+    `Biga Tamir
+📞 0541 345 00 17
+🌐 bigatamir.com`;
+  pvcWhatsAppAc(msg);
+}
+function pvcMusteriPdf(id){
+  const s=siparisGetir(id); if(!s){alert('Kayıt bulunamadı');return;}
+  const urunler=s.urunler||[];
+  const hizmetler=s.hizmetler||[];
+  const bilgi=pvcGenelBilgi(s);
+  const img=pvcCizimGorseli(s);
+  const w=pvcOpenPrintWindow('PVC Teklif PDF');
+  if(!w) return;
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>PVC Teklif — ${s.musteri||'Müşteri'}</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;color:#111;padding:24px 28px;max-width:780px;margin:0 auto;background:#fff}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+    .kart{background:#f8f9fb;border-radius:8px;padding:11px 14px;border-left:4px solid #F5C400}
+    .kart h3{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:7px;font-weight:800}
+    .kart p{margin-bottom:4px;font-size:13px;line-height:1.5}
+    .cizim-wrap{background:#f0f4f8;border-radius:8px;padding:8px;margin:10px 0;text-align:center}
+    .cizim-wrap img{max-height:210px;object-fit:contain;border-radius:6px;max-width:100%}
+    .fiyat-blok{background:#111;color:#fff;border-radius:10px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+    .fiyat-blok .label{font-size:12px;opacity:.75;line-height:1.5}
+    .fiyat-blok .tutar{font-size:28px;font-weight:900;color:#F5C400}
+    .bilgi{background:#fffbea;border:1px solid #F5C400;border-radius:8px;padding:10px 14px;font-size:12px;color:#444;line-height:1.9;margin-bottom:12px}
+    .footer{border-top:2px solid #F5C400;padding-top:10px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#666}
+    .footer-logo{font-weight:900;font-size:14px;color:#111}.print-btn{margin-top:16px;text-align:center}
+    @media print{.print-btn{display:none}body{padding:15px}}
+  </style></head><body>
+  ${pvcFirmaBaslik(s)}
+  <div style="font-size:13px;font-weight:800;color:#111;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">📋 BİGA TAMİR — PVC FİYAT TEKLİF FORMU</div>
+  <div class="g2">
+    <div class="kart"><h3>Müşteri Bilgileri</h3>
+      <p><b>${s.musteri||'—'}</b></p>
+      <p>📞 ${s.tel||'—'}</p>
+      ${s.not?`<p style="font-size:11px;color:#666">📝 ${s.not}</p>`:''}
+    </div>
+    <div class="kart"><h3>Sistem Özeti</h3>
+      <p><b>Ürün Sayısı:</b> ${bilgi.urunSayisi} kalem</p>
+      <p><b>Cam:</b> ${camYapiTr(bilgi.camYapi)} / ${camRenkTr(bilgi.camRenk)}</p>
+      <p><b>Profil:</b> ${profilTr(bilgi.profil)}</p>
+      <p><b>Toplam Alan:</b> ${bilgi.toplamAlan.toFixed(2)} m²</p>
+    </div>
+  </div>
+  <div style="margin-bottom:12px">
+    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:8px">📦 Ürün Listesi</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <tr style="background:#111;color:#fff">
+        <th style="padding:7px 10px;text-align:left">#</th>
+        <th style="padding:7px 10px;text-align:left">Ürün</th>
+        <th style="padding:7px 10px;text-align:left">Ölçü / Adet</th>
+        <th style="padding:7px 10px;text-align:left">Cam / Profil</th>
+        <th style="padding:7px 10px;text-align:right">Tutar</th>
+      </tr>
+      ${urunler.map((u,i)=>`<tr style="background:${i%2===0?'#f8f9fb':'#fff'}">
+        <td style="padding:6px 10px;border-bottom:1px solid #eee;font-weight:700">${i+1}</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #eee"><b>${urunAdTr(u.urun)}</b>${(u.ekstralar||[]).length?'<br><span style="font-size:10px;color:#888">'+(u.ekstralar||[]).join(', ')+'</span>':''}</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #eee">${u.genislik}×${u.yukseklik} cm · ${u.adet||1} adet</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #eee;font-size:11px">${camYapiTr(u.camYapi)} / ${profilTr(u.profil)}</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;font-weight:700;color:#c47f00">${paraFmt(u.fiyat)}</td>
+      </tr>`).join('')}
+    </table>
+  </div>
+  ${urunler.length?`<div style="page-break-inside:avoid;margin:12px 0;background:#f8fafc;border:1px solid #dde3ec;border-radius:8px;padding:10px">
+    <div style="font-size:10px;font-weight:700;color:#555;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">📐 Teknik Çizimler — İç Görünüş</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start">
+      ${urunler.map((u,i)=>`<div style="background:#fff;border:1px solid #dde3ec;border-radius:6px;padding:6px;flex:0 0 auto">
+        <div style="font-size:9px;font-weight:700;color:#888;margin-bottom:4px;text-align:center">${i+1}. ${urunAdTr(u.urun)} · ${u.adet||1} adet</div>
+        <div style="border-radius:4px;overflow:hidden">${pvcUrunSvgOlustur(u,260,210)}</div>
+      </div>`).join('')}
+    </div>
+  </div>`:(img?`<div style="page-break-inside:avoid;margin:12px 0;background:#f8fafc;border:1px solid #dde3ec;border-radius:8px;padding:10px">
+    <div style="font-size:10px;font-weight:700;color:#555;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">📐 Teknik Çizim — İç Görünüş</div>
+    <div style="width:100%;overflow:hidden;border-radius:6px">${img}</div>
+  </div>`:'')}
+  ${hizmetler.length?`<div style="margin:12px 0 10px">
+    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:8px">🔧 Ek Hizmetler</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      ${hizmetler.map(h=>`<tr>
+        <td style="padding:6px 10px;border-bottom:1px solid #eee">🔧 ${h.adi||h.ad||'—'}</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;font-weight:700;color:#c47f00">${paraFmt(h.fiyat)}</td>
+      </tr>`).join('')}
+    </table>
+  </div>`:''}
+  <div class="fiyat-blok">
+    <div class="label">
+      ${s.urunTop?`Ürünler: ${paraFmt(s.urunTop)}<br>`:''}
+      ${hizmetler.length&&s.hizmetTop?`Hizmetler: ${paraFmt(s.hizmetTop)}<br>`:''}
+      Toplam Teklif Tutarı<br><span style="font-size:10px;opacity:.6">KDV Dahil Değildir</span>
+    </div>
+    <div class="tutar">${paraFmt(s.toplam)}</div>
+  </div>
+  <div class="bilgi">
+    ✅ Montaj işçiliği dahildir &nbsp;·&nbsp; 🛡️ 2 yıl montaj garantisi &nbsp;·&nbsp; ⏳ Teklif geçerlilik: 15 gün<br>
+    📋 Belirtilen fiyatlara KDV dahil değildir &nbsp;·&nbsp; Renk, cam ve model onayından sonra sipariş kesinleşir
+  </div>
+  <div class="footer">
+    <div><div class="footer-logo">BİGA TAMİR</div><div>📞 0541 345 00 17 &nbsp;·&nbsp; 🌐 bigatamir.com</div></div>
+    <div style="text-align:right;color:#aaa">${s.tarih||''} · ${s.sipNo||('PVC-'+s.id)}</div>
+  </div>
+  <div class="print-btn"><button onclick="window.print()" style="background:#111;color:#F5C400;border:none;padding:11px 30px;border-radius:8px;font-size:14px;cursor:pointer;font-weight:900;letter-spacing:.5px">📥 PDF Kaydet / Yazdır</button></div>
+  </body></html>`);
+  w.document.close();
+}
+function pvcImalatPdf(id){
+  const s=siparisGetir(id); if(!s){alert('Kayıt bulunamadı');return;}
+  const urunler=s.urunler||[];
+  const hizmetler=s.hizmetler||[];
+  const gizli=maskeleMusteri(s.musteri);
+  const bilgi=pvcGenelBilgi(s);
+  const img=pvcCizimGorseli(s);
+  const w=pvcOpenPrintWindow('PVC İmalat PDF');
+  if(!w) return;
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>İmalat Formu — ${s.sipNo||('PVC-'+s.id)}</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;color:#111;padding:24px 28px;max-width:780px;margin:0 auto;background:#fff}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+    .kart{background:#f8f9fb;border-radius:8px;padding:11px 14px;border-left:4px solid #111}
+    .kart.sari{border-left-color:#F5C400}
+    .kart h3{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:6px;font-weight:800}
+    .kart p{margin-bottom:3px;font-size:12px;line-height:1.5}
+    .kart p b{color:#111}
+    .ust-serit{background:#111;color:#fff;border-radius:8px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+    .ust-serit .baslik{font-size:13px;font-weight:900;letter-spacing:.5px}
+    .ust-serit .no{font-size:16px;font-weight:900;color:#F5C400}
+    .cizim-wrap{background:#f0f4f8;border:1px solid #dde3ec;border-radius:8px;padding:8px;margin:10px 0;text-align:center}
+    .cizim-wrap img{max-height:220px;object-fit:contain;border-radius:6px;max-width:100%;background:#f8fafc}
+    .ozet-serit{background:#F5C400;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;font-weight:700;color:#111}
+    .detay-tablo{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12px}
+    .detay-tablo th{background:#111;color:#fff;padding:7px 10px;text-align:left;font-size:11px}
+    .detay-tablo td{padding:7px 10px;border-bottom:1px solid #eee;vertical-align:top}
+    .detay-tablo tr:nth-child(even) td{background:#f8f9fb}
+    .footer{border-top:3px solid #F5C400;padding-top:10px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#666}
+    .print-btn{margin-top:16px;text-align:center}
+    @media print{.print-btn{display:none}body{padding:15px}}
+  </style></head><body>
+  ${pvcFirmaBaslik(s)}
+  <div class="ust-serit"><div class="baslik">🔧 BİGA TAMİR — PVC İMALAT / SİPARİŞ FORMU</div><div class="no">${s.sipNo||('PVC-'+s.id)}</div></div>
+  <div class="g2">
+    <div class="kart sari">
+      <h3>Genel Bilgiler</h3>
+      <p><b>Ürün Sayısı:</b> ${bilgi.urunSayisi}</p>
+      <p><b>Cam:</b> ${camYapiTr(bilgi.camYapi)} / ${camRenkTr(bilgi.camRenk)}</p>
+      <p><b>Profil:</b> ${profilTr(bilgi.profil)}</p>
+      <p><b>Toplam Alan:</b> ${bilgi.toplamAlan.toFixed(2)} m²</p>
+    </div>
+    <div class="kart">
+      <h3>Müşteri Ref</h3>
+      <p><b>${gizli}</b></p>
+      <p style="color:#aaa;font-size:11px">Müşteri detayları gizlenmiştir</p>
+      <p style="margin-top:6px"><b>Sipariş:</b> ${s.sipNo||('PVC-'+s.id)}</p>
+      <p><b>Tarih:</b> ${s.tarih||'—'}</p>
+    </div>
+  </div>
+  <table class="detay-tablo">
+    <tr><th>Parça</th><th>Ölçü</th><th>Sistem / Detay</th><th>Özel Durumlar</th></tr>
+    ${urunler.length?urunler.map((u,i)=>`<tr>
+      <td><b>${i+1}. ${urunAdTr(u.urun)}</b></td>
+      <td><b>${u.genislik}×${u.yukseklik} cm</b></td>
+      <td>${pvcAcilisYonuTr(u)}<br>${camYapiTr(u.camYapi)} · ${camRenkTr(u.camRenk)}<br>${profilTr(u.profil)} · ${u.adet||1} adet</td>
+      <td style="font-size:11px">${pvcOzelDurumlarTr(u)}</td>
+    </tr>`).join(''):`<tr><td colspan="4">Eski kayıtta imalat detayı tutulmamış.</td></tr>`}
+  </table>
+  ${urunler.length?`<div style="page-break-inside:avoid;margin:10px 0;background:#f8fafc;border:1px solid #dde3ec;border-radius:8px;padding:10px">
+    <div style="font-size:10px;font-weight:700;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">📐 Teknik Çizimler — İç Görünüş</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start">
+      ${urunler.map((u,i)=>`<div style="background:#fff;border:1px solid #dde3ec;border-radius:6px;padding:5px;flex:0 0 auto">
+        <div style="font-size:8px;font-weight:700;color:#555;margin-bottom:3px;text-align:center">${i+1}. ${urunAdTr(u.urun)}</div>
+        <div style="font-size:8px;color:#888;margin-bottom:3px;text-align:center">${pvcAcilisYonuTr(u)}</div>
+        <div style="border-radius:4px;overflow:hidden">${pvcUrunSvgOlustur(u,260,210)}</div>
+      </div>`).join('')}
+    </div>
+  </div>`:(img?`<div style="page-break-inside:avoid;margin:10px 0;background:#f8fafc;border:1px solid #dde3ec;border-radius:8px;padding:10px">
+    <div style="font-size:10px;font-weight:700;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">📐 Teknik Çizim — İç Görünüş</div>
+    <div style="width:100%;overflow:hidden;border-radius:6px">${img}</div>
+  </div>`:'')}
+  ${hizmetler.length?`<div style="margin:10px 0">
+    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#666;background:#f8f9fb;padding:6px 10px;border-left:4px solid #F5C400;margin-bottom:6px">🔧 EK HİZMETLER / SİNEKLİK - AKSESUAR</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <tr style="background:#111;color:#fff"><th style="padding:6px 10px;text-align:left">Hizmet / Ürün</th><th style="padding:6px 10px;text-align:right">Tutar</th></tr>
+      ${hizmetler.map(h=>`<tr>
+        <td style="padding:6px 10px;border-bottom:1px solid #eee">🔧 ${h.adi||h.ad||'—'}</td>
+        <td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;font-weight:700">${paraFmt(h.fiyat)}</td>
+      </tr>`).join('')}
+    </table>
+  </div>`:''}
+  <div class="ozet-serit">📐 Toplam Alan: <b>${bilgi.toplamAlan.toFixed(2)} m²</b> &nbsp;·&nbsp; 🎨 Profil: <b>${profilTr(bilgi.profil)}</b> &nbsp;·&nbsp; 🔷 Cam: <b>${camYapiTr(bilgi.camYapi)} / ${camRenkTr(bilgi.camRenk)}</b></div>
+  <div class="footer">
+    <div><div style="font-weight:900;font-size:13px">BİGA TAMİR</div><div>📞 0541 345 00 17 &nbsp;·&nbsp; 🌐 bigatamir.com</div></div>
+    <div style="text-align:right;color:#aaa">${s.tarih||''} · ${s.sipNo||('PVC-'+s.id)}</div>
+  </div>
+  <div class="print-btn"><button onclick="window.print()" style="background:#F5C400;color:#111;border:none;padding:11px 30px;border-radius:8px;font-size:14px;cursor:pointer;font-weight:900;letter-spacing:.5px">📥 İmalat PDF Kaydet</button></div>
+  </body></html>`);
+  w.document.close();
+}
+
+
+// ===== SVG ÇİZİM ENGINE =====
+
+// Renk paletleri
+function profilR(p){
+  if(p==='antrasit') return {kasa:'#4a5568',kanat:'#5a6475',kenar:'#2d3748',cam_cerceve:'#3a4350'};
+  if(p==='ahsap')    return {kasa:'#7a5535',kanat:'#8b6340',kenar:'#5a3d20',cam_cerceve:'#6b4d2e'};
+  return                    {kasa:'#b0bfcc',kanat:'#c8d4e0',kenar:'#8a9eb0',cam_cerceve:'#9aaabb'};
+}
+function camR(r){
+  if(r==='fume')  return {fill:'rgba(50,80,50,0.18)',stroke:'rgba(60,90,55,0.5)',glare:'rgba(80,110,70,0.12)'};
+  if(r==='buzlu') return {fill:'rgba(200,210,230,0.22)',stroke:'rgba(170,185,210,0.6)',glare:'rgba(220,230,245,0.18)'};
+  return                 {fill:'rgba(180,210,255,0.13)',stroke:'rgba(100,165,230,0.45)',glare:'rgba(200,225,255,0.12)'};
+}
+
+function ciz(){
+  const wrap = document.getElementById('cizimSvgWrap');
+  if(!wrap) return;
+
+  const VW=340, VH=290;
+  const mg=42;
+  const usableW = VW - mg*2 - 10;
+  const usableH = VH - mg*2 - 10;
+  const oran = Math.min(usableW/S.genislik, usableH/S.yukseklik);
+  const cW = S.genislik*oran, cH = S.yukseklik*oran;
+  const x0 = (VW-cW)/2, y0 = (VH-cH)/2 - 5;
+
+  const pr = profilR(S.profil);
+  const cr = camR(S.camRenk);
+  const KK=7, DK=5; // kasa kalınlığı, dikme kalınlığı
+
+  let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${VW}" height="${VH}" viewBox="0 0 ${VW} ${VH}" style="background:#f8fafc;display:block">`;
+
+  // Izgara arka plan
+  svg += `<defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.5"/>
+    </pattern>
+    <filter id="golge"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.12)"/></filter>
+  </defs>`;
+  svg += `<rect width="${VW}" height="${VH}" fill="url(#grid)"/>`;
+
+  // Dış kasa gölgesi
+  svg += `<rect x="${x0}" y="${y0}" width="${cW}" height="${cH}" rx="2" fill="rgba(0,0,0,0.08)" transform="translate(2,3)"/>`;
+
+  // Dış kasa (4 kenar)
+  svg += `<rect x="${x0}" y="${y0}" width="${cW}" height="${KK}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.8"/>`;
+  svg += `<rect x="${x0}" y="${y0+cH-KK}" width="${cW}" height="${KK}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.8"/>`;
+  svg += `<rect x="${x0}" y="${y0}" width="${KK}" height="${cH}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.8"/>`;
+  svg += `<rect x="${x0+cW-KK}" y="${y0}" width="${KK}" height="${cH}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.8"/>`;
+  // Dış kasa outline
+  svg += `<rect x="${x0}" y="${y0}" width="${cW}" height="${cH}" fill="none" stroke="${pr.kenar}" stroke-width="1.2"/>`;
+
+  // Dikey dikmeler
+  const dikey = S.dikme+1, yatay = S.yDikme+1;
+  for(let i=1;i<=S.dikme;i++){
+    const dx = x0+(cW/dikey)*i - DK/2;
+    svg += `<rect x="${dx}" y="${y0}" width="${DK}" height="${cH}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+  }
+
+  // Yatay dikme pozisyonları
+  const yatayYler=[];
+  if(S.yDikme>=1) yatayYler.push(y0+cH-(S.yY1*oran));
+  if(S.yDikme>=2) yatayYler.push(y0+cH-(S.yY2*oran));
+  yatayYler.forEach(yy=>{
+    svg += `<rect x="${x0}" y="${yy-DK/2}" width="${cW}" height="${DK}" fill="${pr.kasa}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+  });
+
+  // Bölme sınırlarını hesapla
+  const xS=[x0+KK];
+  for(let i=1;i<=S.dikme;i++) xS.push(x0+(cW/dikey)*i-DK/2);
+  xS.push(x0+cW-KK);
+
+  // yS: yukarıdan aşağıya sıralı (yi=0 = üst koordinat)
+  // yatayYler alttan ölçülüyor, küçük pixel-y = yukarıda
+  const yatayYlerSirali = yatayYler.slice().sort((a,b)=>a-b); // küçükten büyüğe
+  const yS=[y0+KK];
+  yatayYlerSirali.forEach(yy=>yS.push(yy+DK/2));
+  yS.push(y0+cH-KK);
+  // bolmeler[0]=alt bölme, yi=0=üst → idx=(yatay-1-yi)*dikey+xi ile eşleştir
+
+  // Her bölme
+  for(let yi=0;yi<yatay;yi++){
+    for(let xi=0;xi<dikey;xi++){
+      // bolmeler[0]=alt, yi=0=üst → (yatay-1-yi) ile al
+      const idx=(yatay-1-yi)*dikey+xi;
+      const b=S.bolmeler[idx]||{kanat:'sabit'};
+      const bx=xS[xi], bw=xS[xi+1]-xS[xi];
+      const by=yS[yi], bh=yS[yi+1]-yS[yi];
+      svg += svgBolme(bx,by,bw,bh,b,cr,pr,KK);
+    }
+  }
+
+  // Ölçü çizgileri
+  const olcuRenk='#3b82f6';
+  const altY = y0+cH+16;
+  svg += `<line x1="${x0}" y1="${altY}" x2="${x0+cW}" y2="${altY}" stroke="${olcuRenk}" stroke-width="1"/>`;
+  svg += `<line x1="${x0}" y1="${altY-4}" x2="${x0}" y2="${altY+4}" stroke="${olcuRenk}" stroke-width="1"/>`;
+  svg += `<line x1="${x0+cW}" y1="${altY-4}" x2="${x0+cW}" y2="${altY+4}" stroke="${olcuRenk}" stroke-width="1"/>`;
+  svg += `<text x="${x0+cW/2}" y="${altY+9}" text-anchor="middle" fill="${olcuRenk}" font-size="8" font-weight="700" font-family="Outfit,Arial">${S.genislik} cm</text>`;
+
+  const sagX = x0+cW+16;
+  svg += `<line x1="${sagX}" y1="${y0}" x2="${sagX}" y2="${y0+cH}" stroke="${olcuRenk}" stroke-width="1"/>`;
+  svg += `<line x1="${sagX-4}" y1="${y0}" x2="${sagX+4}" y2="${y0}" stroke="${olcuRenk}" stroke-width="1"/>`;
+  svg += `<line x1="${sagX-4}" y1="${y0+cH}" x2="${sagX+4}" y2="${y0+cH}" stroke="${olcuRenk}" stroke-width="1"/>`;
+  svg += `<text x="${sagX+10}" y="${y0+cH/2}" text-anchor="middle" fill="${olcuRenk}" font-size="8" font-weight="700" font-family="Outfit,Arial" transform="rotate(-90,${sagX+10},${y0+cH/2})">${S.yukseklik} cm</text>`;
+
+  // Başlık bar
+  svg += `<rect x="0" y="0" width="${VW}" height="16" fill="#1e3a5f" opacity="0.85"/>`;
+  svg += `<text x="6" y="11" fill="#93c5fd" font-size="7.5" font-weight="700" font-family="Outfit,Arial">BİGA TAMİR · PVC ÇİZİM · İÇ GÖRÜNÜŞ</text>`;
+  const tipAd = {pencere:'Pencere',kapi:'Kapı',camkapi:'Cam Kapı'}[S.urun]||'';
+  const camTip = {tek:'Tek Cam',isicam:'Isıcam'}[S.camYapi]||'';
+  const profilAd = {beyaz:'Beyaz',antrasit:'Antrasit',ahsap:'Ahşap'}[S.profil]||'';
+  svg += `<text x="${VW-6}" y="11" fill="#60a5fa" font-size="7.5" font-weight="700" font-family="Outfit,Arial" text-anchor="end">${tipAd} · ${S.genislik}×${S.yukseklik} · ${camTip} · ${profilAd}</text>`;
+
+  // Ekstralar
+  if(S.ekstralar && S.ekstralar.menfez){
+    const mx=x0+cW-KK-24, my=y0+KK+8;
+    svg += `<rect x="${mx}" y="${my}" width="20" height="13" fill="rgba(100,180,255,0.2)" stroke="rgba(100,180,255,0.6)" stroke-width="0.8"/>`;
+    for(let i=1;i<4;i++) svg += `<line x1="${mx+i*5}" y1="${my}" x2="${mx+i*5}" y2="${my+13}" stroke="rgba(100,180,255,0.5)" stroke-width="0.7"/>`;
+    svg += `<text x="${mx+10}" y="${my+21}" text-anchor="middle" fill="rgba(100,180,255,0.8)" font-size="6" font-family="Outfit,Arial">MNF</text>`;
+  }
+  if(S.ekstralar && S.ekstralar.kombi){
+    const kx=x0+KK+16, ky=y0+cH-KK-16;
+    svg += `<circle cx="${kx}" cy="${ky}" r="8" fill="none" stroke="rgba(245,158,11,0.7)" stroke-width="1.5"/>`;
+    svg += `<text x="${kx}" y="${ky+18}" text-anchor="middle" fill="rgba(245,158,11,0.8)" font-size="6" font-family="Outfit,Arial">KB</text>`;
+  }
+
+  svg += '</svg>';
+  wrap.innerHTML = svg;
+
+  // Cam özet güncelle
+  const el = document.getElementById('camOzet');
+  if(el){
+    const ca=((S.genislik-7)*(S.yukseklik-7)/10000).toFixed(2);
+    el.textContent='Cam: ~'+ca+' m²';
+  }
+}
+
+function svgBolme(bx,by,bw,bh,b,cr,pr,KK){
+  let s='';
+  const CK=4; // kanat çerçeve kalınlığı
+  const cx=bx+bw/2, cy=by+bh/2;
+  const ix=bx+CK, iy=by+CK, iw=bw-CK*2, ih=bh-CK*2;
+
+  // Lambiri
+  if(b.kanat==='lambiri'){
+    s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="rgba(160,120,70,0.2)" stroke="rgba(160,120,70,0.5)" stroke-width="1"/>`;
+    const aralik=Math.max(5,bw/Math.round(bw/9));
+    for(let lx=bx+aralik;lx<bx+bw;lx+=aralik)
+      s+=`<line x1="${lx}" y1="${by}" x2="${lx}" y2="${by+bh}" stroke="rgba(180,140,80,0.5)" stroke-width="0.8"/>`;
+    if(bw>35&&bh>18) s+=`<text x="${cx}" y="${cy+3}" text-anchor="middle" fill="rgba(160,120,70,0.8)" font-size="7" font-family="Outfit,Arial">LAMBİRİ</text>`;
+    return s;
+  }
+
+  // Cam alanı (arka plan)
+  s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="${cr.fill}" stroke="${cr.stroke}" stroke-width="0.6"/>`;
+
+  // Sabit cam - çapraz çizgiler
+  if(b.kanat==='sabit'){
+    s+=`<line x1="${bx+2}" y1="${by+2}" x2="${bx+bw-2}" y2="${by+bh-2}" stroke="rgba(150,185,220,0.2)" stroke-width="0.8"/>`;
+    s+=`<line x1="${bx+bw-2}" y1="${by+2}" x2="${bx+2}" y2="${by+bh-2}" stroke="rgba(150,185,220,0.2)" stroke-width="0.8"/>`;
+    // Cam yansıması
+    s+=`<rect x="${bx+3}" y="${by+3}" width="${bw*0.35}" height="${bh*0.3}" fill="${cr.glare}" rx="1"/>`;
+    return s;
+  }
+
+  // Kanat çerçevesi
+  s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${CK}" fill="${pr.kanat}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+  s+=`<rect x="${bx}" y="${by+bh-CK}" width="${bw}" height="${CK}" fill="${pr.kanat}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+  s+=`<rect x="${bx}" y="${by}" width="${CK}" height="${bh}" fill="${pr.kanat}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+  s+=`<rect x="${bx+bw-CK}" y="${by}" width="${CK}" height="${bh}" fill="${pr.kanat}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+  s+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="none" stroke="${pr.kenar}" stroke-width="0.8"/>`;
+  // Cam yansıması
+  s+=`<rect x="${ix+2}" y="${iy+2}" width="${iw*0.3}" height="${ih*0.25}" fill="${cr.glare}" rx="1"/>`;
+
+  // Açılış çizgileri ve donatı (iç görünüş)
+  if(b.kanat==='sol'){
+    // Menteşe SAĞDA, kapı/pencere SOLA açılır
+    s+=`<line x1="${bx+bw-CK}" y1="${cy}" x2="${bx+CK}" y2="${by+CK}" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>`;
+    s+=`<line x1="${bx+bw-CK}" y1="${cy}" x2="${bx+CK}" y2="${by+bh-CK}" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>`;
+    s+=svgOk(bx+bw-CK,cy,bx+CK+(iw*0.15),cy,'#0ea5e9');
+    s+=svgKol(cx-iw*0.2,cy,'sol',bh);
+    s+=svgMentese(bx+bw-CK/2,by+CK+2,by+bh-CK-2,'sag');
+  } else if(b.kanat==='sag'){
+    // Menteşe SOLDA, kapı/pencere SAĞA açılır
+    s+=`<line x1="${bx+CK}" y1="${cy}" x2="${bx+bw-CK}" y2="${by+CK}" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>`;
+    s+=`<line x1="${bx+CK}" y1="${cy}" x2="${bx+bw-CK}" y2="${by+bh-CK}" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>`;
+    s+=svgOk(bx+CK,cy,bx+bw-CK-(iw*0.15),cy,'#0ea5e9');
+    s+=svgKol(cx+iw*0.2,cy,'sag',bh);
+    s+=svgMentese(bx+CK/2,by+CK+2,by+bh-CK-2,'sol');
+  } else if(b.kanat==='vasistas'){
+    s+=`<line x1="${bx+CK}" y1="${by+bh-CK}" x2="${cx}" y2="${by+CK}" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>`;
+    s+=`<line x1="${bx+bw-CK}" y1="${by+bh-CK}" x2="${cx}" y2="${by+CK}" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>`;
+    s+=svgOk(cx,cy,cx,cy-ih*0.22,'#0ea5e9');
+    s+=svgKolVasistas(cx,cy+ih*0.12,bw);
+    // Menteşe altta
+    s+=`<rect x="${bx+bw*0.3}" y="${by+bh-CK-2}" width="${bw*0.15}" height="5" rx="1" fill="${pr.kanat}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+    s+=`<rect x="${bx+bw*0.55}" y="${by+bh-CK-2}" width="${bw*0.15}" height="5" rx="1" fill="${pr.kanat}" stroke="${pr.kenar}" stroke-width="0.7"/>`;
+  } else if(b.kanat==='sol-vas'){
+    s+=`<line x1="${bx+bw-CK}" y1="${cy}" x2="${bx+CK}" y2="${by+CK}" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>`;
+    s+=`<line x1="${bx+bw-CK}" y1="${cy}" x2="${bx+CK}" y2="${by+bh-CK}" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>`;
+    s+=`<line x1="${bx+CK}" y1="${by+bh-CK}" x2="${cx}" y2="${by+CK}" stroke="#0ea5e9" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.5"/>`;
+    s+=`<line x1="${bx+bw-CK}" y1="${by+bh-CK}" x2="${cx}" y2="${by+CK}" stroke="#0ea5e9" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.5"/>`;
+    s+=svgOk(bx+bw-CK,cy,bx+CK+(iw*0.15),cy,'#0ea5e9');
+    s+=svgKol(cx-iw*0.2,cy,'sol',bh);
+    s+=svgMentese(bx+bw-CK/2,by+CK+2,by+bh-CK-2,'sag');
+  } else if(b.kanat==='sag-vas'){
+    s+=`<line x1="${bx+CK}" y1="${cy}" x2="${bx+bw-CK}" y2="${by+CK}" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>`;
+    s+=`<line x1="${bx+CK}" y1="${cy}" x2="${bx+bw-CK}" y2="${by+bh-CK}" stroke="#2563eb" stroke-width="1.1" stroke-dasharray="3,2"/>`;
+    s+=`<line x1="${bx+CK}" y1="${by+bh-CK}" x2="${cx}" y2="${by+CK}" stroke="#0ea5e9" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.5"/>`;
+    s+=`<line x1="${bx+bw-CK}" y1="${by+bh-CK}" x2="${cx}" y2="${by+CK}" stroke="#0ea5e9" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.5"/>`;
+    s+=svgOk(bx+CK,cy,bx+bw-CK-(iw*0.15),cy,'#0ea5e9');
+    s+=svgKol(cx+iw*0.2,cy,'sag',bh);
+    s+=svgMentese(bx+CK/2,by+CK+2,by+bh-CK-2,'sol');
+  }
+  return s;
+}
+
+function svgOk(x1,y1,x2,y2,renk){
+  const a=Math.atan2(y2-y1,x2-x1), s=6;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${renk}" stroke-width="1.8"/>
+  <polygon points="${x2},${y2} ${x2-s*Math.cos(a-.4)},${y2-s*Math.sin(a-.4)} ${x2-s*Math.cos(a+.4)},${y2-s*Math.sin(a+.4)}" fill="${renk}"/>`;
+}
+
+function svgKol(x,y,yon,bh){
+  // Kapı kolu: uzun dikey gövde + L çıkıntı + top nokta
+  const kolH = Math.min(bh*0.22, 28);
+  const kolW = 5;
+  const y1=y-kolH/2, y2=y+kolH/2;
+  const topuzR=2.5;
+  let s='';
+  if(yon==='sol'){
+    // Kol gövdesi
+    s+=`<rect x="${x-kolW/2}" y="${y1}" width="${kolW}" height="${kolH}" rx="2" fill="#c8d4e0" stroke="#8a9eb0" stroke-width="0.8"/>`;
+    // L çıkıntı sağa (çünkü kol sol tarafa yakın)
+    s+=`<rect x="${x-kolW/2}" y="${y2-5}" width="${kolW+6}" height="4" rx="1.5" fill="#c8d4e0" stroke="#8a9eb0" stroke-width="0.7"/>`;
+    // Üst topuz
+    s+=`<circle cx="${x}" cy="${y1}" r="${topuzR}" fill="#a0b0c0" stroke="#8a9eb0" stroke-width="0.7"/>`;
+  } else {
+    s+=`<rect x="${x-kolW/2}" y="${y1}" width="${kolW}" height="${kolH}" rx="2" fill="#c8d4e0" stroke="#8a9eb0" stroke-width="0.8"/>`;
+    s+=`<rect x="${x-kolW-6}" y="${y2-5}" width="${kolW+6}" height="4" rx="1.5" fill="#c8d4e0" stroke="#8a9eb0" stroke-width="0.7"/>`;
+    s+=`<circle cx="${x}" cy="${y1}" r="${topuzR}" fill="#a0b0c0" stroke="#8a9eb0" stroke-width="0.7"/>`;
+  }
+  return s;
+}
+
+function svgKolVasistas(x,y,bw){
+  // Vasistas kolu: yatay çubuk ortada
+  const kolW=Math.min(bw*0.35,30);
+  return `<rect x="${x-kolW/2}" y="${y-3}" width="${kolW}" height="6" rx="2" fill="#c8d4e0" stroke="#8a9eb0" stroke-width="0.8"/>
+  <circle cx="${x}" cy="${y}" r="2.5" fill="#a0b0c0" stroke="#8a9eb0" stroke-width="0.7"/>`;
+}
+
+function svgMentese(x,y1,y2,taraf){
+  // 3 adet menteşe
+  const aralik=(y2-y1)/3;
+  const mW=5, mH=9;
+  const mx = taraf==='sag' ? x-mW+1 : x-1;
+  let s='';
+  [y1+aralik*0.5, y1+aralik*1.5, y1+aralik*2.5].forEach(my=>{
+    s+=`<rect x="${mx}" y="${my-mH/2}" width="${mW}" height="${mH}" rx="1" fill="#a0b8cc" stroke="#7a9ab0" stroke-width="0.7"/>`;
+    s+=`<line x1="${mx+1}" y1="${my-mH/4}" x2="${mx+mW-1}" y2="${my-mH/4}" stroke="#7a9ab0" stroke-width="0.5"/>`;
+    s+=`<line x1="${mx+1}" y1="${my+mH/4}" x2="${mx+mW-1}" y2="${my+mH/4}" stroke="#7a9ab0" stroke-width="0.5"/>`;
+  });
+  return s;
+}
+
+
+
+// ===== TAB =====
+function goster(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  ['cizim','teklif','tekliflerim'].forEach((t,i)=>{if(t===id)document.querySelectorAll('.tab')[i].classList.add('active');});
+  if(id==='teklif'){sepetRender();teklifOzetGuncelle();}
+  if(id==='tekliflerim')pvcTeklifleriYukle();
+}
+
+// ===== BAŞLANGIÇ =====
+bolmeleriGuncelle();
+ciz();
+bannerGuncelle();
+
+// ─── SUPABASE DIRECT FETCH (CDN yok, doğrudan REST) ───
+let pvcMusteriler=[];
+const PVC_LOCAL_KEY='bt_pvc_teklifler_v1';
+function pvcLocalOku(){
+  try{
+    const raw=localStorage.getItem(PVC_LOCAL_KEY);
+    const arr=raw?JSON.parse(raw):[];
+    return Array.isArray(arr)?arr:[];
+  }catch(e){return [];}
+}
+function pvcLocalYaz(list){
+  try{ localStorage.setItem(PVC_LOCAL_KEY, JSON.stringify(Array.isArray(list)?list:[])); }catch(e){}
+}
+function pvcLocalEkle(kayit){
+  const list=pvcLocalOku();
+  list.unshift(kayit);
+  pvcLocalYaz(list);
+  return kayit;
+}
+function pvcLocalSilById(id){
+  const list=pvcLocalOku().filter(x=>String(x.id)!==String(id));
+  pvcLocalYaz(list);
+}
+
+async function pvcGet(table,params=''){
+  try{
+    const r=await fetch(`${_PVC_SU}/rest/v1/${table}?${params}`,{headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK}});
+    if(!r.ok) return [];
+    return await r.json();
+  }catch(e){return [];}
+}
+async function pvcPost(table,body){
+  try{
+    const r=await fetch(`${_PVC_SU}/rest/v1/${table}`,{
+      method:'POST',
+      headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK,'Content-Type':'application/json','Prefer':'return=representation'},
+      body:JSON.stringify(body)
+    });
+    const txt=await r.text();
+    if(!r.ok) throw new Error(txt);
+    const d=JSON.parse(txt);
+    return {data:Array.isArray(d)?d[0]:d, error:null};
+  }catch(e){return {data:null, error:e};}
+}
+
+async function pvcSbInit(){
+  pvcMusteriler=await pvcGet('bt_musteriler','order=ad.asc');
+}
+
+function pvcMusteriOneri(v){
+  const el=document.getElementById('pvcMusteriOneriL');
+  const q=(v||'').toLowerCase().trim();
+  if(q.length<2){el.style.display='none';return;}
+  const r=pvcMusteriler.filter(m=>(m.ad||'').toLowerCase().includes(q)).slice(0,5);
+  if(!r.length){el.style.display='none';return;}
+  el.innerHTML=r.map(m=>`<div onclick="pvcMusteriSec(${m.id})" style="padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--border);font-size:13px;font-weight:600">${m.ad}<span style="color:var(--muted);font-size:11px;margin-left:8px">${m.telefon||''}</span></div>`).join('');
+  el.style.display='block';
+}
+function pvcMusteriSec(id){
+  const m=pvcMusteriler.find(x=>x.id===id); if(!m) return;
+  document.getElementById('musteriAdi').value=m.ad||'';
+  document.getElementById('musteriTel').value=m.telefon||'';
+  document.getElementById('musteriNot').value=m.adres||'';
+  document.getElementById('musteriDbId').value=m.id;
+  document.getElementById('pvcMusteriOneriL').style.display='none';
+}
+
+async function pvcMusteriKaydetVeyaBul(){
+  const ad=(document.getElementById('musteriAdi').value||'').trim();
+  if(!ad) return null;
+  const mevcutId=document.getElementById('musteriDbId').value;
+  if(mevcutId) return parseInt(mevcutId);
+  const tel=(document.getElementById('musteriTel')?.value||'').trim();
+  const mevcut=pvcMusteriler.find(m=>m.ad.toLowerCase()===ad.toLowerCase());
+  if(mevcut){ document.getElementById('musteriDbId').value=mevcut.id; return mevcut.id; }
+  const {data}=await pvcPost('bt_musteriler',{ad,telefon:tel||null});
+  if(data){ pvcMusteriler.push(data); document.getElementById('musteriDbId').value=data.id; return data.id; }
+  return null;
+}
+
+
+let _pvcTeklifler=[];
+let _pvcTeklifYuklendi=false;
+
+async function pvcTeklifleriYukle(){
+  await pvcTeklifleriYenile();
+}
+
+async function pvcTeklifleriYenile(){
+  const el=document.getElementById('pvcTeklifListesi');
+  el.innerHTML='<div style="text-align:center;padding:30px;color:var(--muted)">⏳ Yükleniyor...</div>';
+
+  // ── Supabase'den tam detaylı teklifler ──
+  let sbTeklifler=[];
+  try{
+    const r=await fetch(`${_PVC_SU}/rest/v1/bt_pvc_teklifler?order=olusturma_tarihi.desc`,{
+      headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK}
+    });
+    if(r.ok) sbTeklifler=await r.json();
+  }catch(e){ console.warn('bt_pvc_teklifler yükleme hatası:',e); }
+
+  // ── Lokal fallback (offline veya Supabase'e yazılamayanlar) ──
+  const localList=pvcLocalOku();
+
+  // ── bt_isler (Tamir Defteri özet kayıtları) ──
+  let sbIsler=[];
+  try{
+    const r=await fetch(`${_PVC_SU}/rest/v1/bt_isler?modul=eq.pvc&order=id.desc`,{
+      headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK}
+    });
+    if(r.ok) sbIsler=await r.json();
+  }catch(e){}
+
+  _pvcTeklifler={local:localList, sb:sbIsler, teklifler:sbTeklifler};
+  _pvcTeklifYuklendi=true;
+  pvcTeklifleriRender();
+}
+
+function pvcTeklifleriRender(){
+  const el=document.getElementById('pvcTeklifListesi');
+  const {local,sb,teklifler}=_pvcTeklifler;
+  const sbTeklifler=teklifler||[];
+
+  let html='';
+
+  // ── Supabase'deki tam detaylı teklifler (her cihazdan görünür) ──
+  if(sbTeklifler.length){
+    html+=`<div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">☁️ Teklifler (${sbTeklifler.length})</div>`;
+    html+=sbTeklifler.map(s=>{
+      const ozet=(s.genel_bilgi?.urunOzet||[]).slice(0,3).join(' · ');
+      return `<div onclick="pvcSbTeklifDetayAc('${s.id}')" style="background:var(--card2,#1a2332);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <div style="font-size:15px;font-weight:800">${s.musteri||'—'}</div>
+          <span style="font-size:11px;background:rgba(63,185,80,.12);color:#3fb950;padding:2px 8px;border-radius:8px;font-weight:700">${Number(s.toplam||0).toLocaleString('tr-TR')}₺</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:5px">${s.sip_no||''} · ${s.tarih||''}</div>
+        <div style="font-size:12px;color:var(--muted)">${ozet||'—'}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // ── Lokal fallback (Supabase'e yazılamayan kayıtlar) ──
+  if(local.length){
+    html+=`<div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin:${sbTeklifler.length?'16px':0} 0 8px">📱 Lokal (${local.length})</div>`;
+    html+=local.map(s=>`
+      <div onclick="pvcLocalDetayAc('${s.id}')" style="background:var(--card2,#1a2332);border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <div style="font-size:15px;font-weight:800">${s.musteri||'—'}</div>
+          <span style="font-size:11px;background:rgba(245,158,11,.15);color:#d29922;padding:2px 8px;border-radius:8px;font-weight:700">${Number(s.toplam||0).toLocaleString('tr-TR')}₺ ⚠️</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:5px">${s.sipNo||''} · ${s.tarih||''}</div>
+        <div style="font-size:12px;color:var(--muted)">${(s.urunOzet||[]).slice(0,3).join(' · ')||'—'}</div>
+      </div>`).join('');
+  }
+
+  // ── bt_isler özet kayıtları ──
+  if(sb.length){
+    const durumRenk={teklif:'rgba(139,92,246,.2)',bekliyor:'rgba(245,158,11,.15)',devam:'rgba(59,130,246,.15)',tamamlandi:'rgba(63,185,80,.15)',iptal:'rgba(248,81,73,.15)'};
+    const durumClr={teklif:'#a78bfa',bekliyor:'#d29922',devam:'#58a6ff',tamamlandi:'#3fb950',iptal:'#f85149'};
+    const durumAd={teklif:'Teklif',bekliyor:'Bekliyor',devam:'Devam',tamamlandi:'Tamamlandı',iptal:'İptal'};
+    html+=`<div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin:${(sbTeklifler.length||local.length)?'16px':0} 0 8px">📋 Tamir Defteri (${sb.length})</div>`;
+    html+=sb.map(is=>`
+      <div onclick="pvcSbDetayAc(${is.id})" style="background:var(--card2,#1a2332);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <div style="font-size:15px;font-weight:800">${is.musteri_ad||'—'}</div>
+          <span style="background:${durumRenk[is.durum]||'rgba(255,255,255,.1)'};color:${durumClr[is.durum]||'#aaa'};font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px">${durumAd[is.durum]||is.durum}</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:5px">${is.aciklama||'—'}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${is.tarih?`<span style="font-size:11px;background:rgba(255,255,255,.06);padding:2px 7px;border-radius:7px">📅 ${is.tarih}</span>`:''}
+          ${is.iscilik?`<span style="font-size:11px;background:rgba(63,185,80,.12);color:#3fb950;padding:2px 7px;border-radius:7px;font-weight:700">${Number(is.iscilik).toLocaleString('tr-TR')}₺</span>`:''}
+        </div>
+      </div>`).join('');
+  }
+
+  if(!sbTeklifler.length && !local.length && !sb.length){
+    html='<div style="text-align:center;padding:40px;color:var(--muted)">Henüz kayıtlı PVC teklifi yok</div>';
+  }
+  el.innerHTML=html;
+}
+
+function pvcLocalDetayAc(id){
+  const s=(_pvcTeklifler.local||[]).find(x=>String(x.id)===String(id));
+  if(!s){alert('Kayıt bulunamadı');return;}
+  const urunler=s.urunler||[];
+  const hizmetler=s.hizmetler||[];
+  
+  let h=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;padding-right:30px">
+      <div>
+        <div style="font-size:10px;background:rgba(16,185,129,.15);color:#10b981;padding:2px 8px;border-radius:10px;font-weight:700;display:inline-block;margin-bottom:6px">PVC Doğrama</div>
+        <div style="font-size:20px;font-weight:900">${s.musteri||'—'}</div>
+        ${s.tel?`<div style="font-size:12px;color:var(--muted)">📞 ${s.tel}</div>`:''}
+        ${s.not?`<div style="font-size:12px;color:var(--muted)">📝 ${s.not}</div>`:''}
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:11px;color:var(--muted)">${s.sipNo||''}</div>
+        <div style="font-size:11px;color:var(--muted)">${s.tarih||''}</div>
+      </div>
+    </div>`;
+  
+  // Ürünler
+  if(urunler.length){
+    h+=`<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">ÜRÜNLER</div>`;
+    h+=urunler.map((u,i)=>`
+      <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:11px 13px;margin-bottom:7px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div style="font-size:13px;font-weight:800">${i+1}. ${urunAdTr(u.urun)}</div>
+          <div style="font-size:13px;font-weight:900;color:#3fb950">${paraFmt(u.fiyat)}</div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7">
+          📐 ${u.genislik}×${u.yukseklik} cm &nbsp;·&nbsp; ${u.adet||1} adet<br>
+          🪟 ${camYapiTr(u.camYapi)} · ${camRenkTr(u.camRenk)} · Profil: ${profilTr(u.profil)}
+          ${u.dikme?`<br>📏 ${u.dikme} dikey · ${u.yDikme||0} yatay dikme`:''}
+          ${(u.ekstralar||[]).length?`<br>➕ ${u.ekstralar.join(', ')}`:''}
+        </div>
+      </div>`).join('');
+  }
+  
+  // Ek hizmetler
+  if(hizmetler.length){
+    h+=`<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin:10px 0 8px">EK HİZMETLER</div>`;
+    h+=hizmetler.map(hz=>`
+      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.04);border-radius:9px;padding:9px 12px;margin-bottom:6px">
+        <div style="font-size:13px;font-weight:700">🔧 ${hz.adi||hz.ad||'—'}</div>
+        <div style="font-size:13px;font-weight:800;color:var(--orange)">${paraFmt(hz.fiyat)}</div>
+      </div>`).join('');
+  }
+  
+  // Toplam
+  h+=`<div style="background:linear-gradient(135deg,rgba(63,185,80,.15),rgba(63,185,80,.08));border:1px solid rgba(63,185,80,.25);border-radius:10px;padding:14px;margin:12px 0;display:flex;justify-content:space-between;align-items:center">
+    <div>
+      <div style="font-size:11px;color:var(--muted)">Ürünler: ${paraFmt(s.urunTop)}</div>
+      ${s.hizmetTop?`<div style="font-size:11px;color:var(--muted)">Hizmetler: ${paraFmt(s.hizmetTop)}</div>`:''}
+      <div style="font-size:12px;color:var(--muted);margin-top:2px">Genel Toplam</div>
+    </div>
+    <div style="font-size:24px;font-weight:900;color:#3fb950">${paraFmt(s.toplam)}</div>
+  </div>`;
+  
+  // PDF butonları
+  h+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px">
+    <button type="button" data-pvc-action="musteri-pdf" data-pvc-id="${s.id}" style="background:rgba(29,78,216,.15);border:1px solid rgba(29,78,216,.3);border-radius:9px;padding:11px;color:#60a5fa;font-size:12px;font-weight:700;cursor:pointer;position:relative;z-index:3">📋 Müşteri PDF</button>
+    <button type="button" data-pvc-action="imalat-pdf" data-pvc-id="${s.id}" style="background:rgba(245,196,0,.1);border:1px solid rgba(245,196,0,.25);border-radius:9px;padding:11px;color:#F5C400;font-size:12px;font-weight:700;cursor:pointer;position:relative;z-index:3">🔧 İmalat PDF</button>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px">
+    <button type="button" data-pvc-action="musteri-wa" data-pvc-id="${s.id}" style="background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.35);border-radius:9px;padding:11px;color:#25D366;font-size:12px;font-weight:700;cursor:pointer;position:relative;z-index:3">💬 Müşteri WhatsApp</button>
+    <button type="button" data-pvc-action="imalat-wa" data-pvc-id="${s.id}" style="background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.35);border-radius:9px;padding:11px;color:#25D366;font-size:12px;font-weight:700;cursor:pointer;position:relative;z-index:3">🛠 WhatsApp İmalat</button>
+  </div>
+  <button onclick="pvcLocalSil('${s.id}')" style="background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.2);border-radius:9px;padding:10px;color:var(--red);font-size:12px;font-weight:700;cursor:pointer;width:100%">🗑 Kaydı Sil</button>`;
+  
+  document.getElementById('pvcTeklifDetayIcerik').innerHTML=h;
+  document.getElementById('pvcTeklifDetayModal').style.display='block';
+}
+
+async function pvcLocalSil(id){
+  if(!confirm('Bu kayıt silinsin mi?')) return;
+  pvcLocalSilById(id);
+  document.getElementById('pvcTeklifDetayModal').style.display='none';
+  _pvcTeklifler.local=(_pvcTeklifler.local||[]).filter(x=>String(x.id)!==String(id));
+  pvcTeklifleriRender();
+}
+
+
+function pvcSbDetayAc(isId){
+  const is=(_pvcTeklifler.sb||[]).find(x=>x.id===isId);
+  if(!is) return;
+  const durumAd={teklif:'Teklif',bekliyor:'Bekliyor',devam:'Devam Ediyor',tamamlandi:'Tamamlandı',iptal:'İptal'};
+  const durumClr={teklif:'#a78bfa',bekliyor:'#d29922',devam:'#58a6ff',tamamlandi:'#3fb950',iptal:'#f85149'};
+  let h=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;padding-right:30px">
+      <div>
+        <div style="font-size:10px;background:rgba(16,185,129,.15);color:#10b981;padding:2px 8px;border-radius:10px;font-weight:700;display:inline-block;margin-bottom:6px">☁️ Tamir Defteri</div>
+        <div style="font-size:20px;font-weight:900">${is.musteri_ad||'—'}</div>
+        ${is.musteri_tel?`<div style="font-size:12px;color:var(--muted)">📞 ${is.musteri_tel}</div>`:''}
+        ${is.adres?`<div style="font-size:12px;color:var(--muted)">📍 ${is.adres}</div>`:''}
+      </div>
+      <span style="color:${durumClr[is.durum]||'#aaa'};font-size:11px;font-weight:700">${durumAd[is.durum]||is.durum}</span>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;line-height:1.8">
+      ${is.tarih?`<div>📅 ${is.tarih}</div>`:''}
+      ${is.aciklama?`<div>📝 ${is.aciklama}</div>`:''}
+      ${is.notlar?`<div style="color:var(--muted);font-size:12px;margin-top:4px">📌 ${is.notlar}</div>`:''}
+    </div>`;
+  if(is.iscilik){
+    h+=`<div style="background:linear-gradient(135deg,rgba(63,185,80,.15),rgba(63,185,80,.08));border:1px solid rgba(63,185,80,.25);border-radius:10px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:12px;color:var(--muted)">Teklif Tutarı</div>
+      <div style="font-size:22px;font-weight:900;color:#3fb950">${Number(is.iscilik).toLocaleString('tr-TR')}₺</div>
+    </div>`;
+  }
+  h+=`<div style="font-size:11px;color:var(--muted);margin-bottom:8px">DURUMU GÜNCELLE</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px">
+    <button onclick="pvcRandevuAl(${is.id},'${is.tarih||''}')" style="grid-column:1/-1;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:9px;padding:11px;color:#d29922;font-size:13px;font-weight:800;cursor:pointer">📅 Randevuya Al (Takvime Düşür)</button>
+    <button onclick="pvcTeklifDurumDegistir(${is.id},'tamamlandi')" style="background:rgba(63,185,80,.15);border:1px solid rgba(63,185,80,.3);border-radius:9px;padding:10px;color:#3fb950;font-size:12px;font-weight:700;cursor:pointer">🏁 Tamamlandı</button>
+    <button onclick="pvcTeklifDurumDegistir(${is.id},'iptal')" style="background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.25);border-radius:9px;padding:10px;color:#f85149;font-size:12px;font-weight:700;cursor:pointer">❌ İptal</button>
+    <button onclick="pvcTeklifSil(${is.id})" style="background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:9px;padding:10px;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer">🗑 Sil</button>
+  </div>`;
+  document.getElementById('pvcTeklifDetayIcerik').innerHTML=h;
+  document.getElementById('pvcTeklifDetayModal').style.display='block';
+}
+
+// ── PVC Randevu Tarih Modal ──
+let _pvcRandevuIsId=null;
+
+function pvcRandevuAl(isId, mevcutTarih){
+  _pvcRandevuIsId=isId;
+  const bugun=new Date();
+  const bugunStr=bugun.getFullYear()+'-'+String(bugun.getMonth()+1).padStart(2,'0')+'-'+String(bugun.getDate()).padStart(2,'0');
+  document.getElementById('pvcRandevuTarihInp').value=mevcutTarih||bugunStr;
+  document.getElementById('pvcRandevuModal').style.display='block';
+}
+
+async function pvcRandevuOnayla(){
+  const isId=_pvcRandevuIsId; if(!isId) return;
+  const tarih=document.getElementById('pvcRandevuTarihInp').value;
+  if(!tarih){alert('Lütfen tarih seçin');return;}
+  try{
+    const r=await fetch(`${_PVC_SU}/rest/v1/bt_isler?id=eq.${isId}`,{
+      method:'PATCH',
+      headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK,'Content-Type':'application/json','Prefer':'return=representation'},
+      body:JSON.stringify({durum:'bekliyor',tarih:tarih})
+    });
+    if(!r.ok) throw new Error(await r.text());
+    if(_pvcTeklifler.sb) _pvcTeklifler.sb=_pvcTeklifler.sb.map(x=>x.id===isId?{...x,durum:'bekliyor',tarih:tarih}:x);
+    document.getElementById('pvcRandevuModal').style.display='none';
+    document.getElementById('pvcTeklifDetayModal').style.display='none';
+    pvcTeklifleriRender();
+    alert('✅ Randevu oluşturuldu! İş takip takviminde görünecek.');
+  }catch(e){alert('Hata: '+e.message);}
+}
+
+async function pvcTeklifDurumDegistir(isId, yeniDurum){
+  try{
+    const r=await fetch(`${_PVC_SU}/rest/v1/bt_isler?id=eq.${isId}`,{
+      method:'PATCH',
+      headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK,'Content-Type':'application/json','Prefer':'return=representation'},
+      body:JSON.stringify({durum:yeniDurum})
+    });
+    if(!r.ok) throw new Error(await r.text());
+    if(_pvcTeklifler.sb) _pvcTeklifler.sb=_pvcTeklifler.sb.map(x=>x.id===isId?{...x,durum:yeniDurum}:x);
+    document.getElementById('pvcTeklifDetayModal').style.display='none';
+    pvcTeklifleriRender();
+  }catch(e){alert('Hata: '+e.message);}
+}
+
+async function pvcTeklifSil(isId){
+  if(!confirm('Bu teklif silinsin mi?')) return;
+  try{
+    const r=await fetch(`${_PVC_SU}/rest/v1/bt_isler?id=eq.${isId}`,{
+      method:'DELETE',
+      headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK}
+    });
+    if(!r.ok) throw new Error(await r.text());
+    if(_pvcTeklifler.sb) _pvcTeklifler.sb=_pvcTeklifler.sb.filter(x=>x.id!==isId);
+    document.getElementById('pvcTeklifDetayModal').style.display='none';
+    pvcTeklifleriRender();
+  }catch(e){alert('Hata: '+e.message);}
+}
+
+
+// ===== BİRİM FİYAT AYARLARI (Supabase) =====
+async function pvcFiyatAyarlariYukle(){
+  try{
+    const r=await pvcGet('bt_ayarlar','key=eq.pvc_birimFiyat');
+    if(r&&r.length){
+      document.getElementById('birimFiyat').value=r[0].value;
+      bannerGuncelle();
+    }
+  }catch(e){console.warn('PVC fiyat yüklenemedi:',e);}
+}
+async function pvcFiyatKaydet(){
+  const birim=document.getElementById('birimFiyat').value;
+  try{
+    await fetch(`${_PVC_SU}/rest/v1/bt_ayarlar?key=eq.pvc_birimFiyat`,{
+      method:'DELETE',headers:{'apikey':_PVC_SK,'Authorization':'Bearer '+_PVC_SK}
+    });
+    await pvcPost('bt_ayarlar',{key:'pvc_birimFiyat',value:birim});
+  }catch(e){console.warn('PVC fiyat kaydedilemedi:',e);}
+}
+
+
+
+document.addEventListener('click', function(e){
+  const btn = e.target.closest('[data-pvc-action]');
+  if(!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const action = btn.getAttribute('data-pvc-action');
+  const rawId = (btn.getAttribute('data-pvc-id') || '').trim();
+  if(!rawId){
+    alert('Kayıt bulunamadı');
+    return;
+  }
+  const id = /^\d+$/.test(rawId) ? Number(rawId) : rawId;
+  try{
+    if(action === 'musteri-pdf') return pvcMusteriPdf(id);
+    if(action === 'imalat-pdf') return pvcImalatPdf(id);
+    if(action === 'musteri-wa') return pvcMusteriWa(id);
+    if(action === 'imalat-wa') return pvcImalatWa(id);
+  }catch(err){
+    console.error('PVC teklif aksiyonu hata verdi:', err);
+    alert('İşlem açılırken hata oluştu');
+  }
+}, true);
+
+window.addEventListener('load',()=>{pvcSbInit();sablonlariYukle();pvcFiyatAyarlariYukle();});
+</script>
+</body>
+</html>

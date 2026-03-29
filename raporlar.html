@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f1923">
+<title>Raporlar — Biga Tamir</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1923;--card:#1a2535;--card2:#212f42;--border:#2a3d56;
+  --accent:#3b82f6;--green:#10b981;--red:#ef4444;--orange:#f59e0b;--purple:#8b5cf6;--cyan:#06b6d4;
+  --text:#e2e8f0;--muted:#64748b;--font:'Outfit',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;padding-bottom:80px}
+
+.header{background:linear-gradient(135deg,#1a2535,#0f1923);border-bottom:1px solid var(--border);padding:10px 16px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
+.header h1{font-size:17px;font-weight:900}
+.header small{font-size:10px;color:var(--muted);display:block}
+
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:57px;z-index:99;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:72px;padding:11px 4px;text-align:center;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;font-family:var(--font);user-select:none}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.page{display:none;padding:14px}.page.active{display:block}
+
+/* FİLTRE PANEL */
+.filtre-panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px}
+.filtre-row{display:flex;gap:8px;margin-bottom:8px;align-items:center;flex-wrap:wrap}
+.filtre-row:last-child{margin-bottom:0}
+.filtre-lbl{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;width:54px;flex-shrink:0}
+.hizli-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.hizli-row::-webkit-scrollbar{display:none}
+.hbtn{flex-shrink:0;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:700;border:1.5px solid var(--border);background:var(--card2);color:var(--muted);cursor:pointer;font-family:var(--font)}
+.hbtn.on{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.1)}
+.tarih-row{display:flex;gap:8px;flex:1}
+.tarih-row input{flex:1;background:var(--card2);border:1.5px solid var(--border);border-radius:10px;padding:8px 10px;color:var(--text);font-size:13px;font-family:var(--font);outline:none;margin:0}
+.tarih-row input:focus{border-color:var(--accent)}
+.goster-btn{background:var(--accent);border:none;border-radius:10px;padding:9px 16px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);white-space:nowrap}
+.goster-btn:active{opacity:.85}
+
+/* STAT GRID */
+.stat-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.stat-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.stat-grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px;margin-bottom:10px}
+.scard{background:var(--card);border-radius:12px;padding:12px 10px;border:1px solid var(--border);text-align:center}
+.scard-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px}
+.scard-val{font-size:16px;font-weight:900}
+.scard-val.g{color:var(--green)}.scard-val.r{color:var(--red)}.scard-val.b{color:var(--accent)}.scard-val.o{color:var(--orange)}.scard-val.p{color:var(--purple)}.scard-val.c{color:var(--cyan)}
+.scard-sub{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* CARD */
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--border)}
+.sec-title{font-size:11px;font-weight:900;color:var(--accent);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase}
+
+/* MODUL KARTI */
+.modul-rapor{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--border);border-left:4px solid var(--accent)}
+.modul-rapor.tamir{border-left-color:var(--accent)}
+.modul-rapor.dusakabin{border-left-color:var(--cyan)}
+.modul-rapor.kornis{border-left-color:var(--orange)}
+.modul-rapor.sineklik{border-left-color:var(--purple)}
+.modul-baslik{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.modul-adi{font-size:15px;font-weight:900}
+.modul-tutar{font-size:20px;font-weight:900;color:var(--green)}
+
+/* TABLO */
+.tbl-wrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:var(--card2);color:var(--muted);font-weight:700;text-align:left;padding:8px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.td-tutar{font-weight:700;text-align:right;white-space:nowrap}
+.td-durum{white-space:nowrap}
+
+/* BADGE */
+.badge{display:inline-block;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;white-space:nowrap}
+.badge-bekliyor{background:rgba(245,158,11,.15);color:var(--orange)}
+.badge-devam{background:rgba(59,130,246,.15);color:var(--accent)}
+.badge-tamamlandi{background:rgba(16,185,129,.15);color:var(--green)}
+.badge-teklif{background:rgba(139,92,246,.15);color:var(--purple)}
+.badge-iptal{background:rgba(239,68,68,.15);color:var(--red)}
+.badge-odendi{background:rgba(16,185,129,.15);color:var(--green)}
+.badge-kismi{background:rgba(245,158,11,.15);color:var(--orange)}
+.badge-odenmedi{background:rgba(239,68,68,.15);color:var(--red)}
+.badge-modul{padding:2px 6px;border-radius:4px;font-size:9px;font-weight:800}
+.badge-tamir{background:rgba(59,130,246,.15);color:var(--accent)}
+.badge-dusakabin{background:rgba(6,182,212,.15);color:var(--cyan)}
+.badge-kornis{background:rgba(245,158,11,.15);color:var(--orange)}
+.badge-sineklik{background:rgba(139,92,246,.15);color:var(--purple)}
+
+/* MÜŞTERİ SIRATI */
+.musteri-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.musteri-item:last-child{border-bottom:none}
+.musteri-sira{width:22px;height:22px;border-radius:50%;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;flex-shrink:0;margin-right:10px}
+.musteri-sira.top{background:rgba(245,158,11,.2);border-color:var(--orange);color:var(--orange)}
+
+/* UYARI */
+.uyari-item{background:var(--card2);border-radius:10px;padding:10px 12px;margin-bottom:7px;border-left:3px solid var(--orange);display:flex;justify-content:space-between;align-items:center}
+.uyari-item.kirmizi{border-left-color:var(--red)}
+.uyari-item.yesil{border-left-color:var(--green)}
+
+/* BAR CHART */
+.bar-wrap{margin-top:8px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.bar-lbl{font-size:11px;color:var(--muted);width:72px;flex-shrink:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.bar-bg{flex:1;background:var(--card2);border-radius:4px;height:18px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:6px;font-size:10px;font-weight:700;color:#fff;min-width:4px;transition:width .4s ease}
+.bar-tutar{font-size:11px;font-weight:700;color:var(--text);white-space:nowrap;flex-shrink:0;width:70px;text-align:right}
+
+/* YÜKLEME */
+.loading{text-align:center;padding:40px;color:var(--muted);font-size:13px}
+.loading::after{content:'';display:inline-block;width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin-left:8px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+.divider{height:1px;background:var(--border);margin:12px 0}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:16px;padding:18px;width:100%;max-width:520px;border:1px solid var(--border)}
+.modal h3{font-size:16px;font-weight:900;margin-bottom:14px}
+.modal-close{float:right;background:var(--card2);border:none;border-radius:8px;width:28px;height:28px;color:var(--muted);font-size:16px;cursor:pointer;margin-top:-2px}
+
+.btn{border:none;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.btn:active{opacity:.8}
+.btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
+.btn-red{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+.btn-sm{padding:6px 10px;font-size:11px}
+
+/* ÇİZGİ GRAFİK */
+.chart-wrap{position:relative;width:100%;height:160px;margin-top:8px}
+.chart-svg{width:100%;height:100%;overflow:visible}
+.chart-grid-line{stroke:var(--border);stroke-width:1;stroke-dasharray:3,3}
+.chart-line{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.chart-dot{cursor:pointer;transition:r .1s}
+.chart-dot:hover{r:6}
+.chart-lbl-x{font-size:9px;fill:var(--muted);text-anchor:middle;font-family:'Outfit',sans-serif}
+.chart-lbl-y{font-size:9px;fill:var(--muted);text-anchor:end;font-family:'Outfit',sans-serif}
+.chart-tooltip{position:absolute;background:#1e293b;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;white-space:nowrap}
+.chart-tooltip.show{opacity:1}
+
+/* HAFTALIK YOĞUNLUK */
+.heatmap-wrap{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.heatmap-lbl{font-size:9px;color:var(--muted);text-align:center;margin-bottom:2px}
+.heatmap-cell{border-radius:5px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;cursor:default;transition:transform .1s}
+.heatmap-cell:hover{transform:scale(1.1)}
+
+/* DÖNÜŞÜM HALKASI */
+.donut-wrap{display:flex;align-items:center;gap:16px;margin-top:8px}
+.donut-svg{flex-shrink:0}
+.donut-legend{flex:1}
+.donut-item{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px}
+.donut-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* TEKRAR MÜŞTERİ */
+.tekrar-bar{height:6px;background:var(--card2);border-radius:3px;margin-top:4px;overflow:hidden}
+.tekrar-fill{height:100%;border-radius:3px;background:var(--orange)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;z-index:999;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div><h1>📊 Raporlar</h1><small>Biga Tamir</small></div>
+  <a href="index.html" style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:6px 11px;color:var(--text);font-size:12px;font-weight:700;text-decoration:none">🏠 Menü</a>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="gTab('genel',this)">Genel</div>
+  <div class="tab" onclick="gTab('moduller',this)">Modüller</div>
+  <div class="tab" onclick="gTab('isler',this)">İşler</div>
+  <div class="tab" onclick="gTab('musteriler',this)">Müşteriler</div>
+  <div class="tab" onclick="gTab('odemeler',this)">Ödemeler</div>
+  <div class="tab" onclick="gTab('analiz',this)">📈 Analiz</div>
+</div>
+
+<!-- FİLTRE PANELİ (tüm sekmelerde ortak) -->
+<div style="padding:10px 14px 0">
+  <div class="filtre-panel">
+    <div class="filtre-row">
+      <div class="filtre-lbl">Hızlı</div>
+      <div class="hizli-row" id="hizliRow">
+        <button class="hbtn on" onclick="hizliFiltre('bugun',this)">Bugün</button>
+        <button class="hbtn" onclick="hizliFiltre('bu_hafta',this)">Bu Hafta</button>
+        <button class="hbtn" onclick="hizliFiltre('bu_ay',this)">Bu Ay</button>
+        <button class="hbtn" onclick="hizliFiltre('gecen_ay',this)">Geçen Ay</button>
+        <button class="hbtn" onclick="hizliFiltre('bu_yil',this)">Bu Yıl</button>
+        <button class="hbtn" onclick="hizliFiltre('tum',this)">Tümü</button>
+      </div>
+    </div>
+    <div class="filtre-row">
+      <div class="filtre-lbl">Tarih</div>
+      <div class="tarih-row">
+        <input type="date" id="fBaslangic">
+        <input type="date" id="fBitis">
+        <button class="goster-btn" onclick="goster()">Göster</button>
+      </div>
+    </div>
+    <div class="filtre-row">
+      <div class="filtre-lbl">Modül</div>
+      <div class="hizli-row" id="modulRow">
+        <button class="hbtn on" onclick="setModul('',this)">Tümü</button>
+        <button class="hbtn" onclick="setModul('tamir',this)">🔧 Tamir</button>
+        <button class="hbtn" onclick="setModul('dusakabin',this)">🚿 Duşakabin</button>
+        <button class="hbtn" onclick="setModul('kornis',this)">🪟 Korniş</button>
+        <button class="hbtn" onclick="setModul('sineklik',this)">🪲 Sineklik</button>
+        <button class="hbtn" onclick="setModul('pvc',this)">🪟 PVC</button>
+        <button class="hbtn" onclick="setModul('cambalkon',this)">🏗️ Cam Balkon</button>
+        <button class="hbtn" onclick="setModul('boya',this)">🎨 Boya</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GENEL -->
+<div class="page active" id="page-genel">
+
+  <div class="stat-grid2">
+    <div class="scard"><div class="scard-lbl">Toplam Ciro</div><div class="scard-val g" id="gCiro">₺0</div></div>
+    <div class="scard"><div class="scard-lbl">Tahsil Edilen</div><div class="scard-val b" id="gTahsil">₺0</div></div>
+  </div>
+  <div class="stat-grid3">
+    <div class="scard"><div class="scard-lbl">Toplam İş</div><div class="scard-val b" id="gIsAdet">0</div></div>
+    <div class="scard"><div class="scard-lbl">Alacak</div><div class="scard-val o" id="gAlacak">₺0</div></div>
+    <div class="scard"><div class="scard-lbl">Tamamlanan</div><div class="scard-val g" id="gTamamlanan">0</div></div>
+  </div>
+  <div class="stat-grid3">
+    <div class="scard"><div class="scard-lbl">Bekliyor</div><div class="scard-val o" id="gBekliyor">0</div></div>
+    <div class="scard"><div class="scard-lbl">Teklif</div><div class="scard-val p" id="gTeklif">0</div></div>
+    <div class="scard"><div class="scard-lbl">İptal</div><div class="scard-val r" id="gIptal">0</div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">📦 Modül Bazlı Dağılım</div>
+    <div class="bar-wrap" id="gModulBar"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">💳 Ödeme Yöntemi Dağılımı</div>
+    <div class="bar-wrap" id="gYontemBar"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">⚠️ Dikkat Gerektiren İşler</div>
+    <div id="gUyarilar"></div>
+  </div>
+
+</div>
+
+<!-- MODÜLLER -->
+<div class="page" id="page-moduller">
+  <div id="modullerIcerik"><div class="loading">Yükleniyor</div></div>
+</div>
+
+<!-- İŞLER -->
+<div class="page" id="page-isler">
+  <div style="margin-bottom:10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none" id="islerDurumF">
+    <button class="hbtn on" onclick="setIslerDurum('',this)">Tümü</button>
+    <button class="hbtn" onclick="setIslerDurum('bekliyor',this)">Bekliyor</button>
+    <button class="hbtn" onclick="setIslerDurum('devam',this)">Devam</button>
+    <button class="hbtn" onclick="setIslerDurum('tamamlandi',this)">Tamamlandı</button>
+    <button class="hbtn" onclick="setIslerDurum('teklif',this)">Teklif</button>
+    <button class="hbtn" onclick="setIslerDurum('iptal',this)">İptal</button>
+  </div>
+  <div id="islerIcerik"><div class="loading">Yükleniyor</div></div>
+</div>
+
+<!-- MÜŞTERİLER -->
+<div class="page" id="page-musteriler">
+  <div id="musterilerIcerik"><div class="loading">Yükleniyor</div></div>
+</div>
+
+<!-- ÖDEMELER -->
+<div class="page" id="page-odemeler">
+  <div id="odemeIcerik"><div class="loading">Yükleniyor</div></div>
+</div>
+
+<!-- ANALİZ -->
+<div class="page" id="page-analiz">
+
+  <div class="card">
+    <div class="sec-title">📈 Aylık Ciro Trendi (Son 6 Ay)</div>
+    <div class="chart-wrap" id="trendChartWrap">
+      <svg class="chart-svg" id="trendSvg"></svg>
+      <div class="chart-tooltip" id="trendTip"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">🎯 Teklif Dönüşüm Oranı</div>
+    <div class="donut-wrap">
+      <svg class="donut-svg" width="90" height="90" viewBox="0 0 90 90" id="donutSvg"></svg>
+      <div class="donut-legend" id="donutLegend"></div>
+    </div>
+    <div id="donusumDetay" style="margin-top:10px;font-size:12px;color:var(--muted)"></div>
+  </div>
+
+  <div class="stat-grid2" id="ortalamaGrid" style="margin-bottom:0">
+    <div class="scard"><div class="scard-lbl">Ort. İş Değeri</div><div class="scard-val g" id="ortalamaIsDeger">₺0</div><div class="scard-sub" id="ortalamaIsSub"></div></div>
+    <div class="scard"><div class="scard-lbl">Ort. Tahsilat Süresi</div><div class="scard-val b" id="ortalamaSure">—</div><div class="scard-sub">gün</div></div>
+  </div>
+
+  <div class="card" style="margin-top:10px">
+    <div class="sec-title">🔄 En Çok Tekrar Eden Müşteriler</div>
+    <div id="tekrarMusteri"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">❌ İptal Analizi</div>
+    <div id="iptalAnaliz"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">📅 Haftalık Yoğunluk (Son 8 Hafta)</div>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:4px" id="heatmapLblRow"></div>
+    <div class="heatmap-wrap" id="heatmapGrid"></div>
+    <div style="display:flex;gap:8px;margin-top:8px;align-items:center;font-size:10px;color:var(--muted)">
+      <span>Az</span>
+      <div style="display:flex;gap:3px">
+        <div style="width:12px;height:12px;border-radius:3px;background:var(--card2)"></div>
+        <div style="width:12px;height:12px;border-radius:3px;background:rgba(59,130,246,.25)"></div>
+        <div style="width:12px;height:12px;border-radius:3px;background:rgba(59,130,246,.5)"></div>
+        <div style="width:12px;height:12px;border-radius:3px;background:rgba(59,130,246,.75)"></div>
+        <div style="width:12px;height:12px;border-radius:3px;background:var(--accent)"></div>
+      </div>
+      <span>Çok</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- İŞ DETAY MODAL -->
+<div class="modal-bg" id="isDetayModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM()">×</button>
+    <div id="isDetayIcerik"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+
+async function dbGet(table, params=''){
+  try{
+    const r=await fetch(`${SURL}/rest/v1/${table}?${params}`,{
+      headers:{'apikey':SKEY,'Authorization':'Bearer '+SKEY}
+    });
+    if(!r.ok) return [];
+    return await r.json();
+  }catch(e){console.warn(e);return [];}
+}
+async function dbDel(table, params){
+  try{
+    await fetch(`${SURL}/rest/v1/${table}?${params}`,{
+      method:'DELETE',
+      headers:{'apikey':SKEY,'Authorization':'Bearer '+SKEY}
+    });
+  }catch(e){console.warn(e);}
+}
+async function dbPatch(table, body, params){
+  try{
+    await fetch(`${SURL}/rest/v1/${table}?${params}`,{
+      method:'PATCH',
+      headers:{'apikey':SKEY,'Authorization':'Bearer '+SKEY,'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    });
+  }catch(e){console.warn(e);}
+}
+
+// ── STATE ──
+let tumIsler=[], tumOdemeler=[], tumIslemler=[];
+let filtreBaslangic='', filtreBitis='', filtreModul='';
+let islerDurumFiltre='';
+let aktifTab='genel';
+
+const bugun=new Date();
+const fmt=n=>'₺'+(parseFloat(n)||0).toLocaleString('tr-TR',{maximumFractionDigits:0});
+const mEmoji=m=>({tamir:'🔧',dusakabin:'🚿',kornis:'🪟',sineklik:'🪲',pvc:'🪟',cambalkon:'🏗️',boya:'🎨'}[m]||'📦');
+const mAd=m=>({tamir:'Tamir',dusakabin:'Duşakabin',kornis:'Korniş',sineklik:'Sineklik',pvc:'PVC',cambalkon:'Cam Balkon',boya:'Boya'}[m]||m);
+const mRenk=m=>({tamir:'var(--accent)',dusakabin:'var(--cyan)',kornis:'var(--orange)',sineklik:'var(--purple)',pvc:'#10b981',cambalkon:'#06b6d4',boya:'#f97316'}[m]||'var(--muted)');
+const dStr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2000);
+}
+function closeM(){document.getElementById('isDetayModal').classList.remove('open')}
+document.getElementById('isDetayModal').addEventListener('click',e=>{if(e.target===document.getElementById('isDetayModal'))closeM()});
+
+// ── BAŞLAT ──
+async function init(){
+  // Varsayılan: bu ay
+  hizliFiltre('bu_ay', document.querySelector('#hizliRow .hbtn'));
+  await yukle();
+  render();
+}
+
+async function yukle(){
+  // Parametreleri oluştur
+  let isParams='order=tarih.desc,id.desc';
+  let odParams='order=tarih.desc';
+  let islemParams='order=tarih.desc,id.desc';
+
+  if(filtreBaslangic){
+    isParams+=`&tarih=gte.${filtreBaslangic}`;
+    odParams+=`&tarih=gte.${filtreBaslangic}`;
+    islemParams+=`&tarih=gte.${filtreBaslangic}`;
+  }
+  if(filtreBitis){
+    isParams+=`&tarih=lte.${filtreBitis}`;
+    odParams+=`&tarih=lte.${filtreBitis}`;
+    islemParams+=`&tarih=lte.${filtreBitis}`;
+  }
+  if(filtreModul){
+    isParams+=`&modul=eq.${filtreModul}`;
+    islemParams+=`&kategori=eq.${filtreModul}`;
+  }
+
+  const [isData, odData, islemData] = await Promise.all([
+    dbGet('bt_isler', isParams),
+    dbGet('bt_odemeler', odParams),
+    dbGet('bt_islemler', islemParams)
+  ]);
+
+  tumIsler = isData||[];
+  tumOdemeler = odData||[];
+  tumIslemler = islemData||[];
+}
+
+function render(){
+  renderGenel();
+  if(aktifTab==='moduller') renderModuller();
+  else if(aktifTab==='isler') renderIsler();
+  else if(aktifTab==='musteriler') renderMusteriler();
+  else if(aktifTab==='odemeler') renderOdemeler();
+  else if(aktifTab==='analiz') renderAnaliz();
+}
+
+// ── FİLTRE ──
+function hizliFiltre(tip, btn){
+  document.querySelectorAll('#hizliRow .hbtn').forEach(b=>b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  const b=new Date(bugun), s=new Date(bugun);
+  if(tip==='bugun'){
+    filtreBaslangic=dStr(b); filtreBitis=dStr(b);
+  } else if(tip==='bu_hafta'){
+    const gun=b.getDay()||7; s.setDate(b.getDate()-gun+1);
+    filtreBaslangic=dStr(s); filtreBitis=dStr(b);
+  } else if(tip==='bu_ay'){
+    filtreBaslangic=dStr(new Date(b.getFullYear(),b.getMonth(),1));
+    filtreBitis=dStr(new Date(b.getFullYear(),b.getMonth()+1,0));
+  } else if(tip==='gecen_ay'){
+    filtreBaslangic=dStr(new Date(b.getFullYear(),b.getMonth()-1,1));
+    filtreBitis=dStr(new Date(b.getFullYear(),b.getMonth(),0));
+  } else if(tip==='bu_yil'){
+    filtreBaslangic=dStr(new Date(b.getFullYear(),0,1));
+    filtreBitis=dStr(new Date(b.getFullYear(),11,31));
+  } else {
+    filtreBaslangic=''; filtreBitis='';
+  }
+  document.getElementById('fBaslangic').value=filtreBaslangic;
+  document.getElementById('fBitis').value=filtreBitis;
+}
+
+async function goster(){
+  filtreBaslangic=document.getElementById('fBaslangic').value;
+  filtreBitis=document.getElementById('fBitis').value;
+  document.querySelectorAll('#hizliRow .hbtn').forEach(b=>b.classList.remove('on'));
+  toast('⏳ Yükleniyor...');
+  await yukle();
+  render();
+  toast('✅ Güncellendi');
+}
+
+function setModul(m, btn){
+  filtreModul=m;
+  document.querySelectorAll('#modulRow .hbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render();
+}
+
+function setIslerDurum(d, btn){
+  islerDurumFiltre=d;
+  document.querySelectorAll('#islerDurumF .hbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderIsler();
+}
+
+async function gTab(id, el){
+  aktifTab=id;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('page-'+id).classList.add('active');
+  if(id==='moduller') renderModuller();
+  else if(id==='isler') renderIsler();
+  else if(id==='musteriler') renderMusteriler();
+  else if(id==='odemeler') renderOdemeler();
+  else if(id==='analiz') renderAnaliz();
+}
+
+// ── RENDER: GENEL ──
+function renderGenel(){
+  const isler=filtreModul?tumIsler.filter(i=>i.modul===filtreModul):tumIsler;
+  const aktif=isler.filter(i=>i.durum!=='iptal');
+  const ciro=aktif.reduce((s,i)=>s+(parseFloat(i.iscilik)||0),0);
+  const tahsil=aktif.reduce((s,i)=>s+(parseFloat(i.odenen)||0),0);
+  const alacak=aktif.reduce((s,i)=>s+Math.max(0,(parseFloat(i.iscilik)||0)-(parseFloat(i.odenen)||0)),0);
+
+  document.getElementById('gCiro').textContent=fmt(ciro);
+  document.getElementById('gTahsil').textContent=fmt(tahsil);
+  document.getElementById('gIsAdet').textContent=isler.length;
+  document.getElementById('gAlacak').textContent=fmt(alacak);
+  document.getElementById('gTamamlanan').textContent=isler.filter(i=>i.durum==='tamamlandi').length;
+  document.getElementById('gBekliyor').textContent=isler.filter(i=>i.durum==='bekliyor').length;
+  document.getElementById('gTeklif').textContent=isler.filter(i=>i.durum==='teklif').length;
+  document.getElementById('gIptal').textContent=isler.filter(i=>i.durum==='iptal').length;
+
+  // Modül bar
+  const modList=['tamir','dusakabin','kornis','sineklik','pvc','cambalkon','boya'];
+  const modTutarlar=modList.map(m=>({
+    m, t:isler.filter(i=>i.modul===m&&i.durum!=='iptal').reduce((s,i)=>s+(parseFloat(i.iscilik)||0),0)
+  })).sort((a,b)=>b.t-a.t);
+  const maxMod=Math.max(...modTutarlar.map(x=>x.t),1);
+  document.getElementById('gModulBar').innerHTML=modTutarlar.map(({m,t})=>`
+    <div class="bar-row">
+      <div class="bar-lbl">${mEmoji(m)} ${mAd(m)}</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${(t/maxMod*100).toFixed(0)}%;background:${mRenk(m)}">${t>0?'':''}</div></div>
+      <div class="bar-tutar">${fmt(t)}</div>
+    </div>`).join('');
+
+  // Ödeme yöntemi bar
+  const yontemler={};
+  tumOdemeler.forEach(o=>{const y=o.yontem||'nakit';yontemler[y]=(yontemler[y]||0)+(parseFloat(o.tutar)||0);});
+  const yList=Object.entries(yontemler).sort((a,b)=>b[1]-a[1]);
+  const maxY=Math.max(...yList.map(x=>x[1]),1);
+  const yRenk={nakit:'var(--green)',havale:'var(--accent)',pos:'var(--purple)'};
+  const yEmo={nakit:'💵',havale:'🏦',pos:'💳'};
+  document.getElementById('gYontemBar').innerHTML=yList.length?yList.map(([y,t])=>`
+    <div class="bar-row">
+      <div class="bar-lbl">${yEmo[y]||'💰'} ${y}</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${(t/maxY*100).toFixed(0)}%;background:${yRenk[y]||'var(--accent)'}"></div></div>
+      <div class="bar-tutar">${fmt(t)}</div>
+    </div>`).join(''):'<div class="empty">Bu dönemde ödeme yok</div>';
+
+  // Uyarılar
+  const uyarilar=[];
+  const alacaklilar=aktif.filter(i=>Math.max(0,(parseFloat(i.iscilik)||0)-(parseFloat(i.odened||i.odenen)||0))>0&&i.durum!=='teklif').slice(0,5);
+  alacaklilar.forEach(i=>{
+    const k=Math.max(0,(parseFloat(i.iscilik)||0)-(parseFloat(i.odenen)||0));
+    uyarilar.push({tip:'oran',msg:`${i.musteri_ad||'?'} — ${fmt(k)} alacak`,renk:'oran'});
+  });
+  const bekliyenler=isler.filter(i=>i.durum==='bekliyor');
+  if(bekliyenler.length>0) uyarilar.push({tip:'yesil',msg:`${bekliyenler.length} iş bekliyor`,renk:'yesil'});
+
+  const uEl=document.getElementById('gUyarilar');
+  if(!uyarilar.length){uEl.innerHTML='<div class="empty">Dikkat gerektiren iş yok ✅</div>';return;}
+  uEl.innerHTML=alacaklilar.map(i=>{
+    const k=Math.max(0,(parseFloat(i.iscilik)||0)-(parseFloat(i.odenen)||0));
+    return `<div class="uyari-item ${k>500?'kirmizi':''}" onclick="isDetayAc(${i.id})" style="cursor:pointer">
+      <div>
+        <div style="font-size:13px;font-weight:700">${i.musteri_ad||'?'}</div>
+        <div style="font-size:11px;color:var(--muted)">${mEmoji(i.modul)} ${i.aciklama||''} · ${i.tarih||''}</div>
+      </div>
+      <div style="font-weight:900;color:var(--red);font-size:14px">${fmt(k)}</div>
+    </div>`;
+  }).join('')+(bekliyenler.length?`<div class="uyari-item yesil"><div style="font-size:13px;font-weight:700">⏳ ${bekliyenler.length} iş bekliyor</div><div style="font-size:12px;color:var(--muted)">İşler sekmesinde gör</div></div>`:'');
+}
+
+// ── RENDER: MODÜLLER ──
+function renderModuller(){
+  const el=document.getElementById('modullerIcerik');
+  const isler=filtreModul?tumIsler.filter(i=>i.modul===filtreModul):tumIsler;
+  const modList=filtreModul?[filtreModul]:['tamir','dusakabin','kornis','sineklik','pvc','cambalkon','boya'];
+
+  el.innerHTML=modList.map(m=>{
+    const mIsler=isler.filter(i=>i.modul===m);
+    const aktif=mIsler.filter(i=>i.durum!=='iptal');
+    const ciro=aktif.reduce((s,i)=>s+(parseFloat(i.iscilik)||0),0);
+    const tahsil=aktif.reduce((s,i)=>s+(parseFloat(i.odenen)||0),0);
+    const alacak=aktif.reduce((s,i)=>s+Math.max(0,(parseFloat(i.iscilik)||0)-(parseFloat(i.odenen)||0)),0);
+    const tam=mIsler.filter(i=>i.durum==='tamamlandi').length;
+    const bkl=mIsler.filter(i=>i.durum==='bekliyor').length;
+    const tklf=mIsler.filter(i=>i.durum==='teklif').length;
+    const iptal=mIsler.filter(i=>i.durum==='iptal').length;
+    if(!mIsler.length) return '';
+    return `<div class="modul-rapor ${m}">
+      <div class="modul-baslik">
+        <div class="modul-adi">${mEmoji(m)} ${mAd(m)}</div>
+        <div class="modul-tutar">${fmt(ciro)}</div>
+      </div>
+      <div class="stat-grid4" style="margin-bottom:8px">
+        <div class="scard"><div class="scard-lbl">İş</div><div class="scard-val b" style="font-size:14px">${mIsler.length}</div></div>
+        <div class="scard"><div class="scard-lbl">Tahsil</div><div class="scard-val g" style="font-size:13px">${fmt(tahsil)}</div></div>
+        <div class="scard"><div class="scard-lbl">Alacak</div><div class="scard-val o" style="font-size:13px">${fmt(alacak)}</div></div>
+        <div class="scard"><div class="scard-lbl">Tamam</div><div class="scard-val g" style="font-size:14px">${tam}</div></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${bkl?`<span class="badge badge-bekliyor">⏳ ${bkl} bekliyor</span>`:''}
+        ${tklf?`<span class="badge badge-teklif">🧾 ${tklf} teklif</span>`:''}
+        ${iptal?`<span class="badge badge-iptal">❌ ${iptal} iptal</span>`:''}
+      </div>
+    </div>`;
+  }).join('')||'<div class="empty">Bu dönemde kayıt yok</div>';
+}
+
+// ── RENDER: İŞLER ──
+function renderIsler(){
+  const el=document.getElementById('islerIcerik');
+  let liste=filtreModul?tumIsler.filter(i=>i.modul===filtreModul):tumIsler;
+  if(islerDurumFiltre) liste=liste.filter(i=>i.durum===islerDurumFiltre);
+  if(!liste.length){el.innerHTML='<div class="empty">Bu dönemde kayıt yok</div>';return;}
+
+  el.innerHTML=`<div style="font-size:11px;color:var(--muted);margin-bottom:8px">${liste.length} kayıt</div>`+
+  `<div class="card" style="padding:0;overflow:hidden">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th>Müşteri</th><th>Modül</th><th>Tarih</th><th>Fiyat</th><th>Durum</th><th>Ödeme</th>
+        </tr></thead>
+        <tbody>
+          ${liste.map(i=>{
+            const kalan=Math.max(0,(parseFloat(i.iscilik)||0)-(parseFloat(i.odened||i.odenen)||0));
+            return `<tr style="cursor:pointer" onclick="isDetayAc(${i.id})">
+              <td style="font-weight:600;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i.musteri_ad||'—'}</td>
+              <td><span class="badge badge-modul badge-${i.modul||'tamir'}">${mEmoji(i.modul)} ${mAd(i.modul)}</span></td>
+              <td style="color:var(--muted);font-size:11px">${i.tarih||'—'}</td>
+              <td class="td-tutar" style="color:var(--green)">${fmt(i.iscilik)}</td>
+              <td class="td-durum"><span class="badge badge-${i.durum||'bekliyor'}">${durumAd(i.durum)}</span></td>
+              <td class="td-durum"><span class="badge badge-${i.odeme_durum||'odenmedi'}">${odemeAd(i.odeme_durum)}</span></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+// ── RENDER: MÜŞTERİLER ──
+function renderMusteriler(){
+  const el=document.getElementById('musterilerIcerik');
+  const isler=filtreModul?tumIsler.filter(i=>i.modul===filtreModul):tumIsler;
+  if(!isler.length){el.innerHTML='<div class="empty">Kayıt yok</div>';return;}
+
+  // Müşteri bazlı istatistik
+  const mMap={};
+  isler.filter(i=>i.durum!=='iptal').forEach(i=>{
+    const key=i.musteri_id||('nokey_'+i.musteri_ad);
+    if(!mMap[key]) mMap[key]={ad:i.musteri_ad||'—',isler:[],ciro:0,tahsil:0};
+    mMap[key].isler.push(i);
+    mMap[key].ciro+=(parseFloat(i.iscilik)||0);
+    mMap[key].tahsil+=(parseFloat(i.odened||i.odenen)||0);
+  });
+  const sirali=Object.values(mMap).sort((a,b)=>b.ciro-a.ciro);
+  const topCiro=sirali.reduce((s,m)=>s+m.ciro,0);
+
+  el.innerHTML=`
+    <div class="stat-grid2" style="margin-bottom:10px">
+      <div class="scard"><div class="scard-lbl">Toplam Müşteri</div><div class="scard-val b">${sirali.length}</div></div>
+      <div class="scard"><div class="scard-lbl">Toplam Ciro</div><div class="scard-val g">${fmt(topCiro)}</div></div>
+    </div>
+    <div class="card">
+      <div class="sec-title">🏆 En Çok Ciro (İlk 20)</div>
+      ${sirali.slice(0,20).map((m,idx)=>`
+        <div class="musteri-item">
+          <div style="display:flex;align-items:center;flex:1;min-width:0">
+            <div class="musteri-sira ${idx<3?'top':''}">${idx+1}</div>
+            <div style="min-width:0">
+              <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${m.ad}</div>
+              <div style="font-size:10px;color:var(--muted)">${m.isler.length} iş</div>
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-weight:900;color:var(--green);font-size:14px">${fmt(m.ciro)}</div>
+            <div style="font-size:10px;color:var(--muted)">${fmt(m.tahsil)} tahsil</div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+}
+
+// ── RENDER: ÖDEMELER ──
+function renderOdemeler(){
+  const el=document.getElementById('odemeIcerik');
+
+  // bt_odemeler'den çek (is detayı için tumIsler'i kullan)
+  const isMap={};
+  tumIsler.forEach(i=>isMap[i.id]=i);
+
+  // Modül filtresi varsa odemeyi filtrele
+  let liste=[...tumOdemeler];
+  if(filtreModul) liste=liste.filter(o=>{const i=isMap[o.is_id];return i&&i.modul===filtreModul;});
+
+  const topTahsil=liste.reduce((s,o)=>s+(parseFloat(o.tutar)||0),0);
+  const yonMap={};
+  liste.forEach(o=>{const y=o.yontem||'nakit';yonMap[y]=(yonMap[y]||0)+(parseFloat(o.tutar)||0);});
+
+  if(!liste.length){el.innerHTML='<div class="empty">Bu dönemde ödeme yok</div>';return;}
+
+  el.innerHTML=`
+    <div class="stat-grid2" style="margin-bottom:10px">
+      <div class="scard"><div class="scard-lbl">Toplam Tahsilat</div><div class="scard-val g">${fmt(topTahsil)}</div></div>
+      <div class="scard"><div class="scard-lbl">Ödeme Sayısı</div><div class="scard-val b">${liste.length}</div></div>
+    </div>
+    <div class="stat-grid3" style="margin-bottom:10px">
+      <div class="scard"><div class="scard-lbl">💵 Nakit</div><div class="scard-val g">${fmt(yonMap['nakit']||0)}</div></div>
+      <div class="scard"><div class="scard-lbl">🏦 Havale</div><div class="scard-val b">${fmt(yonMap['havale']||0)}</div></div>
+      <div class="scard"><div class="scard-lbl">💳 POS</div><div class="scard-val p">${fmt(yonMap['pos']||0)}</div></div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>Müşteri</th><th>Modül</th><th>Tutar</th><th>Yöntem</th><th>Tarih</th>
+          </tr></thead>
+          <tbody>
+            ${liste.slice(0,100).map(o=>{
+              const is=isMap[o.is_id]||{};
+              return `<tr style="cursor:pointer" onclick="isDetayAc(${o.is_id})">
+                <td style="font-weight:600;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${is.musteri_ad||'—'}</td>
+                <td><span class="badge badge-modul badge-${is.modul||'tamir'}">${mEmoji(is.modul)}</span></td>
+                <td class="td-tutar" style="color:var(--green)">${fmt(o.tutar)}</td>
+                <td><span style="font-size:11px;color:var(--muted)">${o.yontem||'nakit'}</span></td>
+                <td style="font-size:11px;color:var(--muted)">${o.tarih||'—'}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+// ── İŞ DETAY MODAL ──
+async function isDetayAc(isId){
+  const is=tumIsler.find(x=>x.id===isId);if(!is)return;
+  const odemeler=await dbGet('bt_odemeler',`is_id=eq.${isId}&order=tarih.desc`);
+  const kalan=Math.max(0,(parseFloat(is.iscilik)||0)-(parseFloat(is.odened||is.odenen)||0));
+  document.getElementById('isDetayIcerik').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+      <div>
+        <span class="badge badge-modul badge-${is.modul||'tamir'}">${mEmoji(is.modul)} ${mAd(is.modul)}</span>
+        <div style="font-size:19px;font-weight:900;margin-top:6px">${is.musteri_ad||'—'}</div>
+        ${is.musteri_tel?`<div style="font-size:12px;color:var(--muted)">${is.musteri_tel}</div>`:''}
+      </div>
+      <span class="badge badge-${is.durum||'bekliyor'}">${durumAd(is.durum)}</span>
+    </div>
+    <div style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;color:var(--muted);line-height:1.6">
+      ${is.aciklama||'—'}
+      ${is.tarih?`<br>📅 ${is.tarih}${is.saat?' '+is.saat:''}`:''}
+      ${is.adres?`<br>📍 ${is.adres}`:''}
+    </div>
+    <div class="stat-grid3" style="margin-bottom:12px">
+      <div class="scard"><div class="scard-lbl">İşçilik</div><div class="scard-val g">${fmt(is.iscilik)}</div></div>
+      <div class="scard"><div class="scard-lbl">Ödenen</div><div class="scard-val b">${fmt(is.odened||is.odenen)}</div></div>
+      <div class="scard"><div class="scard-lbl">Kalan</div><div class="scard-val ${kalan>0?'r':'g'}">${fmt(kalan)}</div></div>
+    </div>
+    <div style="font-size:11px;font-weight:900;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">💰 Ödemeler</div>
+    ${(odemeler||[]).length
+      ?(odemeler||[]).map(o=>`<div style="background:var(--card2);border-radius:8px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:13px;font-weight:700">${fmt(o.tutar)}</div>
+            <div style="font-size:10px;color:var(--muted)">${o.yontem||'nakit'} · ${o.tarih||''}${o.aciklama?' · '+o.aciklama:''}</div>
+          </div>
+          <button class="btn btn-red btn-sm" onclick="odemeRaporSil(${o.id},${isId})">🗑</button>
+        </div>`).join('')
+      :`<div style="color:var(--muted);font-size:13px">Ödeme yok</div>`}
+    <div style="margin-top:14px">
+      <a href="is-takip.html?is_id=${isId}" style="display:block;text-align:center;background:var(--accent);border-radius:10px;padding:11px;color:#fff;font-weight:700;font-size:14px;text-decoration:none">🔧 Tamir Defteri'nde Aç</a>
+    </div>`;
+  document.getElementById('isDetayModal').classList.add('open');
+}
+
+async function odemeRaporSil(odemeId, isId){
+  if(!confirm('Bu ödemeyi sil?\nBanka bakiyesi geri düzeltilecek!')) return;
+
+  // Ödeme detayını çek
+  const odList=await dbGet('bt_odemeler',`id=eq.${odemeId}`);
+  const od=odList&&odList[0];
+  if(!od) return;
+
+  // Bankayı bul ve bakiyeyi geri al
+  if(od.yontem==='nakit'||od.yontem==='havale'){
+    let bankParams = od.yontem==='nakit' ? 'tip=eq.nakit&limit=1' : `id=eq.${od.banka_id}`;
+    const bankList=await dbGet('bt_bankalar',bankParams);
+    const b=bankList&&bankList[0];
+    if(b){
+      const yb=(parseFloat(b.bakiye)||0)-(parseFloat(od.tutar)||0);
+      await dbPatch('bt_bankalar',{bakiye:yb},`id=eq.${b.id}`);
+    }
+  }
+
+  // Ödemeyi sil
+  await dbDel('bt_odemeler',`id=eq.${odemeId}`);
+
+  // bt_islemler'den de sil
+  await dbDel('bt_islemler',`ref_odeme_id=eq.${odemeId}`);
+
+  // İş ödeme toplamını güncelle
+  const is=tumIsler.find(x=>x.id===isId);
+  if(is){
+    const yeniOd=Math.max(0,(parseFloat(is.odened||is.odenen)||0)-(parseFloat(od.tutar)||0));
+    const yeniDur=yeniOd<=0?'odenmedi':yeniOd>=(parseFloat(is.iscilik)||0)?'odendi':'kismi';
+    await dbPatch('bt_isler',{odenen:yeniOd,odeme_durum:yeniDur},`id=eq.${isId}`);
+    is.odened=yeniOd; is.odenen=yeniOd; is.odeme_durum=yeniDur;
+  }
+
+  toast('🗑 Ödeme silindi, bakiye düzeltildi');
+  isDetayAc(isId);
+  render();
+}
+
+// ── YARDIMCI ──
+function durumAd(d){return {bekliyor:'Bekliyor',devam:'Devam',tamamlandi:'Tamamlandı',teklif:'Teklif',iptal:'İptal'}[d]||d||'—';}
+function odemeAd(d){return {odendi:'Ödendi',kismi:'Kısmi',odenmedi:'Bekliyor'}[d]||'Bekliyor';}
+
+// ════════════════════════════════════════
+// ANALİZ FONKSİYONLARI
+// ════════════════════════════════════════
+
+function renderAnaliz(){
+  renderTrendChart();
+  renderDonusum();
+  renderOrtalama();
+  renderTekrarMusteri();
+  renderIptalAnaliz();
+  renderHeatmap();
+}
+
+// ── 1. AYLIK TRENDçİZGİ GRAFİĞİ ──
+function renderTrendChart(){
+  const svg=document.getElementById('trendSvg');
+  const tip=document.getElementById('trendTip');
+  if(!svg) return;
+
+  // Son 6 ayın verilerini topla
+  const aylar=[];
+  const simdi=new Date();
+  for(let i=5;i>=0;i--){
+    const d=new Date(simdi.getFullYear(),simdi.getMonth()-i,1);
+    const yil=d.getFullYear(), ay=d.getMonth();
+    const basStr=yil+'-'+String(ay+1).padStart(2,'0')+'-01';
+    const sonStr=yil+'-'+String(ay+1).padStart(2,'0')+'-'+String(new Date(yil,ay+1,0).getDate()).padStart(2,'0');
+    const ayIsler=tumIsler.filter(x=>{
+      const mod=filtreModul?x.modul===filtreModul:true;
+      return mod && x.tarih>=basStr && x.tarih<=sonStr && x.durum!=='iptal';
+    });
+    const ciro=ayIsler.reduce((s,x)=>s+(parseFloat(x.iscilik)||0),0);
+    const tahsil=ayIsler.reduce((s,x)=>s+(parseFloat(x.odenen)||0),0);
+    const AYAD=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+    aylar.push({lbl:AYAD[ay],ciro,tahsil,isAdet:ayIsler.length});
+  }
+
+  const W=svg.parentElement.clientWidth||300;
+  const H=160;
+  const PAD={t:10,r:10,b:28,l:52};
+  const gW=W-PAD.l-PAD.r;
+  const gH=H-PAD.t-PAD.b;
+
+  const maxVal=Math.max(...aylar.map(a=>Math.max(a.ciro,a.tahsil)),1);
+  // Y eksen güzel sayılar
+  const yStep=Math.ceil(maxVal/4/10000)*10000||5000;
+  const yMax=Math.ceil(maxVal/yStep)*yStep;
+
+  const xStep=gW/(aylar.length-1||1);
+  const yScale=v=>(1-(v/yMax))*gH;
+
+  const pts=(arr,key)=>arr.map((a,i)=>`${PAD.l+i*xStep},${PAD.t+yScale(a[key])}`).join(' ');
+
+  const fmtK=v=>v>=1000?(v/1000).toFixed(0)+'k':'₺'+v;
+
+  let html='';
+
+  // Grid yatay çizgiler + Y etiketleri
+  for(let i=0;i<=4;i++){
+    const yV=yMax*(1-i/4);
+    const y=PAD.t+gH*(i/4);
+    html+=`<line class="chart-grid-line" x1="${PAD.l}" y1="${y}" x2="${W-PAD.r}" y2="${y}"/>`;
+    html+=`<text class="chart-lbl-y" x="${PAD.l-4}" y="${y+3}">${fmtK(yV)}</text>`;
+  }
+
+  // Ciro çizgisi (dolu)
+  html+=`<polyline class="chart-line" points="${pts(aylar,'ciro')}" style="stroke:var(--accent);stroke-dasharray:none"/>`;
+  // Tahsilat çizgisi (kesik)
+  html+=`<polyline class="chart-line" points="${pts(aylar,'tahsil')}" style="stroke:var(--green);stroke-dasharray:5,3"/>`;
+
+  // Noktalar + X etiketleri
+  aylar.forEach((a,i)=>{
+    const cx=PAD.l+i*xStep;
+    const cyCiro=PAD.t+yScale(a.ciro);
+    const cyTahsil=PAD.t+yScale(a.tahsil);
+    html+=`<circle class="chart-dot" cx="${cx}" cy="${cyCiro}" r="4" fill="var(--accent)"
+      onmouseenter="showTip(event,${JSON.stringify(a.lbl+': ₺'+(a.ciro/1000).toFixed(1)+'k ciro / '+a.isAdet+' iş')})"
+      onmouseleave="hideTip()"/>`;
+    html+=`<circle class="chart-dot" cx="${cx}" cy="${cyTahsil}" r="4" fill="var(--green)"
+      onmouseenter="showTip(event,${JSON.stringify(a.lbl+': ₺'+(a.tahsil/1000).toFixed(1)+'k tahsilat')})"
+      onmouseleave="hideTip()"/>`;
+    html+=`<text class="chart-lbl-x" x="${cx}" y="${H-4}">${a.lbl}</text>`;
+  });
+
+  // Açıklama
+  html+=`<circle cx="${W-90}" cy="8" r="4" fill="var(--accent)"/>`;
+  html+=`<text style="font-size:9px;fill:var(--muted);font-family:'Outfit',sans-serif" x="${W-83}" y="12">Ciro</text>`;
+  html+=`<circle cx="${W-55}" cy="8" r="4" fill="var(--green)"/>`;
+  html+=`<text style="font-size:9px;fill:var(--muted);font-family:'Outfit',sans-serif" x="${W-48}" y="12">Tahsilat</text>`;
+
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=html;
+
+  // Tooltip fonksiyonları
+  window.showTip=function(e,msg){
+    tip.textContent=msg; tip.classList.add('show');
+    const r=svg.parentElement.getBoundingClientRect();
+    tip.style.left=Math.min(e.clientX-r.left+8, r.width-180)+'px';
+    tip.style.top=(e.clientY-r.top-36)+'px';
+  };
+  window.hideTip=function(){tip.classList.remove('show');};
+}
+
+// ── 2. TEKLİF DÖNÜŞÜM ORANI ──
+function renderDonusum(){
+  const tumTeklif=tumIsler.filter(i=>i.durum==='teklif'||i.kaynak_modul);
+  // Daha sağlıklı: başlangıçta teklif olan işler
+  const baslangicTeklif=tumIsler.filter(i=>i.durum==='teklif');
+  const donusen=tumIsler.filter(i=>i.durum!=='teklif'&&i.durum!=='iptal'&&i.kaynak_siparis_id);
+  const teklif=tumIsler.filter(i=>i.durum==='teklif').length;
+  const bekliyor=tumIsler.filter(i=>i.durum==='bekliyor').length;
+  const devam=tumIsler.filter(i=>i.durum==='devam').length;
+  const tamamlandi=tumIsler.filter(i=>i.durum==='tamamlandi').length;
+  const iptal=tumIsler.filter(i=>i.durum==='iptal').length;
+  const toplam=teklif+bekliyor+devam+tamamlandi+iptal||1;
+  const aktifOran=Math.round((bekliyor+devam+tamamlandi)/toplam*100);
+
+  const svg=document.getElementById('donutSvg');
+  const leg=document.getElementById('donutLegend');
+  if(!svg) return;
+
+  const veriler=[
+    {lbl:'Tamamlandı',val:tamamlandi,renk:'var(--green)'},
+    {lbl:'Devam',val:devam,renk:'var(--accent)'},
+    {lbl:'Bekliyor',val:bekliyor,renk:'var(--orange)'},
+    {lbl:'Teklif',val:teklif,renk:'var(--purple)'},
+    {lbl:'İptal',val:iptal,renk:'var(--red)'},
+  ].filter(v=>v.val>0);
+
+  const topV=veriler.reduce((s,v)=>s+v.val,0)||1;
+  const cx=45,cy=45,r=35,inner=22;
+  let startAngle=-Math.PI/2;
+  let paths='';
+
+  veriler.forEach(v=>{
+    const angle=(v.val/topV)*2*Math.PI;
+    const x1=cx+r*Math.cos(startAngle), y1=cy+r*Math.sin(startAngle);
+    const x2=cx+r*Math.cos(startAngle+angle), y2=cy+r*Math.sin(startAngle+angle);
+    const xi1=cx+inner*Math.cos(startAngle), yi1=cy+inner*Math.sin(startAngle);
+    const xi2=cx+inner*Math.cos(startAngle+angle), yi2=cy+inner*Math.sin(startAngle+angle);
+    const large=angle>Math.PI?1:0;
+    paths+=`<path d="M${xi1},${yi1} L${x1},${y1} A${r},${r} 0 ${large},1 ${x2},${y2} L${xi2},${yi2} A${inner},${inner} 0 ${large},0 ${xi1},${yi1}" fill="${v.renk}" opacity="0.9"/>`;
+    startAngle+=angle;
+  });
+
+  paths+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" style="font-size:16px;font-weight:900;fill:var(--text);font-family:'Outfit',sans-serif">${aktifOran}%</text>`;
+  paths+=`<text x="${cx}" y="${cy+8}" text-anchor="middle" style="font-size:8px;fill:var(--muted);font-family:'Outfit',sans-serif">aktif</text>`;
+  svg.innerHTML=paths;
+
+  leg.innerHTML=veriler.map(v=>`
+    <div class="donut-item">
+      <div class="donut-dot" style="background:${v.renk}"></div>
+      <span style="color:var(--muted)">${v.lbl}</span>
+      <span style="font-weight:700;margin-left:auto">${v.val}</span>
+    </div>`).join('');
+
+  document.getElementById('donusumDetay').innerHTML=
+    `Toplam ${toplam} iş kaydından ${tamamlandi} tamamlandı, ${teklif} teklif bekliyor.`;
+}
+
+// ── 3. ORTALAMA İŞ DEĞERİ ──
+function renderOrtalama(){
+  const aktif=tumIsler.filter(i=>i.durum!=='iptal'&&i.durum!=='teklif');
+  const ciro=aktif.reduce((s,i)=>s+(parseFloat(i.iscilik)||0),0);
+  const ort=aktif.length?ciro/aktif.length:0;
+
+  // Önceki aya göre değişim
+  const simdi=new Date();
+  const buAyBas=new Date(simdi.getFullYear(),simdi.getMonth(),1);
+  const gecenAyBas=new Date(simdi.getFullYear(),simdi.getMonth()-1,1);
+  const gecenAySon=new Date(simdi.getFullYear(),simdi.getMonth(),0);
+  const dStr=d=>d.toISOString().split('T')[0];
+
+  const buAyIsler=aktif.filter(i=>i.tarih&&new Date(i.tarih)>=buAyBas);
+  const gecenAyIsler=aktif.filter(i=>i.tarih&&new Date(i.tarih)>=gecenAyBas&&new Date(i.tarih)<=gecenAySon);
+  const buAyOrt=buAyIsler.length?buAyIsler.reduce((s,i)=>s+(parseFloat(i.iscilik)||0),0)/buAyIsler.length:0;
+  const gecenAyOrt=gecenAyIsler.length?gecenAyIsler.reduce((s,i)=>s+(parseFloat(i.iscilik)||0),0)/gecenAyIsler.length:0;
+  const degisim=gecenAyOrt>0?((buAyOrt-gecenAyOrt)/gecenAyOrt*100).toFixed(0):0;
+
+  document.getElementById('ortalamaIsDeger').textContent='₺'+(ort/1000).toFixed(1)+'k';
+  document.getElementById('ortalamaIsSub').textContent=
+    gecenAyOrt>0?(degisim>0?'▲ +'+degisim+'% geçen aya göre':'▼ '+degisim+'% geçen aya göre'):'';
+  document.getElementById('ortalamaIsSub').style.color=degisim>0?'var(--green)':'var(--red)';
+}
+
+// ── 4. TEKRAR EDEN MÜŞTERİLER ──
+function renderTekrarMusteri(){
+  const el=document.getElementById('tekrarMusteri');
+  if(!el) return;
+  const mMap={};
+  tumIsler.filter(i=>i.durum!=='iptal'&&i.durum!=='teklif').forEach(i=>{
+    const key=i.musteri_id||('_'+i.musteri_ad);
+    if(!mMap[key]) mMap[key]={ad:i.musteri_ad||'—',sayi:0,ciro:0};
+    mMap[key].sayi++; mMap[key].ciro+=(parseFloat(i.iscilik)||0);
+  });
+  const sirali=Object.values(mMap).filter(m=>m.sayi>1).sort((a,b)=>b.sayi-a.sayi).slice(0,10);
+  if(!sirali.length){el.innerHTML='<div class="empty">Henüz tekrar eden müşteri yok</div>';return;}
+  const maxSayi=sirali[0].sayi;
+  el.innerHTML=sirali.map((m,i)=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:20px;height:20px;border-radius:50%;background:${i<3?'rgba(245,158,11,.2)':'var(--card2)'};border:1px solid ${i<3?'var(--orange)':'var(--border)'};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:${i<3?'var(--orange)':'var(--muted)'};">${i+1}</div>
+          <span style="font-size:13px;font-weight:700">${m.ad}</span>
+        </div>
+        <div style="text-align:right">
+          <span style="font-size:13px;font-weight:900;color:var(--orange)">${m.sayi}x</span>
+          <span style="font-size:11px;color:var(--muted);margin-left:6px">${fmt(m.ciro)}</span>
+        </div>
+      </div>
+      <div class="tekrar-bar"><div class="tekrar-fill" style="width:${(m.sayi/maxSayi*100).toFixed(0)}%"></div></div>
+    </div>`).join('');
+}
+
+// ── 5. İPTAL ANALİZİ ──
+function renderIptalAnaliz(){
+  const el=document.getElementById('iptalAnaliz');
+  if(!el) return;
+  const iptalIsler=tumIsler.filter(i=>i.durum==='iptal');
+  if(!iptalIsler.length){el.innerHTML='<div class="empty" style="color:var(--green)">✅ Bu dönemde iptal yok!</div>';return;}
+
+  const modMap={};
+  iptalIsler.forEach(i=>{
+    const m=i.modul||'tamir';
+    if(!modMap[m]) modMap[m]={sayi:0,tutar:0};
+    modMap[m].sayi++; modMap[m].tutar+=(parseFloat(i.iscilik)||0);
+  });
+  const modList=Object.entries(modMap).sort((a,b)=>b[1].sayi-a[1].sayi);
+  const maxS=modList[0][1].sayi;
+  const mRenkler={tamir:'var(--accent)',dusakabin:'var(--cyan)',kornis:'var(--orange)',sineklik:'var(--purple)',pvc:'#10b981',cambalkon:'#06b6d4',boya:'#f97316'};
+
+  let h=`<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:10px">
+    <span>Toplam ${iptalIsler.length} iptal</span>
+    <span>Kaybedilen ciro: ${fmt(iptalIsler.reduce((s,i)=>s+(parseFloat(i.iscilik)||0),0))}</span>
+  </div>`;
+
+  modList.forEach(([m,v])=>{
+    const renk=mRenkler[m]||'var(--muted)';
+    h+=`<div style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+        <span style="font-size:12px">${mEmoji(m)} ${mAd(m)}</span>
+        <span style="font-size:12px;font-weight:700;color:${renk}">${v.sayi} iptal · ${fmt(v.tutar)}</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${(v.sayi/maxS*100).toFixed(0)}%;background:${renk}"></div></div>
+    </div>`;
+  });
+
+  el.innerHTML=h;
+}
+
+// ── 6. HAFTALIK YOĞUNLUK HARİTASI ──
+function renderHeatmap(){
+  const lblEl=document.getElementById('heatmapLblRow');
+  const gridEl=document.getElementById('heatmapGrid');
+  if(!lblEl||!gridEl) return;
+
+  const GUNLER=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+  lblEl.innerHTML=GUNLER.map(g=>`<div style="font-size:9px;color:var(--muted);text-align:center">${g}</div>`).join('');
+
+  // Son 8 hafta
+  const simdi=new Date();
+  const haftaMap={}; // gun_index (0=pzt) -> isSayisi
+
+  // 56 günlük veri
+  for(let i=55;i>=0;i--){
+    const d=new Date(simdi);
+    d.setDate(simdi.getDate()-i);
+    const tarih=d.toISOString().split('T')[0];
+    const gunIdx=d.getDay()===0?6:d.getDay()-1;
+    if(!haftaMap[tarih]) haftaMap[tarih]={gunIdx,tarih,sayi:0,ciro:0};
+  }
+
+  tumIsler.filter(i=>i.durum!=='iptal'&&i.durum!=='teklif').forEach(i=>{
+    if(i.tarih&&haftaMap[i.tarih]){
+      haftaMap[i.tarih].sayi++;
+      haftaMap[i.tarih].ciro+=(parseFloat(i.iscilik)||0);
+    }
+  });
+
+  const gunler=Object.values(haftaMap).sort((a,b)=>a.tarih.localeCompare(b.tarih));
+  const maxSayi=Math.max(...gunler.map(g=>g.sayi),1);
+
+  // Haftanın ilk gününden başla
+  const ilkGun=gunler[0];
+  let bosBaslangic=ilkGun.gunIdx;
+
+  let html='';
+  // Başlangıç boşlukları
+  for(let i=0;i<bosBaslangic;i++) html+='<div></div>';
+
+  gunler.forEach(g=>{
+    const yogunluk=g.sayi/maxSayi;
+    const alpha=yogunluk===0?0:0.15+yogunluk*0.85;
+    const bg=g.sayi===0?'var(--card2)':`rgba(59,130,246,${alpha.toFixed(2)})`;
+    const textCol=yogunluk>0.6?'#fff':'var(--muted)';
+    const tarihLabel=new Date(g.tarih+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short'});
+    html+=`<div class="heatmap-cell" style="background:${bg};color:${textCol}"
+      title="${tarihLabel}: ${g.sayi} iş ${g.ciro>0?'('+fmt(g.ciro)+')'  :''}">
+      ${g.sayi>0?g.sayi:''}
+    </div>`;
+  });
+
+  gridEl.innerHTML=html;
+}
+
+
+init();
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>

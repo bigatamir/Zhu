@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0a0f1e">
+<title>Cüzdan — Biga Tamir</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1e;--card:#111827;--card2:#1a2535;--border:#1e2d40;
+  --blue:#3b82f6;--green:#10b981;--red:#ef4444;--orange:#f59e0b;--purple:#8b5cf6;--cyan:#06b6d4;
+  --text:#e2e8f0;--muted:#64748b;--font:'Outfit',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;padding-bottom:80px}
+.hdr{background:linear-gradient(135deg,#111827,#0a0f1e);border-bottom:1px solid var(--border);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.hdr-title{font-size:19px;font-weight:900}.hdr-title span{color:var(--green)}
+.hdr-date{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:11px;color:var(--muted);font-weight:700}
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:57px;z-index:99}
+.tab{flex:1;padding:11px 4px;text-align:center;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;text-transform:uppercase;letter-spacing:.5px;font-family:var(--font);user-select:none}
+.tab.on{color:var(--blue);border-bottom-color:var(--blue);background:rgba(59,130,246,.05)}
+.page{display:none;padding:14px}.page.on{display:block}
+input,select,textarea{width:100%;background:var(--card2);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:15px;font-family:var(--font);outline:none;margin-bottom:10px;-webkit-appearance:none}
+input:focus,select:focus{border-color:var(--blue)}
+select option{background:#111827}
+.lbl{font-size:11px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.8px;font-weight:700;display:block}
+.btn{border:none;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);transition:opacity .15s}
+.btn:active{opacity:.8}
+.btn-full{width:100%;padding:14px;font-size:15px;margin-bottom:8px}
+.btn-sm{padding:7px 12px;font-size:12px}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-orange{background:var(--orange);color:#000}
+.btn-purple{background:var(--purple);color:#fff}
+.btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
+.btn-danger{background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.sc{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.sc-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.sc-val{font-size:18px;font-weight:900}
+.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}.orange{color:var(--orange)}.purple{color:var(--purple)}
+.tak-nav-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tak-ay{font-size:18px;font-weight:900}
+.tak-nav-btn{background:var(--card2);border:none;border-radius:8px;width:34px;height:34px;color:var(--text);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tak-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:14px}
+.tak-ghdr{text-align:center;font-size:10px;color:var(--muted);font-weight:700;padding:4px 0}
+.tak-cell{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:13px;font-weight:600;position:relative;background:var(--card2);border:1px solid transparent;transition:all .1s}
+.tak-cell.empty{background:transparent;border-color:transparent;cursor:default}
+.tak-cell.today{border-color:var(--blue);color:var(--blue)}
+.tak-cell.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dots{position:absolute;bottom:3px;display:flex;gap:2px}
+.dot{width:4px;height:4px;border-radius:50%}
+.dot-tamir{background:#3b82f6}.dot-dusakabin{background:#06b6d4}.dot-kornis{background:#f59e0b}.dot-sineklik{background:#8b5cf6}.dot-nakit{background:#10b981}.dot-gider{background:#ef4444}
+.islem{background:var(--card);border-radius:12px;padding:12px 13px;margin-bottom:7px;border:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.islem.gelir-b{border-left:3px solid var(--green)}
+.islem.gider-b{border-left:3px solid var(--red)}
+.islem.harclik-b{border-left:3px solid var(--orange)}
+.islem.transfer-b{border-left:3px solid var(--purple)}
+.islem-ikon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.islem-bilgi{flex:1;min-width:0}
+.islem-ad{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.islem-alt{font-size:10px;color:var(--muted);margin-top:2px}
+.islem-tutar{font-size:15px;font-weight:900;flex-shrink:0}
+.islem-sil{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;padding:4px;flex-shrink:0}
+.it-badge{display:inline-block;background:rgba(16,185,129,.15);color:var(--green);border-radius:4px;padding:1px 5px;font-size:9px;font-weight:800;margin-left:4px}
+.yon-grid{display:grid;gap:8px;margin-bottom:10px}
+.yon-btn{padding:9px 4px;border-radius:10px;border:1.5px solid var(--border);background:var(--card2);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;text-align:center;font-family:var(--font)}
+.yon-btn.on-green{border-color:var(--green);color:var(--green);background:rgba(16,185,129,.1)}
+.yon-btn.on-red{border-color:var(--red);color:var(--red);background:rgba(239,68,68,.1)}
+.yon-btn.on-orange{border-color:var(--orange);color:var(--orange);background:rgba(245,158,11,.1)}
+.yon-btn.on-purple{border-color:var(--purple);color:var(--purple);background:rgba(139,92,246,.1)}
+.yon-btn.on-blue{border-color:var(--blue);color:var(--blue);background:rgba(59,130,246,.1)}
+.hesap-kart{background:linear-gradient(135deg,var(--card2),var(--card));border-radius:14px;padding:16px;margin-bottom:10px;border:1px solid var(--border);position:relative;overflow:hidden}
+.hesap-kart::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:rgba(59,130,246,.06)}
+.hesap-kart.nakit-kart{border-color:rgba(245,158,11,.3)}
+.hesap-tip{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.hesap-ad{font-size:15px;font-weight:900;margin-bottom:6px}
+.hesap-bakiye{font-size:26px;font-weight:900}
+.hesap-aylik{margin-top:6px;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.2px}
+.hesap-aylik .v{color:var(--green)}
+.cari-kart{background:var(--card);border-radius:12px;padding:14px;margin-bottom:8px;border:1px solid var(--border)}
+.cari-kart.vadeli{border-color:var(--orange)}.cari-kart.acil{border-color:var(--red)}
+.cari-ust{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cari-ad{font-size:15px;font-weight:700}
+.cari-borc{font-size:19px;font-weight:900}
+.vade-tag{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;display:inline-block}
+.vade-gecti{background:rgba(239,68,68,.2);color:var(--red)}
+.vade-yakin{background:rgba(245,158,11,.2);color:var(--orange)}
+.vade-normal{background:rgba(16,185,129,.2);color:var(--green)}
+.uyari{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(245,158,11,.06));border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:11px 14px;margin-bottom:12px}
+.uyari-title{font-size:12px;font-weight:900;color:var(--orange);margin-bottom:6px}
+.uyari-satir{font-size:12px;padding:4px 0;border-bottom:1px solid rgba(245,158,11,.12);display:flex;justify-content:space-between;align-items:center}
+.uyari-satir:last-child{border-bottom:none}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;overflow-y:auto;padding:16px}
+.modal-bg.open{display:flex;align-items:flex-start;justify-content:center}
+.modal{background:var(--card);border-radius:16px;padding:20px;width:100%;max-width:480px;border:1px solid var(--border)}
+.modal-title{font-size:18px;font-weight:900;margin-bottom:16px}
+.modal-close{float:right;background:var(--card2);border:none;border-radius:8px;width:30px;height:30px;color:var(--muted);font-size:18px;cursor:pointer;margin-top:-4px;font-family:var(--font)}
+.rapor-kart{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
+.rapor-baslik{font-size:12px;font-weight:900;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.rapor-satir{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.rapor-satir:last-child{border-bottom:none}
+.rapor-net{display:flex;justify-content:space-between;align-items:center;padding:10px 0 0;font-size:18px;font-weight:900}
+.bar-bg{background:var(--card2);border-radius:4px;height:6px;overflow:hidden;margin-top:4px}
+.bar-fill{height:100%;border-radius:4px;transition:width .4s}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card);border:1px solid var(--border);border-radius:30px;padding:11px 20px;font-size:13px;font-weight:700;z-index:999;pointer-events:none;opacity:0;transition:all .25s;white-space:nowrap;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.ok{border-color:var(--green);color:var(--green)}
+.toast.err{border-color:var(--red);color:var(--red)}
+.sec-title{font-size:12px;font-weight:900;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:28px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <div class="hdr-title">💰 GELİR <span>GİDER</span></div>
+    <div style="font-size:10px;color:var(--muted)">Biga Tamir Cüzdanı</div>
+  </div>
+  <div class="hdr-date" id="hdrDate"></div>
+</div>
+
+<div class="tabs">
+  <div class="tab on" onclick="goTab('takvim',this)">📅 Takvim</div>
+  <div class="tab" onclick="goTab('hesaplar',this)">🏦 Hesaplar</div>
+  <div class="tab" onclick="goTab('cari',this)">📋 Cari</div>
+  <div class="tab" onclick="goTab('duzenli',this)">🔁 Düzenli</div>
+  <div class="tab" onclick="goTab('rapor',this)">📊 Rapor</div>
+</div>
+
+<div class="page on" id="page-takvim">
+  <div id="uyariDiv"></div>
+  <div class="tak-nav-row">
+    <button class="tak-nav-btn" onclick="ayDeg(-1)">&#8249;</button>
+    <div class="tak-ay" id="takAyLbl"></div>
+    <button class="tak-nav-btn" onclick="ayDeg(1)">&#8250;</button>
+  </div>
+  <div class="tak-grid" id="takGrid"></div>
+  <div class="stats">
+    <div class="sc"><div class="sc-lbl">Günlük Tahsilat</div><div class="sc-val green" id="gunGelir">₺0</div></div>
+    <div class="sc"><div class="sc-lbl">Günlük Gider</div><div class="sc-val red" id="gunGider">₺0</div></div>
+    <div class="sc"><div class="sc-lbl">Günlük Net</div><div class="sc-val blue" id="gunNet">₺0</div></div>
+    <div class="sc"><div class="sc-lbl">Nakit Kasa</div><div class="sc-val orange" id="gunNakit">₺0</div></div>
+  </div>
+  <div class="g2" style="margin-bottom:8px">
+    <button class="btn btn-green btn-full" style="margin:0" onclick="modalAc('gelirM')">&#43; Gelir</button>
+    <button class="btn btn-red btn-full" style="margin:0" onclick="modalAc('giderM')">&#8722; Gider</button>
+  </div>
+  <div class="g2" style="margin-bottom:14px">
+    <button class="btn btn-orange btn-full" style="margin:0" onclick="modalAc('harclikM')">&#128181; Harçlık</button>
+    <button class="btn btn-purple btn-full" style="margin:0" onclick="modalAc('transferM')">&#128260; Transfer</button>
+  </div>
+  <div class="sec-title" id="gunBaslik">Bugünün İşlemleri</div>
+  <div id="gunIslemler"></div>
+</div>
+
+<div class="page" id="page-hesaplar">
+  <button class="btn btn-blue btn-full" onclick="modalAc('hesapM')">+ Hesap Ekle</button>
+  <div class="stats">
+    <div class="sc"><div class="sc-lbl">Toplam Varlık</div><div class="sc-val green" id="toplamVarlik">₺0</div></div>
+    <div class="sc"><div class="sc-lbl">Nakit Kasa</div><div class="sc-val orange" id="nakitGoster">₺0</div></div>
+  </div>
+  <div id="hesapListe"></div>
+</div>
+
+<div class="page" id="page-cari">
+  <button class="btn btn-blue btn-full" onclick="cariYeni()">+ Cari Ekle</button>
+  <div class="stats">
+    <div class="sc"><div class="sc-lbl">Toplam Borç</div><div class="sc-val red" id="toplamBorc">₺0</div></div>
+    <div class="sc"><div class="sc-lbl">Cari Sayısı</div><div class="sc-val blue" id="cariSayisi">0</div></div>
+  </div>
+  <div id="cariListe"></div>
+</div>
+
+<!-- DÜZENLI ÖDEMELER -->
+<div class="page" id="page-duzenli">
+  <button class="btn btn-blue btn-full" onclick="tekrarYeni()">+ Düzenli Ödeme Ekle</button>
+  <div style="font-size:11px;color:var(--muted);margin-bottom:12px;padding:8px 12px;background:rgba(255,255,255,.04);border-radius:8px">
+    💡 Her ayın belirlediğiniz gününde otomatik gider olarak eklenir. 5 gün kala uyarı verir.
+  </div>
+  <div id="tekrarListe"></div>
+</div>
+
+<div class="page" id="page-rapor">
+  <div class="g2" style="margin-bottom:12px">
+    <button class="btn btn-blue" id="rBtnAylik" onclick="raporTip('aylik',this)" style="width:100%">&#128197; Aylık</button>
+    <button class="btn btn-ghost" id="rBtnDonem" onclick="raporTip('donem',this)" style="width:100%">&#128198; Dönem</button>
+  </div>
+  <div id="rAylikWrap"><div class="lbl">Ay Seç</div><input type="month" id="rAy" style="margin-bottom:10px"></div>
+  <div id="rDonemWrap" class="hidden">
+    <div class="lbl">Başlangıç</div><input type="date" id="rBas" style="margin-bottom:10px">
+    <div class="lbl">Bitiş</div><input type="date" id="rBit" style="margin-bottom:10px">
+  </div>
+  <button class="btn btn-blue btn-full" onclick="raporGoster()">&#128269; Raporu Göster</button>
+  <div id="raporIcerik"></div>
+</div>
+
+<!-- GELİR MODAL -->
+<div class="modal-bg" id="gelirM"><div class="modal">
+  <button class="modal-close" onclick="modalKapat('gelirM')">&#215;</button>
+  <div class="modal-title" style="color:var(--green)">&#43; Gelir Ekle</div>
+  <div class="lbl">Tutar (₺) *</div><input type="number" id="gTutar" placeholder="0">
+  <div class="lbl">Açıklama</div><input type="text" id="gAcik" placeholder="Müşteri adı...">
+  <div class="lbl">Kategori</div>
+  <select id="gKat">
+    <option value="tamir">&#128295; Tamir</option>
+    <option value="dusakabin">&#128703; Duşakabin</option>
+    <option value="kornis">&#127223; Korniş</option>
+    <option value="sineklik">&#129442; Sineklik</option>
+    <option value="diger">&#128230; Diğer</option>
+  </select>
+  <div class="lbl">Ödeme Tipi</div>
+  <div class="yon-grid" style="grid-template-columns:1fr 1fr 1fr" id="gYonGrid">
+    <button class="yon-btn on-green" data-v="nakit" onclick="yonSec('g',this)">&#128181; Nakit</button>
+    <button class="yon-btn" data-v="havale" onclick="yonSec('g',this)">&#127968; Havale</button>
+    <button class="yon-btn" data-v="pos" onclick="yonSec('g',this)">&#128179; POS</button>
+  </div>
+  <div id="gBankaW" class="hidden"><div class="lbl">Hangi Banka?</div><select id="gBanka"></select></div>
+  <div id="gPosW" class="hidden">
+    <div class="lbl" style="color:var(--orange)">&#128179; Hangi Toptancıya?</div>
+    <select id="gCari"></select>
+    <div style="font-size:11px;color:var(--orange);margin-bottom:10px">&#9888; Toptancı borcundan düşülür</div>
+  </div>
+  <div class="lbl">Tarih</div><input type="date" id="gTarih">
+  <div class="g2">
+    <button class="btn btn-ghost" onclick="modalKapat('gelirM')">İptal</button>
+    <button class="btn btn-green" onclick="gelirKaydet()">&#10003; Kaydet</button>
+  </div>
+</div></div>
+
+<!-- GİDER MODAL -->
+<div class="modal-bg" id="giderM"><div class="modal">
+  <button class="modal-close" onclick="modalKapat('giderM')">&#215;</button>
+  <div class="modal-title" style="color:var(--red)">&#8722; Gider Ekle</div>
+  <div class="lbl">Tutar (₺) *</div><input type="number" id="gdTutar" placeholder="0">
+  <div class="lbl">Açıklama</div><input type="text" id="gdAcik" placeholder="Ne için...">
+  <div class="lbl">Kategori</div>
+  <select id="gdKat" onchange="gdKatDegisti()">
+    <option value="Toptancı">🏭 Toptancı Ödemesi</option>
+    <option value="Kira">🏠 Kira</option>
+    <option value="Fatura">📄 Fatura</option>
+    <option value="Personel">👤 Personel</option>
+    <option value="Yakıt">⛽ Yakıt</option>
+    <option value="Vergi">🏛️ Vergi/SGK</option>
+    <option value="Diğer">📦 Diğer</option>
+  </select>
+  <div id="gdToptanciW" style="display:block">
+    <div class="lbl" style="color:var(--orange)">🏭 Hangi Toptancıya?</div>
+    <select id="gdToptanci">
+      <option value="">— Toptancı Seç —</option>
+    </select>
+    <div style="font-size:11px;color:var(--orange);margin-bottom:8px">⚠️ Seçilirse cari borcundan düşülür</div>
+  </div>
+  <div class="lbl">Ödeme Yöntemi</div>
+  <div class="yon-grid" style="grid-template-columns:1fr 1fr 1fr" id="gdYonGrid">
+    <button class="yon-btn on-red" data-v="nakit" onclick="yonSec('gd',this)">&#128181; Nakit</button>
+    <button class="yon-btn" data-v="banka" onclick="yonSec('gd',this)">&#127968; Banka</button>
+    <button class="yon-btn" data-v="kart" onclick="yonSec('gd',this)">&#128179; Kart</button>
+  </div>
+  <div id="gdBankaW" class="hidden"><div class="lbl">Hangi Banka?</div><select id="gdBanka"></select></div>
+  <div class="lbl">Tarih</div><input type="date" id="gdTarih">
+  <div class="g2">
+    <button class="btn btn-ghost" onclick="modalKapat('giderM')">İptal</button>
+    <button class="btn btn-red" onclick="giderKaydet()">&#10003; Kaydet</button>
+  </div>
+</div></div>
+
+<!-- HARÇLIK MODAL -->
+<div class="modal-bg" id="harclikM"><div class="modal">
+  <button class="modal-close" onclick="modalKapat('harclikM')">&#215;</button>
+  <div class="modal-title" style="color:var(--orange)">&#128181; Harçlık / Nakit Hareketi</div>
+  <div class="yon-grid" style="grid-template-columns:1fr 1fr;margin-bottom:10px" id="hYonGrid">
+    <button class="yon-btn on-red" data-v="cekis" onclick="yonSec('h',this)">&#9660; Kasadan Çek</button>
+    <button class="yon-btn" data-v="yatir" onclick="yonSec('h',this)">&#9650; Kasaya Yatır</button>
+  </div>
+  <div class="lbl">Tutar (₺) *</div><input type="number" id="hTutar" placeholder="0">
+  <div class="lbl">Açıklama</div><input type="text" id="hAcik" placeholder="Harçlık, kişisel...">
+  <div class="lbl">Tarih</div><input type="date" id="hTarih">
+  <div class="g2">
+    <button class="btn btn-ghost" onclick="modalKapat('harclikM')">İptal</button>
+    <button class="btn btn-orange" onclick="harclikKaydet()">&#10003; Kaydet</button>
+  </div>
+</div></div>
+
+<!-- TRANSFER MODAL -->
+<div class="modal-bg" id="transferM"><div class="modal">
+  <button class="modal-close" onclick="modalKapat('transferM')">&#215;</button>
+  <div class="modal-title" style="color:var(--purple)">&#128260; Hesaplar Arası Transfer</div>
+  <div class="lbl">Gönderen *</div><select id="trKaynak"></select>
+  <div class="lbl">Alıcı *</div><select id="trHedef"></select>
+  <div class="lbl">Tutar (₺) *</div><input type="number" id="trTutar" placeholder="0">
+  <div class="lbl">Açıklama</div><input type="text" id="trAcik" placeholder="Opsiyonel...">
+  <div class="lbl">Tarih</div><input type="date" id="trTarih">
+  <div class="g2">
+    <button class="btn btn-ghost" onclick="modalKapat('transferM')">İptal</button>
+    <button class="btn btn-purple" onclick="transferKaydet()">&#10003; Transfer Et</button>
+  </div>
+</div></div>
+
+<!-- HESAP MODAL -->
+<div class="modal-bg" id="hesapM"><div class="modal">
+  <button class="modal-close" onclick="modalKapat('hesapM')">&#215;</button>
+  <div class="modal-title" id="hesapMBaslik">&#127968; Hesap Ekle</div>
+  <input type="hidden" id="hesapEditId">
+  <div class="lbl">Ad *</div><input type="text" id="hAd" placeholder="Ziraat, Vakıf, Nakit Kasa...">
+  <div class="lbl">Tip</div>
+  <select id="hTip"><option value="banka">&#127968; Banka</option><option value="nakit">&#128181; Nakit Kasa</option></select>
+  <div class="lbl">Bakiye (₺)</div><input type="number" id="hBak" placeholder="0">
+  <div class="g2">
+    <button class="btn btn-ghost" onclick="modalKapat('hesapM')">İptal</button>
+    <button class="btn btn-blue" onclick="hesapKaydet()">&#10003; Kaydet</button>
+  </div>
+</div></div>
+
+<!-- CARİ MODAL -->
+<div class="modal-bg" id="cariM"><div class="modal">
+  <button class="modal-close" onclick="modalKapat('cariM')">&#215;</button>
+  <div class="modal-title" id="cariMBaslik">&#128203; Cari Ekle</div>
+  <input type="hidden" id="cariEditId">
+  <div class="lbl">Ad *</div><input type="text" id="cAd" placeholder="Toptancı adı...">
+  <div class="lbl">Mevcut Borç (₺)</div><input type="number" id="cBorc" placeholder="0">
+  <div class="lbl">Vade Tarihi (Opsiyonel)</div><input type="date" id="cVade">
+  <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Vade girilirse 7 gün öncesi uyarı verir</div>
+  <div class="g2">
+    <button class="btn btn-ghost" onclick="modalKapat('cariM')">İptal</button>
+    <button class="btn btn-blue" onclick="cariKaydet()">&#10003; Kaydet</button>
+  </div>
+</div></div>
+
+<!-- DÜZENLI ÖDEME MODAL -->
+<div class="modal-bg" id="tekrarM"><div class="modal">
+  <button class="modal-close" onclick="modalKapat('tekrarM')">&#215;</button>
+  <div class="modal-title" id="tekrarMBaslik" style="color:#a78bfa">🔁 Düzenli Ödeme</div>
+  <input type="hidden" id="tekrarEditId">
+  <div class="lbl">Açıklama *</div><input type="text" id="tAd" placeholder="Dükkan Kirası, Elektrik...">
+  <div class="lbl">Tutar (₺) *</div><input type="number" id="tTutar" placeholder="0">
+  <div class="lbl">Kategori</div>
+  <select id="tKat">
+    <option value="Kira">🏠 Kira</option>
+    <option value="Fatura">📄 Fatura</option>
+    <option value="Personel">👤 Personel</option>
+    <option value="Vergi">🏛️ Vergi/SGK</option>
+    <option value="Toptancı">🏭 Toptancı</option>
+    <option value="Diğer">📦 Diğer</option>
+  </select>
+  <div class="lbl">Her ayın kaçında ödensin? (1-28)</div>
+  <input type="number" id="tGun" value="1" min="1" max="28" placeholder="5">
+  <div style="font-size:11px;color:var(--muted);margin-bottom:10px">Örn: 5 yazarsanız her ayın 5'inde otomatik eklenir</div>
+  <div class="g2">
+    <button class="btn btn-ghost" onclick="modalKapat('tekrarM')">İptal</button>
+    <button class="btn" style="background:#a78bfa;color:#000" onclick="tekrarKaydet()">&#10003; Kaydet</button>
+  </div>
+</div></div>
+
+<!-- SİL ONAY -->
+<div class="modal-bg" id="silM"><div class="modal">
+  <div class="modal-title" style="color:var(--red)">&#9888; Sil?</div>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Bakiye otomatik geri düzeltilir.</p>
+  <input type="hidden" id="silId">
+  <div class="g2">
+    <button class="btn btn-ghost" onclick="modalKapat('silM')">İptal</button>
+    <button class="btn btn-red" onclick="silOnayla()">&#128465; Sil</button>
+  </div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const sb=supabase.createClient(SU,SK);
+
+let bankalar=[],cariler=[],manuelIslemler=[],istakipOdemeler=[],tekrarlar=[];
+let takAy=new Date(),secGun=new Date();
+const bugun=new Date();
+let gYon='nakit',gdYon='nakit',hYon='cekis',rTip='aylik';
+
+const fmt=n=>'₺'+(parseFloat(n)||0).toLocaleString('tr-TR',{maximumFractionDigits:0});
+const tStr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const GUNLER=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+const MOD_DOT={tamir:'dot-tamir',dusakabin:'dot-dusakabin',kornis:'dot-kornis',sineklik:'dot-sineklik',nakit:'dot-nakit',diger:'dot-nakit',gider:'dot-gider'};
+const MOD_AD={tamir:'Tamir',dusakabin:'Duşakabin',kornis:'Korniş',sineklik:'Sineklik',diger:'Diğer'};
+
+let toastT;
+function toast(msg,t='ok'){clearTimeout(toastT);const el=document.getElementById('toast');el.textContent=msg;el.className='toast show '+t;toastT=setTimeout(()=>el.className='toast',3000);}
+function modalAc(id){if(id==='gelirM'||id==='giderM'||id==='transferM')fillSel();document.getElementById(id).classList.add('open');}
+function modalKapat(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-bg').forEach(el=>{el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open');});});
+function goTab(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));document.getElementById('page-'+id).classList.add('on');if(el)el.classList.add('on');if(id==='hesaplar')renderHesaplar();if(id==='cari')renderCari();if(id==='duzenli')renderTekrar();}
+
+function yonSec(p,btn){
+  const v=btn.dataset.v;
+  const gid={g:'gYonGrid',gd:'gdYonGrid',h:'hYonGrid'}[p];
+  const renk={g:'green',gd:'red',h:'red'}[p];
+  document.querySelectorAll('#'+gid+' .yon-btn').forEach(b=>b.className='yon-btn');
+  btn.className='yon-btn on-'+renk;
+  if(p==='g'){gYon=v;document.getElementById('gBankaW').classList.toggle('hidden',v!=='havale');document.getElementById('gPosW').classList.toggle('hidden',v!=='pos');}
+  if(p==='gd'){gdYon=v;document.getElementById('gdBankaW').classList.toggle('hidden',v==='nakit');}
+  if(p==='h')hYon=v;
+}
+
+function fillSel(){
+  const bankaOnly=bankalar.filter(b=>b.tip!=='nakit');
+  const opts=bankaOnly.map(b=>`<option value="${b.id}">${b.ad} (${fmt(b.bakiye)})</option>`).join('');
+  ['gBanka','gdBanka'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<option value="">— Seç —</option>'+opts;});
+  const nakit=bankalar.find(b=>b.tip==='nakit');
+  const nOpt=nakit?`<option value="n${nakit.id}">💵 ${nakit.ad} (${fmt(nakit.bakiye)})</option>`:'';
+  const trOpts=nOpt+bankaOnly.map(b=>`<option value="${b.id}">${b.ad} (${fmt(b.bakiye)})</option>`).join('');
+  ['trKaynak','trHedef'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=trOpts;});
+  const cOpts=cariler.map(c=>`<option value="${c.id}">${c.ad} (Borç: ${fmt(c.borc)})</option>`).join('');
+  const gcEl=document.getElementById('gCari');if(gcEl)gcEl.innerHTML='<option value="">— Toptancı Seç —</option>'+cOpts;
+  const gdTEl=document.getElementById('gdToptanci');if(gdTEl)gdTEl.innerHTML='<option value="">— Toptancı Seç —</option>'+cOpts;
+}
+
+function nakitBak(){const n=bankalar.find(b=>b.tip==='nakit');return parseFloat(n?.bakiye)||0;}
+
+async function init(){
+  document.getElementById('hdrDate').textContent=bugun.toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'long'});
+  document.getElementById('rAy').value=bugun.toISOString().slice(0,7);
+  ['gTarih','gdTarih','hTarih','trTarih'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=tStr(bugun);});
+
+  const [bR,cR,mR,tR,odR]=await Promise.all([
+    sb.from('bt_bankalar').select('*').order('sira'),
+    sb.from('bt_cariler').select('*').order('ad'),
+    sb.from('gg_islemler').select('*').order('tarih').order('id'),
+    sb.from('gg_tekrar').select('*').order('gun'),
+    sb.from('bt_odemeler').select('*,bt_isler(musteri_ad,modul,aciklama)').order('tarih').order('id')
+  ]);
+  bankalar=(bR.data||[]).filter(b=>b.aktif!==false);
+  cariler=cR.data||[];
+  tekrarlar=tR?.data||[];
+  manuelIslemler=mR.data||[];
+  istakipOdemeler=(odR.data||[]).map(o=>({
+    _it:true,id:'ot'+o.id,tarih:o.tarih,tutar:parseFloat(o.tutar)||0,
+    yontem:o.yontem||'nakit',banka_id:o.banka_id,modul:o.bt_isler?.modul||'tamir',
+    aciklama:(o.bt_isler?.musteri_ad||'Müşteri')+' · '+(o.bt_isler?.aciklama||'İş')
+  }));
+  takCiz();gunGoster(tStr(secGun));uyariGoster();fillSel();
+  tekrarKontrol();
+}
+
+function uyariGoster(){
+  const el=document.getElementById('uyariDiv');
+  const s=new Date();s.setHours(0,0,0,0);
+  // Cari vade uyarıları
+  const cariList=cariler.filter(c=>c.vade_tarihi&&parseFloat(c.borc)>0).map(c=>{
+    const vd=new Date(c.vade_tarihi);vd.setHours(0,0,0,0);
+    return{...c,fark:Math.round((vd-s)/(864e5))};
+  }).filter(c=>c.fark<=7).sort((a,b)=>a.fark-b.fark);
+  // Düzenli ödeme uyarıları (5 gün kala)
+  const tekrarList=(tekrarlar||[]).filter(t=>t.aktif).map(t=>{
+    const hedef=new Date(s.getFullYear(),s.getMonth(),t.gun);
+    if(hedef<s) hedef.setMonth(hedef.getMonth()+1);
+    const fark=Math.ceil((hedef-s)/(864e5));
+    return{...t,fark};
+  }).filter(t=>t.fark<=5);
+  if(!cariList.length&&!tekrarList.length){el.innerHTML='';return;}
+  let html='<div class="uyari"><div class="uyari-title">⚠️ Yaklaşan Ödemeler ('+(cariList.length+tekrarList.length)+')</div>';
+  cariList.forEach(c=>{
+    const txt=c.fark<0?`${Math.abs(c.fark)} gün geçti!`:c.fark===0?'Bugün!':c.fark+' gün kaldı';
+    html+=`<div class="uyari-satir"><span>${c.ad} — <b>${fmt(c.borc)}</b></span><span class="vade-tag ${c.fark<0?'vade-gecti':'vade-yakin'}">${txt}</span></div>`;
+  });
+  tekrarList.forEach(t=>{
+    const txt=t.fark===0?'Bugün!':t.fark+' gün kaldı';
+    html+=`<div class="uyari-satir"><span>🔁 ${t.ad} — <b>${fmt(t.tutar)}</b></span><span class="vade-tag vade-yakin">${txt}</span></div>`;
+  });
+  html+='</div>';
+  el.innerHTML=html;
+}
+
+function ayDeg(d){takAy=new Date(takAy.getFullYear(),takAy.getMonth()+d,1);takCiz();}
+
+function takCiz(){
+  const yil=takAy.getFullYear(),ay=takAy.getMonth();
+  document.getElementById('takAyLbl').textContent=AYLAR[ay]+' '+yil;
+  const son=new Date(yil,ay+1,0).getDate();
+  let bas=new Date(yil,ay,1).getDay();bas=bas===0?6:bas-1;
+  const bugStr=tStr(bugun),secStr=tStr(secGun);
+  const dotMap={};
+  manuelIslemler.forEach(i=>{if(!i.tarih)return;if(!dotMap[i.tarih])dotMap[i.tarih]=new Set();if(i.tur==='gelir')dotMap[i.tarih].add(i.kategori||'nakit');else dotMap[i.tarih].add('gider');});
+  istakipOdemeler.forEach(o=>{if(!o.tarih)return;if(!dotMap[o.tarih])dotMap[o.tarih]=new Set();dotMap[o.tarih].add(o.modul||'tamir');});
+  let html=GUNLER.map(g=>`<div class="tak-ghdr">${g}</div>`).join('');
+  for(let i=0;i<bas;i++)html+=`<div class="tak-cell empty"></div>`;
+  for(let g=1;g<=son;g++){
+    const t=`${yil}-${String(ay+1).padStart(2,'0')}-${String(g).padStart(2,'0')}`;
+    let cls='tak-cell';if(t===bugStr)cls+=' today';if(t===secStr)cls+=' selected';
+    const dots=dotMap[t]?[...dotMap[t]].slice(0,3).map(m=>`<div class="dot ${MOD_DOT[m]||'dot-nakit'}"></div>`).join(''):'';
+    html+=`<div class="${cls}" onclick="gunSec('${t}')">${g}${dots?`<div class="dots">${dots}</div>`:''}</div>`;
+  }
+  document.getElementById('takGrid').innerHTML=html;
+}
+
+function gunSec(t){secGun=new Date(t+'T12:00:00');takCiz();gunGoster(t);const d=new Date(t+'T12:00:00');document.getElementById('gunBaslik').textContent=d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'})+' İşlemleri';}
+
+function gunGoster(tarih){
+  const mIs=manuelIslemler.filter(i=>i.tarih===tarih);
+  const odIs=istakipOdemeler.filter(i=>i.tarih===tarih);
+  const tG=mIs.filter(i=>i.tur==='gelir').reduce((s,i)=>s+i.tutar,0)+odIs.reduce((s,i)=>s+i.tutar,0);
+  const tGd=mIs.filter(i=>i.tur==='gider'||i.tur==='harclik').reduce((s,i)=>s+i.tutar,0);
+  document.getElementById('gunGelir').textContent=fmt(tG);
+  document.getElementById('gunGider').textContent=fmt(tGd);
+  const ne=tG-tGd;const nEl=document.getElementById('gunNet');nEl.textContent=fmt(ne);nEl.className='sc-val '+(ne>=0?'blue':'red');
+  document.getElementById('gunNakit').textContent=fmt(nakitBak());
+  const el=document.getElementById('gunIslemler');
+  if(!mIs.length&&!odIs.length){el.innerHTML='<div class="empty">Bu gün kayıt yok</div>';return;}
+  let html=odIs.map(o=>{
+    const b=o.banka_id?bankalar.find(x=>x.id==o.banka_id):null;
+    const yt={nakit:'💵 Nakit',havale:'🏦 Havale',pos:'💳 POS'}[o.yontem]||o.yontem;
+    return `<div class="islem gelir-b"><div class="islem-ikon" style="background:rgba(16,185,129,.15)">⬆</div><div class="islem-bilgi"><div class="islem-ad">${o.aciklama} <span class="it-badge">İŞ TAKİP</span></div><div class="islem-alt">${yt}${b?' · '+b.ad:''} · ${MOD_AD[o.modul]||o.modul}</div></div><div class="islem-tutar green">+${fmt(o.tutar)}</div></div>`;
+  }).join('');
+  html+=mIs.map(i=>{
+    const tur=i.tur||'gelir';
+    const renk=tur==='gelir'?'green':tur==='gider'?'red':tur==='harclik'?'orange':'purple';
+    const cls=tur==='gelir'?'gelir-b':tur==='gider'?'gider-b':tur==='harclik'?'harclik-b':'transfer-b';
+    const ikon=tur==='gelir'?'⬆':tur==='gider'?'⬇':tur==='harclik'?'💵':'🔄';
+    const ibg={gelir:'rgba(16,185,129,.15)',gider:'rgba(239,68,68,.15)',harclik:'rgba(245,158,11,.15)',transfer:'rgba(139,92,246,.15)'}[tur];
+    const b=i.banka_id?bankalar.find(x=>x.id==i.banka_id):null;
+    const c=i.cari_id?cariler.find(x=>x.id==i.cari_id):null;
+    let alt=({nakit:'💵 Nakit',havale:'🏦 Havale',pos:'💳 POS',banka:'🏦 Banka',kart:'💳 Kart',cekis:'🔻 Çekiş',yatir:'🔺 Yatırma',transfer:'🔄 Transfer'}[i.tip]||i.tip||'');
+    if(b)alt+=` · ${b.ad}`;if(c)alt+=` → ${c.ad}`;if(i.kategori&&tur!=='transfer')alt+=` · ${i.kategori}`;
+    return `<div class="islem ${cls}"><div class="islem-ikon" style="background:${ibg}">${ikon}</div><div class="islem-bilgi"><div class="islem-ad">${i.aciklama||i.kategori||'İşlem'}</div><div class="islem-alt">${alt}</div></div><div class="islem-tutar ${renk}">${tur==='gelir'?'+':'-'}${fmt(i.tutar)}</div><button class="islem-sil" onclick="silSor(${i.id})">✕</button></div>`;
+  }).join('');
+  el.innerHTML=html;
+}
+
+function silSor(id){document.getElementById('silId').value=id;modalAc('silM');}
+async function silOnayla(){
+  const id=parseInt(document.getElementById('silId').value);
+  const i=manuelIslemler.find(x=>x.id===id);if(!i)return;
+  if(i.tur==='gelir'){
+    if(i.tip==='havale'&&i.banka_id)await bakDeg(i.banka_id,-i.tutar);
+    else if(i.tip==='nakit'){const n=bankalar.find(b=>b.tip==='nakit');if(n)await bakDeg(n.id,-i.tutar);}
+    else if(i.tip==='pos'&&i.cari_id){const c=cariler.find(x=>x.id==i.cari_id);if(c){c.borc=(parseFloat(c.borc)||0)+i.tutar;await sb.from('bt_cariler').update({borc:c.borc}).eq('id',c.id);}}
+  }else if(i.tur==='gider'){
+    if((i.tip==='banka'||i.tip==='kart')&&i.banka_id)await bakDeg(i.banka_id,+i.tutar);
+    else if(i.tip==='nakit'){const n=bankalar.find(b=>b.tip==='nakit');if(n)await bakDeg(n.id,+i.tutar);}
+  }else if(i.tur==='harclik'){
+    const n=bankalar.find(b=>b.tip==='nakit');if(n)await bakDeg(n.id,i.tip==='cekis'?+i.tutar:-i.tutar);
+  }else if(i.tur==='transfer'){
+    if(i.banka_id)await bakDeg(i.banka_id,+i.tutar);
+    if(i.hedef_id)await bakDeg(i.hedef_id,-i.tutar);
+  }
+  await sb.from('gg_islemler').delete().eq('id',id);
+  manuelIslemler=manuelIslemler.filter(x=>x.id!==id);
+  modalKapat('silM');toast('🗑 Silindi');takCiz();gunGoster(tStr(secGun));renderHesaplar();
+}
+
+async function bakDeg(bid,mik){
+  const b=bankalar.find(x=>x.id==bid);if(!b)return;
+  b.bakiye=(parseFloat(b.bakiye)||0)+mik;
+  await sb.from('bt_bankalar').update({bakiye:b.bakiye}).eq('id',bid);
+}
+
+async function gelirKaydet(){
+  const tutar=parseFloat(document.getElementById('gTutar').value)||0;
+  if(tutar<=0){toast('Tutar girin!','err');return;}
+  const acik=document.getElementById('gAcik').value.trim();
+  const kat=document.getElementById('gKat').value;
+  const tarih=document.getElementById('gTarih').value||tStr(bugun);
+  let banka_id=null,cari_id=null;
+  if(gYon==='havale'){banka_id=parseInt(document.getElementById('gBanka').value)||null;if(!banka_id){toast('Banka seçin!','err');return;}await bakDeg(banka_id,+tutar);}
+  else if(gYon==='nakit'){const n=bankalar.find(b=>b.tip==='nakit');if(n)await bakDeg(n.id,+tutar);}
+  else if(gYon==='pos'){cari_id=parseInt(document.getElementById('gCari').value)||null;if(!cari_id){toast('Toptancı seçin!','err');return;}const c=cariler.find(x=>x.id===cari_id);if(c){c.borc=Math.max(0,(parseFloat(c.borc)||0)-tutar);await sb.from('bt_cariler').update({borc:c.borc}).eq('id',cari_id);}}
+  const {data}=await sb.from('gg_islemler').insert({tarih,tur:'gelir',tip:gYon,tutar,aciklama:acik||kat,kategori:kat,banka_id,cari_id}).select().single();
+  if(data)manuelIslemler.push(data);
+  modalKapat('gelirM');['gTutar','gAcik'].forEach(id=>document.getElementById(id).value='');
+  toast('✅ '+fmt(tutar)+' gelir kaydedildi!');takCiz();gunGoster(tStr(secGun));renderHesaplar();uyariGoster();
+}
+
+function gdKatDegisti(){
+  const kat=document.getElementById('gdKat').value;
+  document.getElementById('gdToptanciW').style.display=kat==='Toptancı'?'block':'none';
+}
+async function giderKaydet(){
+  const tutar=parseFloat(document.getElementById('gdTutar').value)||0;
+  if(tutar<=0){toast('Tutar girin!','err');return;}
+  const acik=document.getElementById('gdAcik').value.trim();
+  const kat=document.getElementById('gdKat').value;
+  const tarih=document.getElementById('gdTarih').value||tStr(bugun);
+  let banka_id=null,cari_id=null;
+  // Toptancı seçilmişse cari borcundan düş
+  if(kat==='Toptancı'){
+    cari_id=parseInt(document.getElementById('gdToptanci').value)||null;
+    if(cari_id){
+      const c=cariler.find(x=>x.id===cari_id);
+      if(c){c.borc=Math.max(0,(parseFloat(c.borc)||0)-tutar);await sb.from('bt_cariler').update({borc:c.borc}).eq('id',cari_id);}
+    }
+  }
+  if(gdYon==='nakit'){const n=bankalar.find(b=>b.tip==='nakit');if(n)await bakDeg(n.id,-tutar);}
+  else if(gdYon==='banka'||gdYon==='kart'){banka_id=parseInt(document.getElementById('gdBanka').value)||null;if(!banka_id){toast('Banka seçin!','err');return;}await bakDeg(banka_id,-tutar);}
+  const {data}=await sb.from('gg_islemler').insert({tarih,tur:'gider',tip:gdYon,tutar,aciklama:acik||(cari_id?cariler.find(x=>x.id===cari_id)?.ad||kat:kat),kategori:kat,banka_id,cari_id}).select().single();
+  if(data)manuelIslemler.push(data);
+  modalKapat('giderM');['gdTutar','gdAcik'].forEach(id=>document.getElementById(id).value='');
+  toast('✅ '+fmt(tutar)+' gider kaydedildi!');takCiz();gunGoster(tStr(secGun));renderHesaplar();renderCari();
+}
+
+async function harclikKaydet(){
+  const tutar=parseFloat(document.getElementById('hTutar').value)||0;
+  if(tutar<=0){toast('Tutar girin!','err');return;}
+  const acik=document.getElementById('hAcik').value.trim()||'Harçlık';
+  const tarih=document.getElementById('hTarih').value||tStr(bugun);
+  const n=bankalar.find(b=>b.tip==='nakit');if(n)await bakDeg(n.id,hYon==='cekis'?-tutar:+tutar);
+  const {data}=await sb.from('gg_islemler').insert({tarih,tur:'harclik',tip:hYon,tutar,aciklama:acik}).select().single();
+  if(data)manuelIslemler.push(data);
+  modalKapat('harclikM');['hTutar','hAcik'].forEach(id=>document.getElementById(id).value='');
+  toast('✅ Kaydedildi!');takCiz();gunGoster(tStr(secGun));renderHesaplar();
+}
+
+async function transferKaydet(){
+  const kv=document.getElementById('trKaynak').value;
+  const hv=document.getElementById('trHedef').value;
+  const tutar=parseFloat(document.getElementById('trTutar').value)||0;
+  const acik=document.getElementById('trAcik').value.trim();
+  const tarih=document.getElementById('trTarih').value||tStr(bugun);
+  if(!kv||!hv){toast('İki hesap seçin!','err');return;}
+  if(kv===hv){toast('Aynı hesap!','err');return;}
+  if(tutar<=0){toast('Tutar girin!','err');return;}
+  const kId=kv.startsWith('n')?parseInt(kv.slice(1)):parseInt(kv);
+  const hId=hv.startsWith('n')?parseInt(hv.slice(1)):parseInt(hv);
+  const kB=bankalar.find(b=>b.id===kId),hB=bankalar.find(b=>b.id===hId);
+  if(kB&&(parseFloat(kB.bakiye)||0)<tutar){toast('Yeterli bakiye yok!','err');return;}
+  await bakDeg(kId,-tutar);await bakDeg(hId,+tutar);
+  const desc=acik||((kB?.ad||'?')+' → '+(hB?.ad||'?'));
+  const {data}=await sb.from('gg_islemler').insert({tarih,tur:'transfer',tip:'transfer',tutar,aciklama:desc,banka_id:kId,hedef_id:hId}).select().single();
+  if(data)manuelIslemler.push(data);
+  modalKapat('transferM');['trTutar','trAcik'].forEach(id=>document.getElementById(id).value='');
+  toast('✅ '+fmt(tutar)+' transfer edildi!');takCiz();gunGoster(tStr(secGun));renderHesaplar();fillSel();
+}
+
+function ayniAyMi(tarihStr,refDate=new Date()){
+  if(!tarihStr)return false;
+  const d=new Date(tarihStr+'T12:00:00');
+  return d.getFullYear()===refDate.getFullYear()&&d.getMonth()===refDate.getMonth();
+}
+
+function hesapAylikGiris(b){
+  const id=String(b.id);
+  const tip=(b.tip||'').toLowerCase();
+  const manuelToplam=manuelIslemler.reduce((sum,i)=>{
+    if(i.tur!=='gelir'||!ayniAyMi(i.tarih))return sum;
+    if(tip==='nakit') return (i.tip==='nakit') ? sum+(parseFloat(i.tutar)||0) : sum;
+    return String(i.banka_id||'')===id ? sum+(parseFloat(i.tutar)||0) : sum;
+  },0);
+  const isTakipToplam=istakipOdemeler.reduce((sum,o)=>{
+    if(!ayniAyMi(o.tarih))return sum;
+    if(tip==='nakit') return (o.yontem==='nakit') ? sum+(parseFloat(o.tutar)||0) : sum;
+    return String(o.banka_id||'')===id ? sum+(parseFloat(o.tutar)||0) : sum;
+  },0);
+  return manuelToplam+isTakipToplam;
+}
+
+function renderHesaplar(){
+  const t=bankalar.reduce((s,b)=>s+(parseFloat(b.bakiye)||0),0);
+  const n=bankalar.find(b=>b.tip==='nakit');
+  document.getElementById('toplamVarlik').textContent=fmt(t);
+  document.getElementById('nakitGoster').textContent=fmt(n?.bakiye||0);
+  document.getElementById('gunNakit').textContent=fmt(n?.bakiye||0);
+  document.getElementById('hesapListe').innerHTML=bankalar.map(b=>{
+    const bk=parseFloat(b.bakiye)||0;
+    const aylikGiris=hesapAylikGiris(b);
+    return `<div class="hesap-kart ${b.tip==='nakit'?'nakit-kart':''}"><div class="hesap-tip">${b.tip==='nakit'?'💵 NAKİT KASA':'🏦 BANKA'}</div><div class="hesap-ad">${b.ad}</div><div class="hesap-bakiye ${bk>=0?'green':'red'}">${fmt(bk)}</div><div class="hesap-aylik">Bu ay giriş: <span class="v">${fmt(aylikGiris)}</span></div><div style="margin-top:10px;display:flex;gap:8px"><button class="btn btn-ghost btn-sm" onclick="hesapDuz(${b.id})">✏️ Düzenle</button>${b.tip!=='nakit'?`<button class="btn btn-danger btn-sm" onclick="hesapSil(${b.id})">🗑 Sil</button>`:''}</div></div>`;
+  }).join('')||'<div class="empty">Henüz hesap yok</div>';
+}
+
+function hesapDuz(id){const b=bankalar.find(x=>x.id===id);if(!b)return;document.getElementById('hesapEditId').value=id;document.getElementById('hesapMBaslik').textContent='✏️ Hesap Düzenle';document.getElementById('hAd').value=b.ad;document.getElementById('hTip').value=b.tip;document.getElementById('hBak').value=b.bakiye||0;modalAc('hesapM');}
+async function hesapKaydet(){
+  const eid=parseInt(document.getElementById('hesapEditId').value)||0;
+  const ad=document.getElementById('hAd').value.trim();if(!ad){toast('Ad girin!','err');return;}
+  const tip=document.getElementById('hTip').value;const bak=parseFloat(document.getElementById('hBak').value)||0;
+  if(eid){await sb.from('bt_bankalar').update({ad,tip,bakiye:bak}).eq('id',eid);const b=bankalar.find(x=>x.id===eid);if(b){b.ad=ad;b.tip=tip;b.bakiye=bak;}}
+  else{const{data}=await sb.from('bt_bankalar').insert({ad,tip,bakiye:bak,sira:bankalar.length,aktif:true}).select().single();if(data)bankalar.push(data);}
+  document.getElementById('hesapEditId').value='';document.getElementById('hesapMBaslik').textContent='🏦 Hesap Ekle';['hAd','hBak'].forEach(id=>document.getElementById(id).value='');
+  modalKapat('hesapM');toast('✅ Hesap kaydedildi!');renderHesaplar();fillSel();document.getElementById('gunNakit').textContent=fmt(nakitBak());
+}
+async function hesapSil(id){if(!confirm('Bu hesabı sil?'))return;await sb.from('bt_bankalar').delete().eq('id',id);bankalar=bankalar.filter(b=>b.id!==id);renderHesaplar();fillSel();toast('🗑 Silindi');}
+
+function renderCari(){
+  const t=cariler.reduce((s,c)=>s+(parseFloat(c.borc)||0),0);
+  document.getElementById('toplamBorc').textContent=fmt(t);document.getElementById('cariSayisi').textContent=cariler.length;
+  const s=new Date();s.setHours(0,0,0,0);
+  document.getElementById('cariListe').innerHTML=cariler.map(c=>{
+    const b=parseFloat(c.borc)||0;let vt='',kc='',vc='';
+    if(c.vade_tarihi){const vd=new Date(c.vade_tarihi);vd.setHours(0,0,0,0);const f=Math.round((vd-s)/(864e5));if(f<0){vt=`${Math.abs(f)} gün geçti!`;kc='acil';vc='vade-gecti';}else if(f<=7){vt=`${f} gün kaldı`;kc='vadeli';vc='vade-yakin';}else{vt=`${f} gün kaldı`;vc='vade-normal';}}
+    return `<div class="cari-kart ${kc}"><div class="cari-ust"><div><div class="cari-ad">📋 ${c.ad}</div>${c.vade_tarihi?`<div style="font-size:11px;color:var(--muted);margin-top:2px">📅 ${new Date(c.vade_tarihi+'T12:00:00').toLocaleDateString('tr-TR')}${vt?` <span class="vade-tag ${vc}">${vt}</span>`:''}</div>`:'<div style="font-size:11px;color:var(--muted)">Vade tarihi yok</div>'}</div><div class="cari-borc ${b>0?'red':'green'}">${b>0?fmt(b):'✅ Temiz'}</div></div><div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-ghost btn-sm" onclick="cariDuz(${c.id})">✏️ Düzenle</button><button class="btn btn-danger btn-sm" onclick="cariSil(${c.id})">🗑 Sil</button></div></div>`;
+  }).join('')||'<div class="empty">Cari hesap yok</div>';
+}
+function cariYeni(){document.getElementById('cariEditId').value='';document.getElementById('cariMBaslik').textContent='📋 Cari Ekle';['cAd','cBorc','cVade'].forEach(id=>document.getElementById(id).value='');modalAc('cariM');}
+function cariDuz(id){const c=cariler.find(x=>x.id===id);if(!c)return;document.getElementById('cariEditId').value=id;document.getElementById('cariMBaslik').textContent='✏️ Cari Düzenle';document.getElementById('cAd').value=c.ad;document.getElementById('cBorc').value=c.borc||0;document.getElementById('cVade').value=c.vade_tarihi||'';modalAc('cariM');}
+async function cariKaydet(){
+  const eid=parseInt(document.getElementById('cariEditId').value)||0;
+  const ad=document.getElementById('cAd').value.trim();if(!ad){toast('Ad girin!','err');return;}
+  const borc=parseFloat(document.getElementById('cBorc').value)||0;const vade=document.getElementById('cVade').value||null;
+  if(eid){await sb.from('bt_cariler').update({ad,borc,vade_tarihi:vade}).eq('id',eid);const c=cariler.find(x=>x.id===eid);if(c){c.ad=ad;c.borc=borc;c.vade_tarihi=vade;}}
+  else{const{data}=await sb.from('bt_cariler').insert({ad,borc,vade_tarihi:vade}).select().single();if(data)cariler.push(data);}
+  ['cAd','cBorc','cVade'].forEach(id=>document.getElementById(id).value='');document.getElementById('cariEditId').value='';
+  modalKapat('cariM');toast('✅ Cari kaydedildi!');renderCari();uyariGoster();fillSel();
+}
+async function cariSil(id){if(!confirm('Bu cariyi sil?'))return;await sb.from('bt_cariler').delete().eq('id',id);cariler=cariler.filter(c=>c.id!==id);renderCari();uyariGoster();toast('🗑 Silindi');}
+
+// ═══════════════════════════════════
+// DÜZENLİ ÖDEMELER
+// ═══════════════════════════════════
+function tekrarYeni(){
+  document.getElementById('tekrarEditId').value='';
+  document.getElementById('tekrarMBaslik').textContent='🔁 Düzenli Ödeme Ekle';
+  ['tAd','tTutar'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('tGun').value='1';
+  document.getElementById('tKat').value='Kira';
+  modalAc('tekrarM');
+}
+function tekrarDuzenle(id){
+  const t=tekrarlar.find(x=>x.id===id); if(!t) return;
+  document.getElementById('tekrarEditId').value=id;
+  document.getElementById('tekrarMBaslik').textContent='✏️ Düzenli Ödeme Düzenle';
+  document.getElementById('tAd').value=t.ad||'';
+  document.getElementById('tTutar').value=t.tutar||'';
+  document.getElementById('tGun').value=t.gun||1;
+  document.getElementById('tKat').value=t.kategori||'Diğer';
+  modalAc('tekrarM');
+}
+async function tekrarKaydet(){
+  const ad=document.getElementById('tAd').value.trim();
+  const tutar=parseFloat(document.getElementById('tTutar').value)||0;
+  const gun=parseInt(document.getElementById('tGun').value)||1;
+  const kategori=document.getElementById('tKat').value;
+  if(!ad){toast('Açıklama girin!','err');return;}
+  if(tutar<=0){toast('Tutar girin!','err');return;}
+  const eid=parseInt(document.getElementById('tekrarEditId').value)||null;
+  if(eid){
+    await sb.from('gg_tekrar').update({ad,tutar,gun,kategori}).eq('id',eid);
+    const t=tekrarlar.find(x=>x.id===eid);
+    if(t){t.ad=ad;t.tutar=tutar;t.gun=gun;t.kategori=kategori;}
+  } else {
+    const {data}=await sb.from('gg_tekrar').insert({ad,tutar,gun,kategori,aktif:true}).select().single();
+    if(data) tekrarlar.push(data);
+  }
+  modalKapat('tekrarM');renderTekrar();toast('✅ Kaydedildi!');
+}
+async function tekrarSil(id){
+  if(!confirm('Bu düzenli ödeme silinsin mi?')) return;
+  await sb.from('gg_tekrar').delete().eq('id',id);
+  tekrarlar=tekrarlar.filter(t=>t.id!==id);
+  renderTekrar();toast('🗑 Silindi');
+}
+async function tekrarToggle(id){
+  const t=tekrarlar.find(x=>x.id===id); if(!t) return;
+  t.aktif=!t.aktif;
+  await sb.from('gg_tekrar').update({aktif:t.aktif}).eq('id',id);
+  renderTekrar();
+}
+function renderTekrar(){
+  const el=document.getElementById('tekrarListe'); if(!el) return;
+  if(!tekrarlar.length){el.innerHTML='<div style="text-align:center;padding:30px;color:var(--muted)">Düzenli ödeme tanımlanmamış</div>';return;}
+  const simdi=new Date();
+  el.innerHTML=tekrarlar.map(t=>{
+    const gunKaldi=(() => {
+      const hedef=new Date(simdi.getFullYear(),simdi.getMonth(),t.gun);
+      if(hedef < simdi) hedef.setMonth(hedef.getMonth()+1);
+      return Math.ceil((hedef-simdi)/(1000*60*60*24));
+    })();
+    const uyari=gunKaldi<=5;
+    return `<div style="background:var(--card);border:1px solid ${uyari?'var(--orange)':'var(--border)'};border-radius:12px;padding:14px;margin-bottom:8px;opacity:${t.aktif?1:.5}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div>
+          <div style="font-size:14px;font-weight:800">${t.ad}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">${t.kategori} · Her ayın <b>${t.gun}</b>. günü</div>
+        </div>
+        <div style="font-size:18px;font-weight:900;color:var(--red)">${fmt(t.tutar)}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:11px;color:${uyari?'var(--orange)':'var(--muted)'}">
+          ${uyari?'⚠️ ':'📅 '}${gunKaldi} gün kaldı${t.son_tarih?' · Son: '+t.son_tarih.substring(0,7):''}
+        </div>
+        <div style="display:flex;gap:6px">
+          <button onclick="tekrarToggle(${t.id})" style="background:rgba(255,255,255,.07);border:1px solid var(--border);border-radius:8px;padding:5px 9px;color:var(--muted);font-size:11px;cursor:pointer">${t.aktif?'⏸ Durdur':'▶ Aç'}</button>
+          <button onclick="tekrarDuzenle(${t.id})" style="background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.3);border-radius:8px;padding:5px 9px;color:#a78bfa;font-size:11px;cursor:pointer">✏️</button>
+          <button onclick="tekrarSil(${t.id})" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:8px;padding:5px 9px;color:var(--red);font-size:11px;cursor:pointer">🗑</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Sayfa açılınca bu ayda ödenmesi gerekenleri otomatik ekle
+async function tekrarKontrol(){
+  const simdi=new Date();
+  const buAy=simdi.getFullYear()+'-'+String(simdi.getMonth()+1).padStart(2,'0');
+  const bugunNo=simdi.getDate();
+  for(const t of tekrarlar){
+    if(!t.aktif) continue;
+    if(t.son_tarih&&t.son_tarih.substring(0,7)>=buAy) continue; // bu ay zaten eklendi
+    if(bugunNo < t.gun) continue; // henüz günü gelmedi
+    // Bu ay henüz eklenmemiş ve günü gelmiş → otomatik gider ekle
+    const tarih=buAy+'-'+String(t.gun).padStart(2,'0');
+    const {data}=await sb.from('gg_islemler').insert({
+      tarih,tur:'gider',tip:'nakit',tutar:t.tutar,
+      aciklama:'🔁 '+t.ad,kategori:t.kategori
+    }).select().single();
+    if(data){
+      manuelIslemler.push(data);
+      const n=bankalar.find(b=>b.tip==='nakit');
+      if(n) await bakDeg(n.id,-t.tutar);
+      // son_tarih güncelle
+      await sb.from('gg_tekrar').update({son_tarih:tarih}).eq('id',t.id);
+      t.son_tarih=tarih;
+      toast('🔁 '+t.ad+' otomatik eklendi ('+fmt(t.tutar)+')');
+    }
+  }
+  takCiz();renderHesaplar();
+}
+
+// uyariGoster'e düzenli ödeme uyarısı ekle
+const _uyariGosterOrj=window.uyariGoster;
+
+function raporTip(tip,el){
+  rTip=tip;
+  document.querySelectorAll('#page-rapor .btn-blue,.btn-ghost').forEach(b=>{});
+  document.getElementById('rBtnAylik').className='btn '+(tip==='aylik'?'btn-blue':'btn-ghost');
+  document.getElementById('rBtnDonem').className='btn '+(tip==='donem'?'btn-blue':'btn-ghost');
+  document.getElementById('rAylikWrap').classList.toggle('hidden',tip!=='aylik');
+  document.getElementById('rDonemWrap').classList.toggle('hidden',tip!=='donem');
+}
+
+async function raporGoster(){
+  let bas,son,baslik;
+  if(rTip==='aylik'){const ay=document.getElementById('rAy').value;if(!ay){toast('Ay seçin!','err');return;}const[y,m]=ay.split('-').map(Number);bas=`${ay}-01`;son=new Date(y,m,0).toISOString().split('T')[0];baslik=new Date(y,m-1,1).toLocaleDateString('tr-TR',{month:'long',year:'numeric'});}
+  else{bas=document.getElementById('rBas').value;son=document.getElementById('rBit').value;if(!bas||!son){toast('Tarih girin!','err');return;}baslik=`${new Date(bas).toLocaleDateString('tr-TR')} – ${new Date(son).toLocaleDateString('tr-TR')}`;}
+  const mL=manuelIslemler.filter(i=>i.tarih&&i.tarih>=bas&&i.tarih<=son);
+  const odL=istakipOdemeler.filter(i=>i.tarih&&i.tarih>=bas&&i.tarih<=son);
+  const gIT=odL.reduce((s,i)=>s+i.tutar,0);
+  const gM=mL.filter(i=>i.tur==='gelir').reduce((s,i)=>s+i.tutar,0);
+  const topG=gIT+gM;
+  const topGd=mL.filter(i=>i.tur==='gider'||i.tur==='harclik').reduce((s,i)=>s+i.tutar,0);
+  const net=topG-topGd;
+  const katG={};odL.forEach(o=>{const k=o.modul||'tamir';katG[k]=(katG[k]||0)+o.tutar;});mL.filter(i=>i.tur==='gelir').forEach(i=>{const k=i.kategori||'diger';katG[k]=(katG[k]||0)+i.tutar;});
+  const katGS=Object.entries(katG).sort((a,b)=>b[1]-a[1]);const mxG=katGS[0]?.[1]||1;
+  const yonM={};odL.forEach(o=>{const y=o.yontem||'nakit';yonM[y]=(yonM[y]||0)+o.tutar;});mL.filter(i=>i.tur==='gelir').forEach(i=>{const y=i.tip||'nakit';yonM[y]=(yonM[y]||0)+i.tutar;});
+  const katGd={};mL.filter(i=>i.tur==='gider'||i.tur==='harclik').forEach(i=>{const k=i.kategori||'Diğer';katGd[k]=(katGd[k]||0)+i.tutar;});
+  const katGdS=Object.entries(katGd).sort((a,b)=>b[1]-a[1]);const mxGd=katGdS[0]?.[1]||1;
+  const mAd={tamir:'🔧 Tamir',dusakabin:'🚿 Duşakabin',kornis:'🪟 Korniş',sineklik:'🪲 Sineklik',diger:'📦 Diğer'};
+  document.getElementById('raporIcerik').innerHTML=`
+  <div style="text-align:center;font-size:15px;font-weight:900;color:var(--blue);margin:12px 0">${baslik}</div>
+  <div class="stats">
+    <div class="sc"><div class="sc-lbl">İş Takip Tahsilat</div><div class="sc-val green">${fmt(gIT)}</div></div>
+    <div class="sc"><div class="sc-lbl">Manuel Gelir</div><div class="sc-val green">${fmt(gM)}</div></div>
+    <div class="sc"><div class="sc-lbl">Toplam Gider</div><div class="sc-val red">${fmt(topGd)}</div></div>
+    <div class="sc"><div class="sc-lbl">NET</div><div class="sc-val ${net>=0?'green':'red'}">${net>=0?'+':''}${fmt(net)}</div></div>
+  </div>
+  <div class="rapor-kart">
+    <div class="rapor-baslik">📊 Kategoriye Göre Gelir</div>
+    ${katGS.length?katGS.map(([k,v])=>`<div class="rapor-satir"><span>${mAd[k]||k}</span><span class="green" style="font-weight:900">${fmt(v)}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${(v/mxG*100).toFixed(0)}%;background:var(--green)"></div></div>`).join(''):'<div class="empty" style="padding:10px">Veri yok</div>'}
+  </div>
+  <div class="rapor-kart">
+    <div class="rapor-baslik">💳 Ödeme Yöntemleri (Tahsilat)</div>
+    ${Object.entries(yonM).sort((a,b)=>b[1]-a[1]).map(([y,v])=>`<div class="rapor-satir"><span>${{nakit:'💵 Nakit',havale:'🏦 Havale',pos:'💳 POS'}[y]||y}</span><span class="green" style="font-weight:900">${fmt(v)}</span></div>`).join('')||'<div class="empty" style="padding:10px">Veri yok</div>'}
+  </div>
+  ${katGdS.length?`<div class="rapor-kart"><div class="rapor-baslik">💸 Gider Kalemleri</div>${katGdS.map(([k,v])=>`<div class="rapor-satir"><span>${k}</span><span class="red" style="font-weight:900">${fmt(v)}</span></div><div class="bar-bg"><div class="bar-fill" style="width:${(v/mxGd*100).toFixed(0)}%;background:var(--red)"></div></div>`).join('')}</div>`:''}
+  <div class="rapor-kart">
+    <div class="rapor-baslik">🏦 Güncel Bakiyeler</div>
+    ${bankalar.map(b=>`<div class="rapor-satir"><span>${b.tip==='nakit'?'💵':'🏦'} ${b.ad}</span><span style="font-weight:900;color:${(b.bakiye||0)>=0?'var(--green)':'var(--red)'}">${fmt(b.bakiye||0)}</span></div>`).join('')}
+  </div>
+  ${cariler.filter(c=>parseFloat(c.borc)>0).length?`<div class="rapor-kart"><div class="rapor-baslik">📋 Cari Borçlar</div>${cariler.filter(c=>parseFloat(c.borc)>0).map(c=>`<div class="rapor-satir"><span>${c.ad}</span><span class="red" style="font-weight:900">${fmt(c.borc)}</span></div>`).join('')}<div class="rapor-net"><span>Toplam</span><span class="red">${fmt(cariler.reduce((s,c)=>s+(parseFloat(c.borc)||0),0))}</span></div></div>`:''}`;
+}
+
+window.addEventListener('load',init);
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script>
+</body>
+</html>

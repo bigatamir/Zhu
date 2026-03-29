@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perde — Biga Tamir</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0d1117;--surface:#161b22;--s2:#1c2128;--s3:#242b35;--s4:#2d3748;
+  --bd:#30363d;--bd2:#444c56;
+  --tx:#e6edf3;--tx2:#8b949e;--tx3:#484f58;
+  --ac:#f0883e;--ac2:#ffab70;--acd:rgba(240,136,62,.15);--acg:rgba(240,136,62,.07);
+  --gn:#3fb950;--gnd:rgba(63,185,80,.15);
+  --rd:#f85149;--rdd:rgba(248,81,73,.15);
+  --bl:#58a6ff;--bld:rgba(88,166,255,.15);
+  --pu:#bc8cff;--pud:rgba(188,140,255,.15);
+  --r:10px;--rs:7px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;}
+
+.topbar{height:52px;background:var(--surface);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:200;}
+.topbar-left{display:flex;align-items:center;gap:10px;}
+.tb-back{width:32px;height:32px;border-radius:8px;border:1px solid var(--bd2);background:var(--s3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--tx2);text-decoration:none;transition:.15s;}
+.tb-back:hover{border-color:var(--ac);color:var(--ac);}
+.tb-title{font-size:17px;font-weight:700;}
+.tb-title span{color:var(--ac);}
+.tb-tabs{display:flex;gap:3px;}
+.ttab{padding:5px 14px;border-radius:18px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--tx2);font-family:'Outfit',sans-serif;transition:.15s;}
+.ttab.on{background:var(--ac);color:#000;}
+.ttab:not(.on):hover{background:var(--s3);color:var(--tx);}
+
+.layout{display:grid;grid-template-columns:1fr 340px;height:calc(100vh - 52px);}
+.left{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;}
+.right{border-left:1px solid var(--bd);display:flex;flex-direction:column;overflow:hidden;}
+
+.card{background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);padding:16px;}
+.ch{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--ac);margin-bottom:14px;}
+
+.steps{display:flex;gap:6px;align-items:center;}
+.step{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx3);}
+.step.on{color:var(--ac);}.step.dn{color:var(--gn);}
+.sn{width:20px;height:20px;border-radius:50%;background:var(--s3);border:1px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;}
+.step.on .sn{background:var(--ac);color:#000;border-color:var(--ac);}
+.step.dn .sn{background:var(--gn);color:#000;border-color:var(--gn);}
+.sa{color:var(--bd2);font-size:9px;}
+
+.fr{display:grid;gap:10px;}
+.c2{grid-template-columns:1fr 1fr;}.c3{grid-template-columns:1fr 1fr 1fr;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fl{font-size:11px;color:var(--tx2);font-weight:500;}
+.fi{background:var(--s3);border:1px solid var(--bd2);border-radius:var(--rs);padding:9px 11px;color:var(--tx);font-family:'Outfit',sans-serif;font-size:13px;transition:.15s;width:100%;}
+.fi:focus{outline:none;border-color:var(--ac);}
+.fi::placeholder{color:var(--tx3);}
+
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.cb{border:1px solid var(--bd2);border-radius:var(--r);padding:16px 10px;cursor:pointer;background:var(--s2);transition:.2s;text-align:center;}
+.cb:hover,.cb.on{border-color:var(--ac);background:var(--acd);}
+.ci{font-size:26px;margin-bottom:6px;}
+.cn{font-size:13px;font-weight:700;}
+.cs{font-size:10px;color:var(--tx3);margin-top:3px;}
+
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;}
+.sc{border:1px solid var(--bd2);border-radius:var(--rs);overflow:hidden;cursor:pointer;background:var(--s2);transition:.2s;position:relative;}
+.sc:hover,.sc.on{border-color:var(--ac);transform:translateY(-1px);}
+.sc.on{box-shadow:0 0 0 2px var(--acd);}
+.sp{height:56px;display:flex;flex-wrap:wrap;gap:2px;padding:6px;align-content:flex-start;overflow:hidden;}
+.sw{width:13px;height:13px;border-radius:3px;border:1px solid rgba(255,255,255,.08);}
+.si{padding:7px 9px;}
+.sn2{font-size:11px;font-weight:600;color:var(--tx);line-height:1.3;}
+.sp2{font-size:11px;color:var(--ac);margin-top:2px;}
+.st{font-size:9px;color:var(--tx3);}
+.zb{position:absolute;top:4px;right:4px;width:20px;height:20px;background:rgba(0,0,0,.65);border:1px solid var(--bd2);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:9px;color:var(--tx2);z-index:2;transition:.15s;}
+.zb:hover{background:var(--ac);color:#000;border-color:var(--ac);}
+
+.rg{display:flex;flex-wrap:wrap;gap:8px;}
+.ri{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:6px;border-radius:var(--rs);border:2px solid transparent;transition:.15s;min-width:54px;}
+.ri:hover{border-color:var(--bd2);background:var(--s3);}
+.ri.on{border-color:var(--ac);background:var(--acd);}
+.rs{
+  width:42px;height:42px;border-radius:8px;position:relative;
+  box-shadow:0 2px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.3);
+  border:1.5px solid rgba(255,255,255,.12);
+}
+.rs::before{
+  content:'';position:absolute;inset:0;border-radius:7px;
+  background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,transparent 50%,rgba(0,0,0,.15) 100%);
+}
+.ri.on .rs::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.95);border-radius:7px;background:rgba(0,0,0,.18);}
+.rl{font-size:9px;color:var(--tx2);text-align:center;line-height:1.3;font-weight:500;}
+
+.kr{display:flex;flex-wrap:wrap;gap:6px;}
+.kb{display:flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid var(--bd2);border-radius:16px;cursor:pointer;font-size:11px;color:var(--tx2);background:var(--s3);transition:.15s;font-family:'Outfit',sans-serif;}
+.kb:hover,.kb.on{border-color:var(--ac);color:var(--ac);background:var(--acd);}
+.kd{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.15);}
+
+.or{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;}
+.oz{background:var(--s3);border:1px solid var(--bd2);border-radius:var(--rs);padding:11px;margin-top:10px;display:none;}
+.ozr{display:flex;justify-content:space-between;font-size:12px;color:var(--tx2);padding:2px 0;}
+.ozr.s{font-size:15px;font-weight:700;color:var(--ac);margin-top:4px;}
+.ozr.k{color:var(--gn);}
+.ozr.m{color:var(--tx3);font-size:11px;}
+
+.ekr{display:grid;grid-template-columns:1fr 100px auto;gap:8px;align-items:end;}
+
+.ib{background:var(--acg);border:1px solid rgba(200,169,110,.25);border-radius:var(--rs);padding:9px 11px;font-size:11px;color:var(--tx2);display:flex;gap:7px;}
+
+.ba{background:var(--ac);color:#000;border:none;border-radius:var(--rs);padding:9px 16px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap;}
+.ba:hover{background:var(--ac2);}
+.ba:disabled{background:var(--s4);color:var(--tx3);cursor:not-allowed;}
+.bp2{width:100%;background:var(--ac);color:#000;border:none;border-radius:var(--rs);padding:12px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;}
+.bp2:hover{background:var(--ac2);}
+.bo{width:100%;background:transparent;color:var(--tx2);border:1px solid var(--bd2);border-radius:var(--rs);padding:10px;font-family:'Outfit',sans-serif;font-size:13px;cursor:pointer;transition:.2s;}
+.bo:hover{border-color:var(--tx2);color:var(--tx);}
+.bw{width:100%;background:#25d366;color:#000;border:none;border-radius:var(--rs);padding:10px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;}
+.bw:hover{background:#20bf5a;}
+
+.sh{padding:14px 16px;border-bottom:1px solid var(--bd);background:var(--surface);flex-shrink:0;}
+.st2{font-size:12px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:1px;}
+.ss{font-size:11px;color:var(--tx3);margin-top:2px;}
+.sl{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px;}
+.se{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--tx3);font-size:12px;}
+.sei{font-size:30px;opacity:.25;}
+.sit{background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:11px;}
+.sitp{display:flex;justify-content:space-between;align-items:flex-start;}
+.sitn{font-size:13px;font-weight:600;}
+.sitd{width:20px;height:20px;background:var(--rdd);border:1px solid var(--rd);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--rd);flex-shrink:0;}
+.sitdt{font-size:10px;color:var(--tx3);margin-top:3px;line-height:1.5;}
+.sitb{display:flex;justify-content:space-between;align-items:center;margin-top:7px;}
+.sitp2{font-size:14px;font-weight:700;color:var(--ac);}
+.sitk{font-size:10px;color:var(--gn);}
+
+.sf{border-top:1px solid var(--bd);padding:12px 14px;background:var(--surface);flex-shrink:0;}
+.ozer{display:flex;justify-content:space-between;font-size:11px;color:var(--tx2);padding:2px 0;}
+.ozer.tot{font-size:15px;font-weight:700;color:var(--ac);padding-top:7px;border-top:1px solid var(--bd);margin-top:4px;}
+.ozer.kar{color:var(--gn);}
+.ozer.mal{color:var(--tx3);}
+.as{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+
+.badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:9px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.bp3{background:var(--pud);color:var(--pu);border:1px solid var(--pu);}
+.bb{background:var(--bld);color:var(--bl);border:1px solid var(--bl);}
+.bg{background:var(--gnd);color:var(--gn);border:1px solid var(--gn);}
+
+.kl{display:flex;flex-direction:column;gap:8px;}
+.ki{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:13px;transition:.15s;}
+.ki:hover{border-color:var(--bd2);}
+.kit{display:flex;justify-content:space-between;align-items:flex-start;}
+.kim{font-size:13px;font-weight:600;}
+.kid{font-size:10px;color:var(--tx3);}
+.kidet{font-size:11px;color:var(--tx2);margin-top:4px;}
+.kib{display:flex;justify-content:space-between;align-items:center;margin-top:8px;}
+.kit2{font-size:14px;font-weight:700;color:var(--ac);}
+.fr2{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
+.fb{padding:4px 12px;border-radius:14px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid var(--bd2);background:var(--s3);color:var(--tx2);font-family:'Outfit',sans-serif;transition:.15s;}
+.fb.on{background:var(--ac);color:#000;border-color:var(--ac);}
+
+.at{width:100%;border-collapse:collapse;font-size:11px;}
+.at th{text-align:left;padding:7px 9px;color:var(--tx3);font-weight:600;border-bottom:1px solid var(--bd);font-size:10px;text-transform:uppercase;letter-spacing:.5px;}
+.at td{padding:7px 9px;border-bottom:1px solid var(--bd);color:var(--tx2);}
+.at tr:last-child td{border-bottom:none;}
+.ai{background:var(--s3);border:1px solid var(--bd2);border-radius:5px;padding:4px 7px;color:var(--tx);font-family:'Outfit',sans-serif;font-size:11px;width:80px;text-align:right;}
+.ai:focus{outline:none;border-color:var(--ac);}
+.bs{background:var(--gn);color:#000;border:none;border-radius:var(--rs);padding:7px 14px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:700;cursor:pointer;margin-top:10px;transition:.15s;}
+.bs:hover{filter:brightness(1.1);}
+
+.mb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:500;display:none;align-items:center;justify-content:center;padding:16px;}
+.mb.open{display:flex;}
+.modal{background:var(--surface);border:1px solid var(--bd2);border-radius:var(--r);padding:18px;max-width:500px;width:100%;max-height:82vh;overflow-y:auto;}
+.mt{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.mti{font-size:14px;font-weight:700;color:var(--ac);}
+.mc{width:28px;height:28px;background:var(--s3);border:1px solid var(--bd2);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--tx2);}
+.mc:hover{color:var(--rd);border-color:var(--rd);}
+.ms{display:flex;flex-wrap:wrap;gap:8px;}
+.msw{display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:6px;border-radius:8px;border:2px solid transparent;transition:.15s;}
+.msw:hover{border-color:var(--bd2);background:var(--s3);}
+.msw.on{border-color:var(--ac);background:var(--acd);}
+.mswb{
+  width:62px;height:62px;border-radius:10px;position:relative;
+  box-shadow:0 3px 10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.3);
+  border:1.5px solid rgba(255,255,255,.12);
+}
+.mswb::before{content:'';position:absolute;inset:0;border-radius:9px;background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,transparent 50%,rgba(0,0,0,.15) 100%);}
+.msw.on .mswb::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.95);border-radius:9px;background:rgba(0,0,0,.18);}
+.mswl{font-size:9px;color:var(--tx2);text-align:center;line-height:1.3;max-width:64px;font-weight:500;}
+.mco{margin-top:14px;width:100%;background:var(--ac);color:#000;border:none;border-radius:var(--rs);padding:11px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+.mco:hover{background:var(--ac2);}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gn);color:#000;padding:9px 18px;border-radius:18px;font-size:12px;font-weight:700;z-index:999;display:none;}
+.tc{display:none;}.tc.on{display:block;}
+.sep{height:1px;background:var(--bd);margin:8px 0;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px;}
+@media(max-width:700px){.layout{grid-template-columns:1fr;height:auto;}.right{border-left:none;border-top:1px solid var(--bd);}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="index.html" class="tb-back">🏠</a>
+    <div class="tb-title">🪟 <span>Perde</span></div>
+  </div>
+  <div class="tb-tabs">
+    <button class="ttab on" onclick="sw('siparis',this)">+ Yeni</button>
+    <button class="ttab" onclick="sw('kayitlar',this)">📋 Kayıtlar</button>
+    <button class="ttab" onclick="sw('admin',this)">⚙ Ayarlar</button>
+  </div>
+</div>
+
+<!-- SİPARİŞ -->
+<div id="t-siparis" class="tc on">
+<div class="layout">
+<div class="left">
+
+  <div class="steps" id="steps">
+    <div class="step on" id="s1"><div class="sn">1</div><span>Müşteri</span></div>
+    <div class="sa">›</div>
+    <div class="step" id="s2"><div class="sn">2</div><span>Kategori</span></div>
+    <div class="sa">›</div>
+    <div class="step" id="s3"><div class="sn">3</div><span>Seri</span></div>
+    <div class="sa">›</div>
+    <div class="step" id="s4"><div class="sn">4</div><span>Renk & Ölçü</span></div>
+  </div>
+
+  <!-- 1: MÜŞTERİ -->
+  <div class="card" id="c1">
+    <div class="ch">👤 1 — Müşteri Bilgileri</div>
+    <!-- Müşteri arama -->
+    <div class="fg" style="margin-bottom:10px;position:relative">
+      <label class="fl">Müşteri Adı * <span style="color:var(--tx3);font-weight:400">(yazmaya başla — kayıtlıysa çıkar)</span></label>
+      <input class="fi" id="mad" type="text" placeholder="Ad Soyad veya telefon ara..." oninput="musteriAra(this.value)">
+      <div id="musteri-sec-badge" style="display:none;margin-top:6px;padding:4px 10px;background:var(--gnd);border:1px solid var(--gn);border-radius:14px;font-size:11px;color:var(--gn);align-items:center;gap:6px">
+        <span id="musteri-badge-ad"></span>
+        <span onclick="musteriTemizle()" style="cursor:pointer;color:var(--tx3);margin-left:4px">✕</span>
+      </div>
+      <div id="musteri-onerileri" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--s2);border:1px solid var(--bd2);border-radius:var(--rs);z-index:100;max-height:200px;overflow-y:auto;margin-top:4px"></div>
+    </div>
+    <div class="fr c2" style="margin-bottom:10px">
+      <div class="fg"><label class="fl">Telefon</label><input class="fi" id="mtel" type="tel" placeholder="05xx xxx xx xx"></div>
+      <div class="fg"><label class="fl">Adres</label><input class="fi" id="madr" type="text" placeholder="Mahalle, sokak..."></div>
+    </div>
+    <div class="fr c2">
+      <div class="fg"><label class="fl">Randevu Tarihi</label><input class="fi" id="mtar" type="date"></div>
+      <div class="fg"><label class="fl">Saat</label><input class="fi" id="msat" type="time"></div>
+    </div>
+    <div style="margin-top:12px;text-align:right">
+      <button class="ba" onclick="adim1()">Devam ›</button>
+    </div>
+  </div>
+
+  <!-- 2: KATEGORİ -->
+  <div class="card" id="c2" style="display:none">
+    <div class="ch">🪟 2 — Perde Tipi Seç</div>
+    <div class="cg">
+      <div class="cb" onclick="selKat('pliseli',this)"><div class="ci">🪟</div><div class="cn">Pliseli</div><div class="cs">15 seri</div></div>
+      <div class="cb" onclick="selKat('stor',this)"><div class="ci">🔲</div><div class="cn">Stor</div><div class="cs">3 seri</div></div>
+      <div class="cb" onclick="selKat('zebra',this)"><div class="ci">◧</div><div class="cn">Zebra</div><div class="cs">2 seri</div></div>
+    </div>
+  </div>
+
+  <!-- 3: SERİ -->
+  <div class="card" id="c3" style="display:none">
+    <div class="ch" id="c3h">📂 3 — Seri Seç</div>
+    <div class="sg" id="sgrid"></div>
+  </div>
+
+  <!-- 4: RENK & ÖLÇÜ -->
+  <div class="card" id="c4" style="display:none">
+    <div class="ch">🎨 4 — Renk & Ölçü</div>
+    <div id="seri-oz" style="margin-bottom:12px;padding:9px 11px;background:var(--s3);border-radius:var(--rs);border:1px solid var(--bd2);font-size:12px;color:var(--tx2)"></div>
+    <div style="font-size:10px;color:var(--tx3);margin-bottom:8px" id="ragirlik"></div>
+    <div class="rg" id="rgrid"></div>
+    <div class="sep"></div>
+    <div style="font-size:10px;color:var(--tx2);font-weight:600;margin-bottom:7px">KASA RENGİ</div>
+    <div class="kr" id="krow"></div>
+    <div class="sep"></div>
+    <!-- GECE GÜNDÜZ — sadece pliseli için göster -->
+    <div id="gg-blok" style="display:none">
+      <div style="font-size:10px;color:var(--tx2);font-weight:600;margin-bottom:7px">GECE GÜNDÜZ SEÇENEĞİ</div>
+      <div style="display:flex;gap:8px;margin-bottom:4px">
+        <div class="kb on" id="gg-hayir" onclick="selGG(false,this,document.getElementById('gg-evet'))">
+          Standart
+        </div>
+        <div class="kb" id="gg-evet" onclick="selGG(true,document.getElementById('gg-hayir'),this)" style="border-color:var(--bd2)">
+          🌙 Gece Gündüz <span style="color:var(--ac);font-size:10px">+300₺/m²</span>
+        </div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="ib" style="margin-bottom:10px"><span>ℹ️</span><span id="olcubilgi" style="font-size:11px">Min. en: 100cm · Boy seçenekleri: 200cm veya 260cm</span></div>
+    <div class="or">
+      <div class="fg"><label class="fl">En (cm)</label><input class="fi" id="ien" type="number" placeholder="örn: 150" oninput="oniz()"></div>
+      <div class="fg"><label class="fl">Boy (cm)</label><input class="fi" id="iboy" type="number" placeholder="örn: 200" oninput="oniz()"></div>
+      <button class="ba" onclick="ekle()">+ Ekle</button>
+    </div>
+    <div class="oz" id="oz">
+      <div class="ozr s"><span id="oz-lbl">Müşteri Fiyatı:</span><span id="oz-s">—</span></div>
+      <!-- admin-only gizli -->
+      <span id="oz-m" style="display:none"></span>
+      <span id="oz-k" style="display:none"></span>
+    </div>
+  </div>
+
+  <!-- EK HİZMETLER -->
+  <div class="card" id="cek" style="display:none">
+    <div class="ch">🔧 Ek Hizmetler / Diğer İşler</div>
+    <div style="margin-bottom:10px">
+      <label class="fl" style="margin-bottom:5px;display:block">Kayıtlı hizmetlerden seç</label>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
+        <select class="fi" id="ek-sec" style="cursor:pointer"><option value="">-- Kayıtlı hizmet seç --</option></select>
+        <button class="ba" onclick="ekSecimDoldur()">Doldur</button>
+      </div>
+    </div>
+    <div class="ekr">
+      <div class="fg"><label class="fl">Açıklama</label><input class="fi" id="eac" type="text" placeholder="örn: Tablo montajı, pencere tamiri..."></div>
+      <div class="fg"><label class="fl">Tutar (₺)</label><input class="fi" id="etu" type="number" placeholder="0"></div>
+      <button class="ba" onclick="ekEkle()">+ Ekle</button>
+    </div>
+  </div>
+
+</div><!-- /left -->
+
+<!-- SAĞ: SEPET -->
+<div class="right">
+  <div class="sh">
+    <div class="st2">🛒 Teklif / Sipariş</div>
+    <div class="ss" id="ssub">Henüz ürün yok</div>
+  </div>
+  <div class="sl" id="slist">
+    <div class="se"><div class="sei">🪟</div><div>Ürün ekleyin</div></div>
+  </div>
+  <div class="sf">
+    <div id="ozblok" style="display:none">
+      <div class="ozer tot"><span>MÜŞTERİ TOPLAMI</span><span id="oz2t">—</span></div>
+      <span id="oz2m" style="display:none"></span>
+      <span id="oz2k" style="display:none"></span>
+      <div class="sep"></div>
+    </div>
+    <div class="as">
+      <button class="bp2" onclick="teklifModalAc()">📄 Teklif Ver</button>
+      <button class="bp2" style="background:var(--gn)" onclick="kaydet('siparis')">✅ Sipariş Al</button>
+      <button class="bw" onclick="waGonder()">📲 Toptancıya WA Sipariş</button>
+      <button class="bo" onclick="temizle()">🗑 Temizle</button>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- KAYITLAR -->
+<div id="t-kayitlar" class="tc">
+  <div class="left" style="max-width:700px">
+    <div class="card">
+      <div class="ch">📋 Kayıtlar</div>
+      <div class="fr2">
+        <button class="fb on" onclick="filt('tümü',this)">Tümü</button>
+        <button class="fb" onclick="filt('teklif',this)">Teklif</button>
+        <button class="fb" onclick="filt('siparis',this)">Sipariş</button>
+        <button class="fb" onclick="filt('tamamlandi',this)">Tamamlandı</button>
+      </div>
+      <div class="kl" id="kl"><div style="color:var(--tx3);font-size:12px;padding:20px;text-align:center">Henüz kayıt yok</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- AYARLAR -->
+<div id="t-admin" class="tc">
+  <div class="left" style="max-width:800px">
+    <div class="card">
+      <div class="ch">📲 Toptancı Bilgileri</div>
+      <div class="fr c2">
+        <div class="fg"><label class="fl">WhatsApp No (Kidmex)</label><input class="fi" id="adwa" type="tel" placeholder="05445541122" value="05445541122"></div>
+      </div>
+      <button class="bs" onclick="svWa()">💾 Kaydet</button>
+    </div>
+    <div class="card">
+      <div class="ch">🔧 Ek Hizmetler Yönetimi</div>
+      <div style="font-size:10px;color:var(--tx3);margin-bottom:10px">Sık kullanılan ek hizmetleri tanımlayın. Sipariş ekranında listeden seçilebilir olur.</div>
+      <div id="ek-listesi" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px"></div>
+      <div style="display:grid;grid-template-columns:1fr 100px auto;gap:8px;align-items:end">
+        <div class="fg"><label class="fl">Hizmet Adı</label><input class="fi" id="yeni-ek-ad" type="text" placeholder="örn: Tablo montajı"></div>
+        <div class="fg"><label class="fl">Fiyat (₺)</label><input class="fi" id="yeni-ek-fiyat" type="number" placeholder="0"></div>
+        <button class="bs" onclick="ekHizmetEkleAdmin()">+ Ekle</button>
+      </div>
+    </div>
+      <div style="font-size:10px;color:var(--tx3);margin-bottom:10px">Maliyet = KDV hariç bayi fiyatı. Satış = KDV dahil × katsayı.</div>
+      <table class="at" id="atp"></table>
+      <button class="bs" onclick="svF('pliseli')">💾 Kaydet</button>
+    </div>
+    <div class="card">
+      <div class="ch">💰 Stor Perde — Fiyat Yönetimi</div>
+      <table class="at" id="ats"></table>
+      <button class="bs" onclick="svF('stor')">💾 Kaydet</button>
+    </div>
+    <div class="card">
+      <div class="ch">💰 Zebra Perde — Fiyat Yönetimi</div>
+      <table class="at" id="atz"></table>
+      <button class="bs" onclick="svF('zebra')">💾 Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- TEKLİF MODALI -->
+<div class="mb" id="teklif-modal" onclick="teklifModalKapat(event)">
+  <div class="modal" style="max-width:480px" onclick="event.stopPropagation()">
+    <div class="mt">
+      <div class="mti">📄 Teklif Önizleme</div>
+      <div class="mc" onclick="teklifModalKapat()">✕</div>
+    </div>
+
+    <!-- Teklif kartı -->
+    <div id="teklif-kart" style="background:var(--s2);border:1px solid var(--bd2);border-radius:var(--rs);padding:16px;margin-bottom:14px">
+      <!-- Logo + başlık -->
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--bd)">
+        <div>
+          <div style="font-size:16px;font-weight:800;color:var(--ac)">🪟 Biga Perde</div>
+          <div style="font-size:10px;color:var(--tx3);margin-top:2px">Ölçülü Perde & Montaj Hizmetleri</div>
+        </div>
+        <div id="tk-tarih" style="font-size:10px;color:var(--tx3);text-align:right"></div>
+      </div>
+
+      <!-- Müşteri -->
+      <div style="margin-bottom:10px">
+        <div style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px">Sayın</div>
+        <div id="tk-musteri" style="font-size:14px;font-weight:700;color:var(--tx)"></div>
+        <div id="tk-adres" style="font-size:11px;color:var(--tx2);margin-top:2px"></div>
+        <div id="tk-randevu" style="font-size:11px;color:var(--ac);margin-top:2px"></div>
+      </div>
+
+      <!-- Kalemler -->
+      <div style="border-top:1px solid var(--bd);padding-top:10px;margin-bottom:10px">
+        <div style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px">Teklif Kalemleri</div>
+        <div id="tk-kalemler"></div>
+      </div>
+
+      <!-- Toplam -->
+      <div style="border-top:1px solid var(--bd);padding-top:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-size:13px;font-weight:700;color:var(--tx)">TOPLAM</div>
+          <div id="tk-toplam" style="font-size:20px;font-weight:800;color:var(--ac)"></div>
+        </div>
+        <div style="font-size:10px;color:var(--tx3);margin-top:4px">✓ Montaj dahil · ✓ Yerinde ölçüm · ✓ Ürün garantisi</div>
+      </div>
+    </div>
+
+    <!-- Aksiyon butonları -->
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="bp2" onclick="teklifWaMusteri()">📲 Müşteriye WhatsApp Gönder</button>
+      <button class="bw" onclick="waGonder()">📦 Toptancıya Sipariş Gönder</button>
+      <button class="bo" style="font-size:12px" onclick="teklifKopyala()">📋 Metni Kopyala</button>
+    </div>
+  </div>
+</div>
+
+<!-- RANDEVU MODALI -->
+<div class="mb" id="randevu-modal" onclick="randevuModalKapat(event)">
+  <div class="modal" style="max-width:340px" onclick="event.stopPropagation()">
+    <div class="mt">
+      <div class="mti">📅 Randevuya Çevir</div>
+      <div class="mc" onclick="randevuModalKapat()">✕</div>
+    </div>
+    <div style="font-size:13px;color:var(--tx2);margin-bottom:14px" id="randevu-musteri-info"></div>
+    <div class="fg" style="margin-bottom:10px">
+      <label class="fl">Randevu Tarihi</label>
+      <input class="fi" type="date" id="randevu-tarih-inp">
+    </div>
+    <div class="fg" style="margin-bottom:14px">
+      <label class="fl">Saat</label>
+      <input class="fi" type="time" id="randevu-saat-inp">
+    </div>
+    <button class="bp2" onclick="randevuOnayla()">✅ Randevuya Çevir & Kaydet</button>
+  </div>
+</div>
+
+<!-- RENK MODAL -->
+<div class="mb" id="modal" onclick="mKapat(event)">
+  <div class="modal">
+    <div class="mt">
+      <div class="mti" id="mbas">Renk Seçin</div>
+      <div class="mc" onclick="mKapat()">✕</div>
+    </div>
+    <div class="ms" id="mswatches"></div>
+    <button class="mco" onclick="mOnayla()">✓ Rengi Seç & Kapat</button>
+  </div>
+</div>
+
+<div class="toast" id="tst"></div>
+
+<script>
+// ─── SUPABASE ───
+const SB_URL='https://uptozoyunyjbyyzeieil.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwdG96b3l1bnlqYnl5emVpZWlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1Njg1NTAsImV4cCI6MjA4OTE0NDU1MH0.YI8uxSt67nSrJCsRdgOTqg4Cax7Rb_HDfpUbHTcxuz0';
+const sbH=()=>({'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'});
+
+async function sbGet(tablo,params=''){
+  const r=await fetch(`${SB_URL}/rest/v1/${tablo}?${params}`,{headers:sbH()});
+  if(!r.ok) return [];
+  return r.json();
+}
+async function sbPost(tablo,data){
+  const r=await fetch(`${SB_URL}/rest/v1/${tablo}`,{method:'POST',headers:{...sbH(),'Prefer':'return=representation'},body:JSON.stringify(data)});
+  if(!r.ok){
+    const e=await r.text();
+    console.error('SB POST error:',tablo,e);
+    toast('Kayıt hatası: '+tablo+' — '+e.slice(0,60),1);
+    return null;
+  }
+  const d=await r.json();
+  return Array.isArray(d)?d[0]:d;
+}
+
+// ─── MÜŞTERİ ARAMA ───
+let musteriAramaTmr=null;
+let seciliMusteri=null;
+
+async function musteriAra(val){
+  const liste=document.getElementById('musteri-onerileri');
+  if(!val||val.length<2){liste.style.display='none';return;}
+  clearTimeout(musteriAramaTmr);
+  musteriAramaTmr=setTimeout(async()=>{
+    const tel=val.replace(/\D/g,'');
+    let sorgu=tel.length>5
+      ? `telefon=ilike.*${tel}*&limit=8`
+      : `ad_soyad=ilike.*${val}*&limit=8`;
+    const sonuc=await sbGet('bt_musteriler',sorgu);
+    if(!sonuc.length){liste.style.display='none';return;}
+    liste.innerHTML=sonuc.map(m=>`
+      <div onclick='musteriSec(${JSON.stringify(m)})' style='padding:10px 13px;cursor:pointer;border-bottom:1px solid var(--bd);transition:.1s' onmouseover='this.style.background="var(--s3)"' onmouseout='this.style.background="transparent"'>
+        <div style='font-size:13px;font-weight:600;color:var(--tx)'>${m.ad_soyad}</div>
+        <div style='font-size:11px;color:var(--tx3)'>${m.telefon||''} ${m.adres?'· '+m.adres:''}</div>
+      </div>`).join('');
+    liste.style.display='block';
+  },280);
+}
+
+function musteriSec(m){
+  if(typeof m==='string') m=JSON.parse(m);
+  seciliMusteri=m;
+  document.getElementById('mad').value=m.ad_soyad||'';
+  document.getElementById('mtel').value=m.telefon||'';
+  document.getElementById('madr').value=m.adres||'';
+  document.getElementById('musteri-onerileri').style.display='none';
+  const badge=document.getElementById('musteri-sec-badge');
+  badge.innerHTML='<span style="color:var(--gn)">✓</span> '+m.ad_soyad+' <span onclick="musteriTemizle()" style="cursor:pointer;color:var(--tx3);margin-left:6px">✕</span>';
+  badge.style.display='inline-flex';
+}
+
+// Dışarı tıklayınca kapat
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#mad')&&!e.target.closest('#musteri-onerileri')){
+    const l=document.getElementById('musteri-onerileri');
+    if(l) l.style.display='none';
+  }
+});
+
+async function yeniMusteriKoduUret(){
+  try{
+    const r=await sbGet('bt_musteriler','select=musteri_kodu&order=id.desc&limit=1');
+    if(r.length&&r[0].musteri_kodu){
+      const num=parseInt(r[0].musteri_kodu.replace('MUS-',''))+1;
+      return 'MUS-'+String(num).padStart(5,'0');
+    }
+  }catch(e){}
+  return 'MUS-00501';
+}
+
+function musteriTemizle(){
+  seciliMusteri=null;
+  document.getElementById('musteri-sec-badge').style.display='none';
+  document.getElementById('mad').value='';
+  document.getElementById('mtel').value='';
+  document.getElementById('madr').value='';
+}
+
+// ─── VERİ ───
+const KASA=[{a:'Beyaz',h:'#f5f5f5'},{a:'Krem',h:'#d4c4a0'},{a:'Gri',h:'#9e9e9e'},{a:'Antrasit',h:'#424242'},{a:'Bronz',h:'#6d4c2a'},{a:'Kahve',h:'#3e2723'}];
+
+// m = WhatsApp alış fiyatı (KDV HARİÇ), s = satış fiyatı/m² (50'ye yuvarlanmış)
+// Hesap: WhatsApp × 1.20 (KDV) × 2 → 50'ye yuvarla
+let DB={
+  pliseli:[
+    {id:'plain',ad:'Plain Serisi',m:280,s:700,renkler:[{n:'01',a:'Beyaz',h:'#f8f8f6'},{n:'02',a:'Kırık Beyaz',h:'#f0ede4'},{n:'03',a:'Krem',h:'#e8e0ce'},{n:'04',a:'Açık Gri',h:'#c8d0d8'},{n:'05',a:'Bej',h:'#d4c8b0'},{n:'06',a:'Orta Gri',h:'#909090'},{n:'07',a:'Koyu Gri',h:'#606060'},{n:'08',a:'Kahve',h:'#8b5e3c'},{n:'09',a:'Siyah',h:'#1a1a1a'},{n:'10',a:'Taba',h:'#c4a882'},{n:'11',a:'Kum',h:'#c8b896'},{n:'12',a:'Turuncu',h:'#e8841a'},{n:'13',a:'Kırmızı',h:'#c8282e'},{n:'14',a:'Turkuaz',h:'#00b8d4'},{n:'15',a:'Pembe',h:'#f4c4c8'},{n:'16',a:'Fıstık',h:'#a8c84a'}]},
+    {id:'canvas',ad:'Canvas Serisi',m:330,s:800,renkler:[{n:'01',a:'Beyaz',h:'#f0f0ee'},{n:'02',a:'Kırık Beyaz',h:'#e8e2d8'},{n:'03',a:'Açık Gri',h:'#c4c8cc'},{n:'04',a:'Orta Gri',h:'#808080'},{n:'05',a:'Bej Doku',h:'#c8bc9e'},{n:'06',a:'Siyah',h:'#1c1c1c'},{n:'07',a:'Açık Bej',h:'#d8ceb8'},{n:'08',a:'Kahve',h:'#7a4e2c'}]},
+    {id:'linen',ad:'Linen Serisi',m:400,s:1000,renkler:[{n:'01',a:'Açık Gri',h:'#c8c8c4'},{n:'02',a:'Orta Gri',h:'#909090'},{n:'03',a:'Koyu Gri',h:'#585858'},{n:'04',a:'Beyaz',h:'#f4f2ee'}]},
+    {id:'elegance',ad:'Elegance Serisi',m:380,s:950,renkler:[{n:'01',a:'Bej',h:'#c4aa84'},{n:'02',a:'Bordo',h:'#8b1a1a'},{n:'03',a:'Gri',h:'#888888'},{n:'04',a:'Açık Gri',h:'#b0b0b0'},{n:'05',a:'Siyah',h:'#202020'}]},
+    {id:'mesh',ad:'Mesh Serisi',m:380,s:950,renkler:[{n:'01',a:'Beyaz Çizgi',h:'#e8e8e8'},{n:'02',a:'Gri Çizgi',h:'#b4b4b4'},{n:'03',a:'Koyu Çizgi',h:'#707070'}]},
+    {id:'stripe',ad:'Stripe Serisi',m:380,s:950,renkler:[{n:'001',a:'Kum Çizgi',h:'#c8b48c'},{n:'002',a:'Gri Çizgi',h:'#9c9c9c'},{n:'003',a:'Antrasit',h:'#4a4a4a'}]},
+    {id:'shine',ad:'Shine Serisi',m:380,s:950,renkler:[{n:'01',a:'Beyaz',h:'#f0f0f0'},{n:'02',a:'Krem',h:'#e4d8b8'},{n:'03',a:'Gri',h:'#c0c4c8'},{n:'04',a:'Antrasit',h:'#5a6070'},{n:'05',a:'Siyah',h:'#252525'},{n:'06',a:'Vizon',h:'#b8a090'}]},
+    {id:'moon',ad:'Moon Serisi',m:380,s:950,renkler:[{n:'01',a:'Beyaz',h:'#eeeeee'},{n:'02',a:'Kırık Beyaz',h:'#e0d8c8'},{n:'03',a:'Gri',h:'#9a9a9a'},{n:'04',a:'Taba',h:'#c4a87c'},{n:'05',a:'Antrasit',h:'#3a3a3a'},{n:'06',a:'Kahve',h:'#6a3c28'}]},
+    {id:'wind',ad:'Wind Serisi',m:400,s:1000,renkler:[{n:'01',a:'Beyaz',h:'#f4f4f2'},{n:'02',a:'Beyaz Çizgili',h:'#ececea'},{n:'03',a:'Gri Çizgili',h:'#c4c4c0'},{n:'04',a:'Açık Gri',h:'#d0d0cc'},{n:'05',a:'Orta Gri',h:'#a0a0a0'}]},
+    {id:'blackout',ad:'Blackout Serisi',m:610,s:1500,tag:'%100 Işık Kesici',renkler:[{n:'001',a:'Açık Gri',h:'#c0c8d0'},{n:'002',a:'Beyaz',h:'#f0f0ec'},{n:'003',a:'Orta Gri',h:'#808080'},{n:'004',a:'Kahve',h:'#7c5040'},{n:'005',a:'Siyah',h:'#181818'},{n:'006',a:'Açık Mavi-Gri',h:'#c8d4dc'}]},
+    {id:'vip-bo',ad:'VIP Blackout',m:500,s:1200,tag:'Blackout+İnce',renkler:[{n:'01',a:'Açık Gri',h:'#c8c8c4'},{n:'02',a:'Orta Gri',h:'#8c8c8c'},{n:'03',a:'Gri',h:'#707070'},{n:'04',a:'Koyu Gri',h:'#484848'}]},
+    {id:'bamboo',ad:'Class Bamboo',m:380,s:950,renkler:[{n:'01',a:'Krem',h:'#d8c8a0'},{n:'02',a:'Açık Gri',h:'#c0c0bc'},{n:'03',a:'Bej',h:'#c4b898'},{n:'04',a:'Koyu Gri',h:'#686868'}]},
+    {id:'creptul',ad:'Creptül Serisi',m:360,s:900,tag:'Tül/Yarı Saydam',renkler:[{n:'001',a:'Beyaz Tül',h:'#f8f8f6'},{n:'002',a:'Krem Tül',h:'#f0ead8'}]},
+    {id:'diamound',ad:'Diamound Yarı Karartma',m:450,s:1100,renkler:[{n:'01',a:'Gri',h:'#acacac'},{n:'02',a:'Beyaz',h:'#f0f0ec'},{n:'03',a:'Krem',h:'#ddd0b0'}]},
+    {id:'honeycomb',ad:'Honeycomb (Düet)',m:950,s:2300,tag:'Çift Katman',renkler:[{n:'01',a:'Beyaz',h:'#f4f4f0'},{n:'02',a:'Kırık Beyaz',h:'#ece4d4'},{n:'03',a:'Gri',h:'#a8a8a4'}]},
+  ],
+  stor:[
+    {id:'poly',ad:'Polyester Stor',m:140,s:350,renkler:[{n:'01',a:'Beyaz',h:'#f5f5f3'},{n:'02',a:'Kırık Beyaz',h:'#ede7d9'},{n:'03',a:'Gri',h:'#b0b0ac'},{n:'04',a:'Antrasit',h:'#4a4a4a'},{n:'05',a:'Krem',h:'#ddd0b0'}]},
+    {id:'mat',ad:'Mat Stor',m:160,s:400,renkler:[{n:'01',a:'Beyaz',h:'#f4f4f0'},{n:'02',a:'Kırık Beyaz',h:'#eee8d8'},{n:'03',a:'Gri',h:'#acacac'},{n:'04',a:'Koyu Gri',h:'#686868'},{n:'05',a:'Siyah',h:'#1e1e1e'},{n:'06',a:'Krem',h:'#dcd0b4'}]},
+    {id:'bos',ad:'Blackout Stor',m:350,s:850,tag:'%100 Işık Kesici',renkler:[{n:'01',a:'Beyaz',h:'#f0f0ec'},{n:'02',a:'Krem',h:'#ddd0b4'},{n:'03',a:'Gri',h:'#aaaaaa'},{n:'04',a:'Antrasit',h:'#444444'},{n:'05',a:'Siyah',h:'#1a1a1a'}]},
+  ],
+  zebra:[
+    {id:'duz',ad:'Düz Zebra Perde',m:230,s:600,renkler:[{n:'01',a:'Beyaz',h:'#f5f5f3'},{n:'02',a:'Kırık Beyaz',h:'#ede7d9'},{n:'03',a:'Krem',h:'#ddd0b0'},{n:'04',a:'Gri',h:'#b0b0ac'},{n:'05',a:'Antrasit',h:'#484848'},{n:'06',a:'Siyah',h:'#1e1e1e'}]},
+    {id:'genis',ad:'Geniş Plise Zebra',m:230,s:600,renkler:[{n:'01',a:'Beyaz',h:'#f5f5f3'},{n:'02',a:'Kırık Beyaz',h:'#ede7d9'},{n:'03',a:'Krem',h:'#ddd0b0'},{n:'04',a:'Gri',h:'#b0b0ac'},{n:'05',a:'Antrasit',h:'#484848'}]},
+  ],
+};
+
+// ─── STATE ───
+let S={kat:null,sid:null,rn:null,kasa:'Beyaz',gg:false,sepet:[],kayitlar:[],msid:null,mrn:null};
+
+function gu(id){for(const g of Object.values(DB)){const u=g.find(x=>x.id===id);if(u)return u;}return null;}
+function kdv(u){return u.m*1.2;}
+function sm2(u,gg){return u.s+(gg?300:0);}
+function hes(u,en,boy,gg){const m=(en*boy)/10000;const sat=sm2(u,gg);const mal=kdv(u)*m;return{m2:+m.toFixed(3),mal,sat:sat*m,kar:(sat-kdv(u))*m};}
+function fmt(x){return Math.round(x).toLocaleString('tr-TR')+'₺';}
+
+// ─── ADIMLAR ───
+function setStep(n){
+  for(let i=1;i<=4;i++){
+    const e=document.getElementById('s'+i);
+    e.classList.remove('on','dn');
+    if(i<n)e.classList.add('dn');
+    else if(i===n)e.classList.add('on');
+  }
+}
+
+function adim1(){
+  if(!document.getElementById('mad').value.trim()){toast('Müşteri adı girin',1);return;}
+  document.getElementById('c2').style.display='block';
+  document.getElementById('cek').style.display='block';
+  setStep(2);
+  document.getElementById('c2').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function selKat(kat,el){
+  S.kat=kat;S.sid=null;S.rn=null;
+  document.querySelectorAll('.cb').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  const lb={pliseli:'Pliseli Perde',stor:'Stor Perde',zebra:'Zebra Perde'};
+  document.getElementById('c3h').textContent='📂 3 — '+lb[kat]+' Serisi';
+  document.getElementById('sgrid').innerHTML=DB[kat].map(s=>`
+    <div class="sc" id="sc-${s.id}" onclick="selSeri('${s.id}')">
+      <div class="sp">${s.renkler.slice(0,8).map(r=>`<div class="sw" style="background:${r.h}"></div>`).join('')}</div>
+      <div class="zb" onclick="event.stopPropagation();mAc('${s.id}')">🔍</div>
+      <div class="si"><div class="sn2">${s.ad}</div><div class="sp2">${fmt(sm2(s,false))}/m²</div><div class="st">${s.renkler.length} renk${s.tag?' · '+s.tag:''}</div></div>
+    </div>`).join('');
+  document.getElementById('c3').style.display='block';
+  document.getElementById('c4').style.display='none';
+  setStep(3);
+  document.getElementById('c3').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function selSeri(id){
+  S.sid=id;S.rn=null;
+  document.querySelectorAll('.sc').forEach(c=>c.classList.remove('on'));
+  document.getElementById('sc-'+id)?.classList.add('on');
+  const u=gu(id);if(!u)return;
+  document.getElementById('seri-oz').innerHTML=`<b style="color:var(--ac)">${u.ad}</b> &nbsp;·&nbsp; Satış: ${fmt(sm2(u,false))}/m² &nbsp;·&nbsp; <span style="color:var(--tx3)">Maliyetim: ${fmt(kdv(u))}/m²</span>`;
+  // GG bloğu sadece pliseli için
+  S.gg=false;
+  const ggBlok=document.getElementById('gg-blok');
+  ggBlok.style.display=S.kat==='pliseli'?'block':'none';
+  document.getElementById('gg-hayir').classList.add('on');
+  document.getElementById('gg-evet').classList.remove('on');
+  document.getElementById('ragirlik').textContent=S.kat==='pliseli'?'Ağırlıklı tercih: Kırık beyaz & krem tonları':'Ağırlıklı tercih: Krem rengi';
+  document.getElementById('rgrid').innerHTML=u.renkler.map(r=>`
+    <div class="ri ${S.rn===r.n?'on':''}" id="ri-${r.n}" onclick="selRenk('${r.n}')">
+      <div class="rs" style="background:${r.h}"></div>
+      <div class="rl">${r.n}<br>${r.a}</div>
+    </div>`).join('');
+  document.getElementById('krow').innerHTML=KASA.map(k=>`
+    <div class="kb ${S.kasa===k.a?'on':''}" onclick="selKasa('${k.a}',this)">
+      <div class="kd" style="background:${k.h}"></div>${k.a}
+    </div>`).join('');
+  document.getElementById('c4').style.display='block';
+  setStep(4);
+  document.getElementById('c4').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function selRenk(n){
+  S.rn=n;
+  document.querySelectorAll('.ri').forEach(x=>x.classList.remove('on'));
+  document.getElementById('ri-'+n)?.classList.add('on');
+  oniz();
+}
+
+function selKasa(a,el){
+  S.kasa=a;
+  document.querySelectorAll('.kb').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function selGG(val,elKapat,elAc){
+  S.gg=val;
+  elKapat.classList.remove('on');
+  elAc.classList.add('on');
+  oniz();
+}
+
+function oniz(){
+  const en=parseFloat(document.getElementById('ien').value);
+  const boy=parseFloat(document.getElementById('iboy').value);
+  const u=gu(S.sid);
+  if(!u||!en||!boy||en<1||boy<1){document.getElementById('oz').style.display='none';return;}
+  const enHes=(S.kat!=='pliseli' && en<100)?100:en;
+  const boyHes=(S.kat!=='pliseli' && boy<200)?200:boy;
+  const f=hes(u,enHes,boyHes,S.gg);
+  document.getElementById('oz-m').textContent=fmt(f.mal);
+  document.getElementById('oz-s').textContent=fmt(f.sat);
+  document.getElementById('oz-k').textContent=fmt(f.kar);
+  const lbl=document.getElementById('oz-lbl');
+  const uyarilar=[];
+  if(S.kat!=='pliseli' && en<100) uyarilar.push('en min.100cm');
+  if(S.kat!=='pliseli' && boy<200) uyarilar.push('boy min.200cm');
+  if(lbl) lbl.innerHTML='Müşteri Fiyatı:'+(uyarilar.length?` <span style="color:var(--ac);font-size:10px">(${uyarilar.join(', ')} esas alındı)</span>`:'');
+  document.getElementById('oz').style.display='block';
+}
+
+function ekle(){
+  const u=gu(S.sid);if(!u){toast('Seri seçin',1);return;}
+  if(!S.rn){toast('Renk seçin',1);return;}
+  const en=parseFloat(document.getElementById('ien').value);
+  const boy=parseFloat(document.getElementById('iboy').value);
+  if(!en||en<1){toast('En giriniz',1);return;}
+  if(!boy||boy<1){toast('Boy giriniz',1);return;}
+  const r=u.renkler.find(x=>x.n===S.rn);
+  const enGercek=(S.kat!=='pliseli' && en<100)?100:en;
+  const boyGercek=(S.kat!=='pliseli' && boy<200)?200:boy;
+  const f=hes(u,enGercek,boyGercek,S.gg);
+  const ggLabel=S.gg?' · 🌙 Gece Gündüz':'';
+  S.sepet.push({id:Date.now(),tip:'perde',kl:{pliseli:'Pliseli',stor:'Stor',zebra:'Zebra'}[S.kat],
+    sad:u.ad,rn:S.rn,ra:r?.a||S.rn,rh:r?.h||'#888',kasa:S.kasa,gg:S.gg,ggLabel,en:enGercek,boy:boyGercek,m2:f.m2,mal:f.mal,sat:f.sat,kar:f.kar});
+  rSepet();toast('Sepete eklendi ✓');
+  document.getElementById('ien').value='';document.getElementById('iboy').value='';
+  document.getElementById('oz').style.display='none';
+}
+
+function ekEkle(){
+  const ac=document.getElementById('eac').value.trim();
+  const tu=parseFloat(document.getElementById('etu').value);
+  if(!ac||!tu||tu<=0){toast('Açıklama ve tutar girin',1);return;}
+  S.sepet.push({id:Date.now(),tip:'ek',sad:ac,mal:0,sat:tu,kar:tu});
+  rSepet();toast('Ek hizmet eklendi ✓');
+  document.getElementById('eac').value='';document.getElementById('etu').value='';
+}
+
+function rSepet(){
+  const el=document.getElementById('slist');
+  if(!S.sepet.length){
+    el.innerHTML='<div class="se"><div class="sei">🪟</div><div>Ürün ekleyin</div></div>';
+    document.getElementById('ssub').textContent='Henüz ürün yok';
+    document.getElementById('ozblok').style.display='none';return;
+  }
+  document.getElementById('ssub').textContent=S.sepet.length+' kalem';
+  document.getElementById('ozblok').style.display='block';
+  el.innerHTML=S.sepet.map(it=>{
+    if(it.tip==='ek') return `<div class="sit"><div class="sitp"><div><span class="badge bb">Ek Hizmet</span><div class="sitn" style="margin-top:4px">${it.sad}</div></div><div class="sitd" onclick="silS(${it.id})">✕</div></div><div class="sitb"><div class="sitp2">${fmt(it.sat)}</div></div></div>`;
+    return `<div class="sit"><div class="sitp"><div><span class="badge bp3">${it.kl}</span>${it.gg?'<span class="badge" style="background:rgba(155,110,224,.15);color:#a47ce0;border:1px solid #a47ce0;margin-left:4px">🌙 G/G</span>':''}<div class="sitn" style="margin-top:4px">${it.sad}</div></div><div class="sitd" onclick="silS(${it.id})">✕</div></div><div class="sitdt"><span style="display:inline-flex;align-items:center;gap:3px"><span style="width:9px;height:9px;border-radius:2px;background:${it.rh};display:inline-block;border:1px solid rgba(255,255,255,.15)"></span>${it.ra}</span> · Kasa: ${it.kasa} · ${it.en}×${it.boy}cm · ${it.m2}m²</div><div class="sitb"><div class="sitp2">${fmt(it.sat)}</div></div></div>`;
+  }).join('');
+  const tm=S.sepet.reduce((a,i)=>a+i.mal,0);
+  const ts=S.sepet.reduce((a,i)=>a+i.sat,0);
+  const tk=S.sepet.reduce((a,i)=>a+i.kar,0);
+  document.getElementById('oz2m').textContent=fmt(tm);
+  document.getElementById('oz2k').textContent=fmt(tk);
+  document.getElementById('oz2t').textContent=fmt(ts);
+}
+
+function silS(id){S.sepet=S.sepet.filter(i=>i.id!==id);rSepet();}
+function temizle(){if(!confirm('Sepeti temizle?'))return;S.sepet=[];rSepet();}
+
+async function teklifModalAc(){
+  if(!S.sepet.length){toast('Sepet boş',1);return;}
+  const mus={
+    ad:document.getElementById('mad').value.trim()||'Değerli Müşterimiz',
+    tel:document.getElementById('mtel').value.trim(),
+    adres:document.getElementById('madr').value.trim(),
+    tarih:document.getElementById('mtar').value,
+    saat:document.getElementById('msat').value,
+  };
+  const ts=S.sepet.reduce((a,i)=>a+i.sat,0);
+
+  // Tarih
+  document.getElementById('tk-tarih').innerHTML=`Tarih: ${new Date().toLocaleDateString('tr-TR')}<br>Teklif No: ${Date.now().toString().slice(-6)}`;
+
+  // Müşteri
+  document.getElementById('tk-musteri').textContent=mus.ad;
+  document.getElementById('tk-adres').textContent=mus.adres||'';
+  document.getElementById('tk-randevu').textContent=mus.tarih?(mus.tarih+' '+(mus.saat||'')+'  📅 Randevu'):'';
+
+  // Kalemler
+  document.getElementById('tk-kalemler').innerHTML=S.sepet.map((it,i)=>{
+    if(it.tip==='ek') return `
+      <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:12px">
+        <div><span style="color:var(--tx2)">${i+1}.</span> <span style="color:var(--tx)">${it.sad}</span></div>
+        <div style="font-weight:600;color:var(--ac)">${fmt(it.sat)}</div>
+      </div>`;
+    return `
+      <div style="padding:7px 0;border-bottom:1px solid var(--bd)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <span style="font-size:11px;color:var(--tx2)">${i+1}.</span>
+            <span style="font-size:13px;font-weight:600;color:var(--tx);margin-left:4px">${it.sad}</span>
+            ${it.gg?'<span style="font-size:9px;color:var(--pu);margin-left:4px">🌙 G/G</span>':''}
+          </div>
+          <div style="font-size:14px;font-weight:700;color:var(--ac)">${fmt(it.sat)}</div>
+        </div>
+        <div style="font-size:10px;color:var(--tx3);margin-top:3px;margin-left:16px">
+          <span style="display:inline-flex;align-items:center;gap:3px">
+            <span style="width:8px;height:8px;border-radius:2px;background:${it.rh};display:inline-block"></span>
+            ${it.ra}
+          </span>
+          · Kasa: ${it.kasa} · ${it.en}×${it.boy}cm · ${it.m2}m²
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('tk-toplam').textContent=fmt(ts);
+  document.getElementById('teklif-modal').classList.add('open');
+
+  // Kayıt — teklif olarak Supabase'e yaz
+  await kaydet('teklif');
+}
+
+function teklifModalKapat(e){
+  if(!e||e.target===document.getElementById('teklif-modal')){
+    document.getElementById('teklif-modal').classList.remove('open');
+    rKayit('tümü'); // Kayıtları yenile
+  }
+}
+
+function teklifWaMusteri(){
+  const ad=document.getElementById('mad').value.trim()||'Değerli Müşterimiz';
+  const tel=document.getElementById('mtel').value.trim();
+  const adres=document.getElementById('madr').value.trim();
+  const tarih=document.getElementById('mtar').value;
+  const saat=document.getElementById('msat').value;
+  if(!tel){toast('Müşteri telefonu girilmemiş',1);return;}
+  const ts=S.sepet.reduce((a,i)=>a+i.sat,0);
+
+  let tarihStr='';
+  if(tarih){
+    const d=new Date(tarih);
+    tarihStr=d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+    if(saat) tarihStr+=' '+saat;
+  }
+
+  const perdeler=S.sepet.filter(i=>i.tip==='perde');
+  const ekler=S.sepet.filter(i=>i.tip==='ek');
+  const pSayisi=perdeler.length;
+
+  let msg='';
+  msg+=`📋 *BİGA PERDE*\n`;
+  msg+=`*TEKLİF FORMU*\n`;
+  msg+=`──────────────────\n\n`;
+  msg+=`👤 ${ad}\n`;
+  if(tel) msg+=`📞 ${tel}\n`;
+  if(adres) msg+=`📍 ${adres}\n`;
+  if(tarihStr) msg+=`📅 ${tarihStr}\n`;
+  msg+=`\n`;
+
+  // Ürünler özet — tek satır
+  const katSayac={};
+  perdeler.forEach(p=>{
+    const k=p.kl||'Perde';
+    katSayac[k]=(katSayac[k]||0)+1;
+  });
+  Object.entries(katSayac).forEach(([kat,adet])=>{
+    msg+=`🪟 ${adet} adet ${kat} Perde\n`;
+  });
+
+  if(ekler.length){
+    msg+=`\n🔧 Ek Hizmetler:\n`;
+    ekler.forEach(e=>{msg+=`• ${e.sad} — ${fmt(e.sat)}\n`;});
+  }
+
+  msg+=`\n──────────────────\n`;
+  msg+=`💰 *${fmt(ts)}*\n\n`;
+  msg+=`▪ Fiyata montaj dahildir.\n`;
+  msg+=`▪ 15 gün geçerlidir.\n\n`;
+  msg+=`Biga Perde\n`;
+  msg+=`bigaperde.com\n`;
+  msg+=`0541 857 41 17`;
+
+  window.open(`https://wa.me/90${tel.replace(/^0/,'').replace(/\s/g,'')}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function teklifKopyala(){
+  const ad=document.getElementById('mad').value.trim()||'Değerli Müşterimiz';
+  const tel=document.getElementById('mtel').value.trim();
+  const adres=document.getElementById('madr').value.trim();
+  const tarih=document.getElementById('mtar').value;
+  const saat=document.getElementById('msat').value;
+  const ts=S.sepet.reduce((a,i)=>a+i.sat,0);
+  let tarihStr='';
+  if(tarih){const d=new Date(tarih);tarihStr=d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});if(saat)tarihStr+=' '+saat;}
+
+  let txt='📋 BİGA PERDE\nTEKLİF FORMU\n──────────────────\n\n';
+  txt+=`👤 ${ad}\n`;
+  if(tel) txt+=`📞 ${tel}\n`;
+  if(adres) txt+=`📍 ${adres}\n`;
+  if(tarihStr) txt+=`📅 ${tarihStr}\n`;
+  txt+='\n';
+  S.sepet.filter(i=>i.tip==='perde').forEach(p=>{
+    txt+=`🪟 • Ürün: ${p.sad}${p.gg?' (Gece/Gündüz)':''}\n`;
+    txt+=`• Renk: ${p.ra}\n• Ölçü: ${p.en}×${p.boy} cm\n• Kasa: ${p.kasa}\n• Fiyat: ${fmt(p.sat)}\n\n`;
+  });
+  const ekler=S.sepet.filter(i=>i.tip==='ek');
+  if(ekler.length){txt+='🔧 Ek Hizmetler:\n';ekler.forEach(e=>{txt+=`• ${e.sad} — ${fmt(e.sat)}\n`;});txt+='\n';}
+  txt+=`──────────────────\n💰 ${fmt(ts)}\n\n▪ Fiyata montaj dahildir.\n▪ 15 gün geçerlidir.\n\nBiga Perde\nbigaperde.com\n0541 857 41 17`;
+  navigator.clipboard.writeText(txt).then(()=>toast('Kopyalandı ✓')).catch(()=>toast('Kopyalanamadı',1));
+}
+
+async function kaydet(durum){
+  if(!S.sepet.length){toast('Sepet boş',1);return;}
+  const adSoyad=document.getElementById('mad').value.trim()||'Bilinmiyor';
+  const tel=document.getElementById('mtel').value.trim();
+  const adres=document.getElementById('madr').value.trim();
+  const tarih=document.getElementById('mtar').value;
+  const saat=document.getElementById('msat').value;
+  const ts=S.sepet.reduce((a,i)=>a+i.sat,0);
+  const tk=S.sepet.reduce((a,i)=>a+i.kar,0);
+
+  try {
+    // 1) Müşteri: kayıtlıysa kullan, telefona/isme bak, yoksa yeni oluştur
+    let musteriId=seciliMusteri?.id||null;
+    if(!musteriId && adSoyad!=='Bilinmiyor'){
+      if(tel){
+        const mevcut=await sbGet('bt_musteriler',`telefon=eq.${encodeURIComponent(tel)}&limit=1`);
+        if(mevcut.length){ musteriId=mevcut[0].id; seciliMusteri=mevcut[0]; }
+      }
+      if(!musteriId){
+        const mevcut2=await sbGet('bt_musteriler',`ad_soyad=eq.${encodeURIComponent(adSoyad)}&limit=1`);
+        if(mevcut2.length){ musteriId=mevcut2[0].id; seciliMusteri=mevcut2[0]; }
+      }
+      if(!musteriId){
+        const yeniKod=await yeniMusteriKoduUret();
+        const yeni=await sbPost('bt_musteriler',{ad_soyad:adSoyad,telefon:tel||null,adres:adres||null,musteri_kodu:yeniKod,kaynak:'perde'});
+        if(yeni) musteriId=yeni.id;
+      }
+    }
+
+    // 2) İş kaydı: bt_isler
+    const kalemOzet=S.sepet.map(it=>
+      it.tip==='ek'
+        ? `${it.sad}: ${Math.round(it.sat)}₺`
+        : `${it.sad} ${it.gg?'(G/G)':''} - ${it.ra} - Kasa:${it.kasa} - ${it.en}×${it.boy}cm - ${Math.round(it.sat)}₺`
+    ).join(' | ');
+
+    const isKaydi={
+      musteri_id: musteriId||null,
+      musteri_ad: adSoyad,
+      musteri_tel: tel||null,
+      kategori: 'perde',
+      modul: 'perde',
+      durum: durum,
+      aciklama: kalemOzet,
+      toplam_tutar: Math.round(ts),
+      odenen: 0,
+      notlar: JSON.stringify({
+        kalemler: S.sepet,
+        randevu: tarih?(tarih+' '+(saat||'')):'',
+        adres
+      }),
+      tarih: tarih||new Date().toISOString().split('T')[0],
+    };
+
+    const isKayit=await sbPost('bt_isler',isKaydi);
+
+    // 3) Lokal listeye de ekle
+    S.kayitlar.unshift({
+      id:isKayit?.id||Date.now(),
+      durum, sbId:isKayit?.id,
+      mus:{ad:adSoyad,tel,adres,tarih,saat},
+      kalemler:[...S.sepet],top:ts,kar:tk,
+      dt:new Date().toLocaleString('tr-TR')
+    });
+    rKayit('tümü');
+    toast(durum==='teklif'?'Teklif kaydedildi ✓':'Sipariş kaydedildi ✓');
+    // Sipariş alındıysa sepeti temizle ve kayıtlara geç
+    if(durum==='siparis'){
+      S.sepet=[];rSepet();
+      setTimeout(()=>{
+        document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on'));
+        document.getElementById('t-kayitlar').classList.add('on');
+        document.querySelectorAll('.ttab').forEach(b=>b.classList.remove('on'));
+        document.querySelectorAll('.ttab')[1].classList.add('on');
+      },600);
+    }
+
+  } catch(e){
+    console.error('Kayıt hatası:',e);
+    // Supabase başarısız olsa bile lokale kaydet
+    S.kayitlar.unshift({id:Date.now(),durum,mus:{ad:adSoyad,tel,adres,tarih,saat},kalemler:[...S.sepet],top:ts,kar:tk,dt:new Date().toLocaleString('tr-TR')});
+    rKayit('tümü');
+    toast(durum==='teklif'?'Teklif verildi (offline)':'Sipariş alındı (offline)');
+  }
+}
+
+function waGonder(){
+  if(!S.sepet.length){toast('Sepet boş',1);return;}
+  const perdeler=S.sepet.filter(i=>i.tip==='perde');
+  if(!perdeler.length){toast('Perde kalemi yok',1);return;}
+  const wa=localStorage.getItem('bp-wa')||'05445541122';
+  const mad=document.getElementById('mad').value.trim()||'Belirtilmedi';
+
+  let msg='';
+  msg+=`📦 *BİGA PERDE*\n`;
+  msg+=`*PERDE SİPARİŞ FORMU*\n`;
+  msg+=`━━━━━━━━━━━━━━━━━━━━\n\n`;
+  msg+=`👤 Müşteri: ${mad}\n\n`;
+
+  perdeler.forEach((p,i)=>{
+    if(perdeler.length>1) msg+=`*${i+1}. ÜRÜN*\n`;
+    msg+=`📦 Ürün: ${p.sad}${p.gg?' (Gece/Gündüz)':''}\n`;
+    msg+=`Kategori: ${p.kl}\n`;
+    msg+=`Renk: ${p.rn} — ${p.ra}\n`;
+    msg+=`Ölçü: ${p.en}×${p.boy} cm\n`;
+    msg+=`Kasa: ${p.kasa}\n`;
+    if(i<perdeler.length-1) msg+=`\n`;
+  });
+
+  msg+=`\n━━━━━━━━━━━━━━━━━━━━\n\n`;
+  msg+=`⚠️ ÖNEMLİ NOT\n`;
+  msg+=`Belirtilen tüm ölçüler net üretim ölçüsüdür.\n\n`;
+  msg+=`Biga Perde\n`;
+  msg+=`bigaperde.com\n`;
+  msg+=`0541 857 41 17`;
+
+  window.open(`https://wa.me/90${wa.replace(/^0/,'').replace(/\s/g,'')}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+async function rKayit(f){
+  const el=document.getElementById('kl');
+  el.innerHTML='<div style="color:var(--tx3);font-size:12px;padding:20px;text-align:center">Yükleniyor...</div>';
+  try{
+    let sorgu='kategori=eq.perde&order=id.desc&limit=50';
+    if(f!=='tümü') sorgu+=`&durum=eq.${f}`;
+    const sbKayitlar=await sbGet('bt_isler',sorgu);
+    const dl={teklif:'bb',siparis:'bp3',tamamlandi:'bg'};
+    const tl={teklif:'Teklif',siparis:'Sipariş',tamamlandi:'Tamamlandı'};
+    if(!sbKayitlar.length){el.innerHTML='<div style="color:var(--tx3);font-size:12px;padding:20px;text-align:center">Kayıt yok</div>';return;}
+    el.innerHTML=sbKayitlar.map(k=>{
+      const notlar=k.notlar?JSON.parse(k.notlar):{};
+      const randevu=notlar.randevu||'';
+      const isTeklif=k.durum==='teklif';
+      return `<div class="ki">
+        <div class="kit"><div class="kim">${k.musteri_ad||'—'}</div><span class="badge ${dl[k.durum]||'bb'}">${tl[k.durum]||k.durum}</span></div>
+        <div class="kidet">${k.musteri_tel||''} ${randevu?'· 📅 '+randevu:''}</div>
+        <div class="kidet" style="color:var(--tx3);font-size:10px">${k.aciklama||''}</div>
+        <div class="kib">
+          <div class="kit2">${fmt(k.toplam_tutar||0)}</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <div style="font-size:10px;color:var(--tx3)">${k.tarih||''}</div>
+            ${isTeklif?`<button onclick="randevuyaCevir(${k.id},'${k.musteri_ad||''}','${k.tarih||''}')" style="padding:4px 10px;background:var(--gn);color:#000;border:none;border-radius:8px;font-size:10px;font-weight:700;cursor:pointer;font-family:'Outfit',sans-serif">📅 Randevuya Çevir</button>`:''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }catch(e){
+    // Offline — lokal kayıtları göster
+    const dl={teklif:'bb',siparis:'bp3',tamamlandi:'bg'};
+    const tl={teklif:'Teklif',siparis:'Sipariş',tamamlandi:'Tamamlandı'};
+    const liste=f==='tümü'?S.kayitlar:S.kayitlar.filter(k=>k.durum===f);
+    if(!liste.length){el.innerHTML='<div style="color:var(--tx3);font-size:12px;padding:20px;text-align:center">Kayıt yok</div>';return;}
+    el.innerHTML=liste.map(k=>`<div class="ki"><div class="kit"><div class="kim">${k.mus.ad}</div><span class="badge ${dl[k.durum]}">${tl[k.durum]}</span></div><div class="kidet">${k.mus.tel} ${k.mus.tarih?'· '+k.mus.tarih:''}</div><div class="kib"><div class="kit2">${fmt(k.top)}</div></div></div>`).join('');
+  }
+}
+
+function filt(f,el){document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));el.classList.add('on');rKayit(f);}
+
+// ─── MODAL ───
+function mAc(sid){
+  S.msid=sid;S.mrn=S.sid===sid?S.rn:null;
+  const u=gu(sid);if(!u)return;
+  document.getElementById('mbas').textContent=u.ad+' — Renk Seçin';
+  rMSwatch();
+  document.getElementById('modal').classList.add('open');
+}
+
+function rMSwatch(){
+  const u=gu(S.msid);if(!u)return;
+  document.getElementById('mswatches').innerHTML=u.renkler.map(r=>`
+    <div class="msw ${S.mrn===r.n?'on':''}" id="mw-${r.n}" onclick="mSelR('${r.n}')">
+      <div class="mswb" style="background:${r.h}"></div>
+      <div class="mswl">${r.n}<br>${r.a}</div>
+    </div>`).join('');
+}
+
+function mSelR(n){
+  S.mrn=n;
+  document.querySelectorAll('.msw').forEach(x=>x.classList.remove('on'));
+  document.getElementById('mw-'+n)?.classList.add('on');
+}
+
+function mOnayla(){
+  if(!S.mrn){toast('Bir renk seçin',1);return;}
+  if(S.sid!==S.msid) selSeri(S.msid);
+  setTimeout(()=>{
+    S.rn=S.mrn;
+    document.querySelectorAll('.ri').forEach(x=>x.classList.remove('on'));
+    document.getElementById('ri-'+S.rn)?.classList.add('on');
+    oniz();
+  },60);
+  document.getElementById('modal').classList.remove('open');
+  toast('Renk seçildi ✓');
+}
+
+function mKapat(e){if(!e||e.target===document.getElementById('modal'))document.getElementById('modal').classList.remove('open');}
+
+// ─── EK HİZMETLER ADMİN ───
+let EK_HIZMETLER=[];
+
+function ekHizmetEkleAdmin(){
+  const ad=document.getElementById('yeni-ek-ad').value.trim();
+  const fiyat=parseFloat(document.getElementById('yeni-ek-fiyat').value);
+  if(!ad||!fiyat||fiyat<=0){toast('Ad ve fiyat girin',1);return;}
+  EK_HIZMETLER.push({id:Date.now(),ad,fiyat});
+  svEkH();rEkHAdmin();rEkHSelect();
+  document.getElementById('yeni-ek-ad').value='';document.getElementById('yeni-ek-fiyat').value='';
+  toast('Ek hizmet eklendi ✓');
+}
+
+function rEkHAdmin(){
+  const el=document.getElementById('ek-listesi');
+  if(!EK_HIZMETLER.length){el.innerHTML='<div style="color:var(--tx3);font-size:11px">Henüz tanımlı hizmet yok</div>';return;}
+  el.innerHTML=EK_HIZMETLER.map(h=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--s3);border-radius:var(--rs);border:1px solid var(--bd2)">
+      <div><span style="font-size:12px;font-weight:600;color:var(--tx)">${h.ad}</span> <span style="font-size:11px;color:var(--ac)">${fmt(h.fiyat)}</span></div>
+      <div onclick="silEkH(${h.id})" style="width:20px;height:20px;background:var(--rdd);border:1px solid var(--rd);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--rd)">✕</div>
+    </div>`).join('');
+}
+
+function silEkH(id){EK_HIZMETLER=EK_HIZMETLER.filter(h=>h.id!==id);svEkH();rEkHAdmin();rEkHSelect();}
+function svEkH(){localStorage.setItem('bp-ekh',JSON.stringify(EK_HIZMETLER));}
+
+function rEkHSelect(){
+  const sel=document.getElementById('ek-sec');
+  if(!sel)return;
+  sel.innerHTML='<option value="">-- Kayıtlı hizmet seç --</option>'+EK_HIZMETLER.map(h=>`<option value="${h.id}">${h.ad} — ${fmt(h.fiyat)}</option>`).join('');
+}
+
+function ekSecimDoldur(){
+  const sel=document.getElementById('ek-sec');
+  if(!sel)return;
+  const h=EK_HIZMETLER.find(x=>x.id==sel.value);
+  if(!h)return;
+  document.getElementById('eac').value=h.ad;
+  document.getElementById('etu').value=h.fiyat;
+}
+// ─── RANDEVU ───
+let _randevuIsId=null;
+
+function randevuyaCevir(isId,musteriAd,mevcutTarih){
+  _randevuIsId=isId;
+  document.getElementById('randevu-musteri-info').textContent='Müşteri: '+musteriAd;
+  document.getElementById('randevu-tarih-inp').value=mevcutTarih||new Date().toISOString().split('T')[0];
+  document.getElementById('randevu-saat-inp').value='';
+  document.getElementById('randevu-modal').classList.add('open');
+}
+
+async function randevuOnayla(){
+  const tarih=document.getElementById('randevu-tarih-inp').value;
+  const saat=document.getElementById('randevu-saat-inp').value;
+  if(!tarih){toast('Tarih seçin',1);return;}
+  if(!_randevuIsId){toast('İş ID bulunamadı',1);return;}
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/bt_isler?id=eq.${_randevuIsId}`,{
+      method:'PATCH',
+      headers:{...sbH(),'Prefer':'return=representation'},
+      body:JSON.stringify({durum:'bekliyor',tarih,saat:saat||null})
+    });
+    if(!r.ok) throw new Error(await r.text());
+    document.getElementById('randevu-modal').classList.remove('open');
+    toast('✅ Randevu oluşturuldu — Tamir Defteri\'nde görünecek');
+    rKayit('tümü');
+  }catch(e){toast('Hata: '+e.message,1);}
+}
+
+function randevuModalKapat(e){
+  if(!e||e.target===document.getElementById('randevu-modal'))
+    document.getElementById('randevu-modal').classList.remove('open');
+}
+
+function rAdminT(kat,tid){
+  const t=document.getElementById(tid);
+  t.innerHTML=`<thead><tr><th>Seri</th><th>Alış (WhatsApp, KDV hariç)</th><th>KDV Dahil Maliyetim</th><th>Satış Fiyatı/m²</th></tr></thead><tbody>`+DB[kat].map(s=>`<tr><td style="font-weight:600;color:var(--tx)">${s.ad}</td><td><input class="ai" type="number" id="am-${s.id}" value="${s.m}" onchange="aGncl('${kat}','${s.id}','m',this.value)"> TL</td><td style="color:var(--ac)">${Math.round(kdv(s))} TL</td><td><input class="ai" type="number" id="as2-${s.id}" value="${s.s}" onchange="aGncl('${kat}','${s.id}','s',this.value)"> TL</td></tr>`).join('')+'</tbody>';
+}
+
+function aGncl(kat,id,alan,val){const s=DB[kat].find(x=>x.id===id);if(!s)return;s[alan]=parseFloat(val);}
+function svF(kat){localStorage.setItem('bp-f-'+kat,JSON.stringify(DB[kat].map(s=>({id:s.id,m:s.m,s:s.s}))));toast('Kaydedildi ✓');}
+function svWa(){localStorage.setItem('bp-wa',document.getElementById('adwa').value);toast('Kaydedildi ✓');}
+
+// ─── TAB ───
+function sw(tab,el){
+  document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on'));
+  document.getElementById('t-'+tab).classList.add('on');
+  document.querySelectorAll('.ttab').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  if(tab==='admin'){rAdminT('pliseli','atp');rAdminT('stor','ats');rAdminT('zebra','atz');rEkHAdmin();const wa=localStorage.getItem('bp-wa');if(wa)document.getElementById('adwa').value=wa;}
+  if(tab==='kayitlar')rKayit('tümü');
+}
+
+// ─── TOAST ───
+function toast(msg,err=0){const t=document.getElementById('tst');t.textContent=msg;t.style.background=err?'var(--rd)':'var(--gn)';t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2200);}
+
+// ─── INIT ───
+(function(){
+  ['pliseli','stor','zebra'].forEach(k=>{const d=localStorage.getItem('bp-f-'+k);if(!d)return;try{JSON.parse(d).forEach(x=>{const s=DB[k].find(u=>u.id===x.id);if(s){s.m=x.m;s.s=x.s;}});}catch(e){}});
+  const ekh=localStorage.getItem('bp-ekh');if(ekh)try{EK_HIZMETLER=JSON.parse(ekh);}catch(e){}
+  rEkHSelect();
+})();
+</script>
+</body>
+</html>

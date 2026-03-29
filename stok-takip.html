@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f1923">
+<title>Depo — Biga Tamir</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1923;--card:#1a2535;--card2:#212f42;--border:#2a3d56;
+  --accent:#3b82f6;--green:#10b981;--red:#ef4444;--orange:#f59e0b;--purple:#8b5cf6;
+  --text:#e2e8f0;--muted:#64748b;--font:'Outfit',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;padding-bottom:80px}
+.header{background:linear-gradient(135deg,#1a2535,#0f1923);border-bottom:1px solid var(--border);padding:10px 16px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
+.header h1{font-size:17px;font-weight:900}
+.header small{font-size:10px;color:var(--muted);display:block}
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:57px;z-index:99;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:70px;padding:11px 4px;text-align:center;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;font-family:var(--font)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.page{display:none;padding:14px}.page.active{display:block}
+input,select,textarea{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:15px;font-family:var(--font);outline:none;margin-bottom:10px;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+select option{background:#1a2535}
+.lbl{font-size:11px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.btn{border:none;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);transition:opacity .15s}
+.btn:active{opacity:.8}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+.btn-orange{background:var(--orange);color:#000}
+.btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
+.btn-full{width:100%;padding:14px;font-size:15px;margin-bottom:10px}
+.btn-sm{padding:7px 12px;font-size:12px}
+.btn-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--border)}
+.sec-title{font-size:12px;font-weight:900;color:var(--accent);letter-spacing:1px;margin-bottom:10px;text-transform:uppercase}
+
+/* KATEGORİ KARTI */
+.kat-kart{background:var(--card);border-radius:14px;margin-bottom:10px;border:1px solid var(--border);overflow:hidden}
+.kat-header{display:flex;align-items:center;padding:13px 14px;cursor:pointer;gap:10px}
+.kat-icon{font-size:20px;flex-shrink:0}
+.kat-bilgi{flex:1;min-width:0}
+.kat-ad{font-size:15px;font-weight:700}
+.kat-ozet{font-size:11px;color:var(--muted);margin-top:2px}
+.kat-actions{display:flex;gap:6px;flex-shrink:0}
+.kat-sira-btn{background:var(--card2);border:1px solid var(--border);border-radius:7px;width:28px;height:28px;color:var(--muted);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.kat-toggle{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:4px;transition:transform .2s}
+.kat-toggle.open{transform:rotate(180deg)}
+
+/* ÜRÜN LİSTESİ */
+.urun-liste{padding:0 14px 10px;display:none}
+.urun-liste.open{display:block}
+.urun-satir{background:var(--card2);border-radius:10px;padding:11px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;border:1px solid var(--border)}
+.urun-satir.kritik{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.05)}
+.urun-satir.uyari{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.04)}
+.urun-ad{font-size:13px;font-weight:700;flex:1;min-width:0}
+.urun-adet{font-size:16px;font-weight:900;text-align:right;min-width:36px}
+.urun-adet.kritik{color:var(--red)}
+.urun-adet.uyari{color:var(--orange)}
+.urun-adet.ok{color:var(--green)}
+.urun-fiyat{font-size:10px;color:var(--muted);margin-top:1px}
+.urun-sira-btn{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:2px 4px}
+
+/* HAREKET KARTI */
+.hareket-item{background:var(--card);border-radius:12px;padding:11px 14px;margin-bottom:7px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.hareket-sol{flex:1;min-width:0}
+.hareket-ad{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hareket-meta{font-size:10px;color:var(--muted);margin-top:2px}
+.hareket-sag{text-align:right;flex-shrink:0}
+.hareket-adet{font-size:14px;font-weight:900}
+.hareket-adet.giris{color:var(--green)}
+.hareket-adet.cikis{color:var(--red)}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:20px 20px 0 0;padding:20px 16px 32px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
+.modal h3{font-size:17px;font-weight:900;margin-bottom:14px}
+.modal-close{float:right;background:var(--card2);border:none;border-radius:8px;width:30px;height:30px;color:var(--muted);font-size:18px;cursor:pointer;margin-top:-4px}
+
+/* UYARI BANNER */
+.uyari-banner{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:12px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.uyari-banner.gizli{display:none}
+
+/* TOPLU GİRİŞ SATIRI */
+.toplu-satir{background:var(--card2);border-radius:10px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--border)}
+.toplu-satir-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+
+/* FİYAT GEÇMİŞİ */
+.fiyat-satir{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px}
+.fiyat-satir:last-child{border-bottom:none}
+
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:28px 0}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid var(--border);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;z-index:999;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+.divider{height:1px;background:var(--border);margin:10px 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div><h1>📦 Depo</h1><small>Stok Takip</small></div>
+  <a href="index.html" style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:6px 11px;color:var(--text);font-size:12px;font-weight:700;text-decoration:none">🏠 Menü</a>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="gTab('stok',this)">📦 Stok</div>
+  <div class="tab" onclick="gTab('giris',this)">⬆ Giriş</div>
+  <div class="tab" onclick="gTab('hareketler',this)">📋 Hareketler</div>
+  <div class="tab" onclick="gTab('kategoriler',this)">⚙️ Kategoriler</div>
+  <div class="tab" onclick="gTab('rapor',this)">📊 Rapor</div>
+</div>
+
+<!-- STOK LİSTESİ -->
+<div class="page active" id="page-stok">
+  <div class="uyari-banner gizli" id="uyariBanner" onclick="gTab('stok',document.querySelector('.tab'))">
+    <span style="font-size:20px">⚠️</span>
+    <div><div style="font-size:13px;font-weight:700;color:var(--red)" id="uyariText">Kritik stok!</div>
+    <div style="font-size:11px;color:var(--muted)">Görüntülemek için tıkla</div></div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <input type="text" id="stokAra" placeholder="🔍 Ürün ara..." oninput="renderStok()" style="margin:0;flex:1">
+    <button class="btn btn-primary btn-sm" onclick="openM('urunEkleModal')">+ Ürün</button>
+  </div>
+
+  <div id="stokListesi"></div>
+</div>
+
+<!-- GİRİŞ (TEK + TOPLU) -->
+<div class="page" id="page-giris">
+  <div class="card">
+    <div class="sec-title">⬆ Stok Girişi</div>
+
+    <!-- Mod seçici -->
+    <div style="display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-bottom:12px">
+      <button id="tekBtn" class="btn" style="flex:1;border-radius:0;border:none;background:var(--accent);color:#fff;font-size:13px" onclick="setGirisMod('tek')">Tek Ürün</button>
+      <button id="topluBtn" class="btn" style="flex:1;border-radius:0;border:none;background:var(--card2);color:var(--muted);font-size:13px" onclick="setGirisMod('toplu')">Toplu Giriş</button>
+    </div>
+
+    <!-- TEK GİRİŞ -->
+    <div id="tekGirisWrap">
+      <div class="lbl">Ürün *</div>
+      <select id="girisUrun" onchange="girisUrunSecildi()">
+        <option value="">— Ürün Seç —</option>
+      </select>
+      <div id="girisUrunBilgi" style="background:var(--card2);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--muted);margin-bottom:10px;display:none"></div>
+      <div class="btn-grid2" style="gap:8px">
+        <div><div class="lbl">Adet *</div><input type="number" id="girisAdet" placeholder="1" min="1" style="margin:0"></div>
+        <div><div class="lbl">Birim Fiyat (₺) *</div><input type="number" id="girisFiyat" placeholder="0" style="margin:0"></div>
+      </div>
+      <div style="height:10px"></div>
+      <div class="lbl">Toptancı</div>
+      <select id="girisToptanci" style="margin-bottom:10px">
+        <option value="">— Seç (opsiyonel) —</option>
+      </select>
+      <div class="lbl">Not (Opsiyonel)</div>
+      <input type="text" id="girisNot" placeholder="Fatura no, açıklama...">
+      <button class="btn btn-green btn-full" onclick="tekGirisKaydet()">✅ Girişi Kaydet</button>
+    </div>
+
+    <!-- TOPLU GİRİŞ -->
+    <div id="topluGirisWrap" class="hidden">
+      <div id="topluSatirlar"></div>
+      <button class="btn btn-ghost btn-full" onclick="topluSatirEkle()" style="margin-bottom:10px">+ Ürün Ekle</button>
+      <div class="lbl">Toptancı</div>
+      <select id="topluToptanci" style="margin-bottom:10px">
+        <option value="">— Seç (opsiyonel) —</option>
+      </select>
+      <div class="lbl">Not (Opsiyonel)</div>
+      <input type="text" id="topluNot" placeholder="Fatura no, açıklama...">
+      <button class="btn btn-green btn-full" onclick="topluGirisKaydet()">✅ Toplu Girişi Kaydet</button>
+    </div>
+  </div>
+
+  <!-- ÇIKIŞ -->
+  <div class="card">
+    <div class="sec-title">⬇ Stok Çıkışı (Manuel)</div>
+    <div class="lbl">Ürün *</div>
+    <select id="cikisUrun">
+      <option value="">— Ürün Seç —</option>
+    </select>
+    <div class="btn-grid2" style="gap:8px">
+      <div><div class="lbl">Adet *</div><input type="number" id="cikisAdet" placeholder="1" min="1" style="margin:0"></div>
+      <div><div class="lbl">Not</div><input type="text" id="cikisNot" placeholder="İş, açıklama..." style="margin:0"></div>
+    </div>
+    <div style="height:10px"></div>
+    <button class="btn btn-red btn-full" onclick="cikisKaydet()">⬇ Çıkışı Kaydet</button>
+  </div>
+</div>
+
+<!-- HAREKETLER -->
+<div class="page" id="page-hareketler">
+  <div style="display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none">
+    <button class="btn btn-sm btn-primary" id="hfTumu" onclick="setHarF('',this)">Tümü</button>
+    <button class="btn btn-sm btn-ghost" id="hfGiris" onclick="setHarF('giris',this)">Giriş</button>
+    <button class="btn btn-sm btn-ghost" id="hfCikis" onclick="setHarF('cikis',this)">Çıkış</button>
+  </div>
+  <div id="hareketListe"><div class="empty">Hareket yok</div></div>
+</div>
+
+<!-- KATEGORİLER -->
+<div class="page" id="page-kategoriler">
+  <div class="card">
+    <div class="sec-title">➕ Kategori Ekle</div>
+    <div style="display:flex;gap:8px">
+      <input type="text" id="yeniKatAd" placeholder="Kategori adı..." style="flex:1;margin:0">
+      <select id="yeniKatIkon" style="width:60px;margin:0;padding:8px;text-align:center">
+        <option>🚪</option><option>🪟</option><option>🚿</option><option>🪟</option>
+        <option>🔧</option><option>🔩</option><option>📦</option><option>⚙️</option>
+        <option>🏠</option><option>🔑</option>
+      </select>
+      <button class="btn btn-primary btn-sm" onclick="kategoriEkle()">+ Ekle</button>
+    </div>
+  </div>
+  <div id="katListesi"></div>
+</div>
+
+<!-- RAPOR -->
+<div class="page" id="page-rapor">
+  <div class="card">
+    <div class="sec-title">📅 Dönem Seç</div>
+    <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px">
+      <button class="btn btn-sm btn-primary" id="rp_buay" onclick="setRapDon('bu_ay',this)">Bu Ay</button>
+      <button class="btn btn-sm btn-ghost" id="rp_3ay" onclick="setRapDon('3_ay',this)">3 Ay</button>
+      <button class="btn btn-sm btn-ghost" id="rp_6ay" onclick="setRapDon('6_ay',this)">6 Ay</button>
+      <button class="btn btn-sm btn-ghost" id="rp_yil" onclick="setRapDon('yil',this)">Bu Yıl</button>
+      <button class="btn btn-sm btn-ghost" id="rp_tum" onclick="setRapDon('tum',this)">Tümü</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div style="flex:1"><div class="lbl">Başlangıç</div><input type="date" id="rapBas" style="margin:0" onchange="renderRapor()"></div>
+      <div style="flex:1"><div class="lbl">Bitiş</div><input type="date" id="rapBit" style="margin:0" onchange="renderRapor()"></div>
+    </div>
+  </div>
+
+  <!-- Özet istatistikler -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px" id="rapOzetGrid"></div>
+
+  <!-- Toptancı bazlı harcama -->
+  <div class="card" id="rapToptanciCard">
+    <div class="sec-title">🏪 Toptancı Bazlı Harcama</div>
+    <div id="rapToptanci"></div>
+  </div>
+
+  <!-- En çok alınan ürünler -->
+  <div class="card">
+    <div class="sec-title">📦 En Çok Alınan Ürünler</div>
+    <div id="rapCokAlinan"></div>
+  </div>
+
+  <!-- En çok zamlandı ürünler -->
+  <div class="card">
+    <div class="sec-title">📈 En Çok Zamlandı (Fiyat Artışı)</div>
+    <div id="rapZam"></div>
+  </div>
+
+  <!-- Stok devir -->
+  <div class="card">
+    <div class="sec-title">🔄 Stok Devir (Giriş vs Çıkış)</div>
+    <div id="rapDevir"></div>
+  </div>
+
+  <!-- Mevcut stok değeri -->
+  <div class="card">
+    <div class="sec-title">💰 Mevcut Stok Değeri</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap" id="stokDegerKatFiltre"></div>
+    <div id="rapStokDeger"></div>
+  </div>
+
+  <!-- Tüketim analizi -->
+  <div class="card">
+    <div class="sec-title">🔻 En Çok Tüketilen (Çıkış)</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;overflow-x:auto;scrollbar-width:none" id="tuketimKatFiltre"></div>
+    <div id="rapTuketim"></div>
+  </div>
+</div>
+
+<!-- MODALLER -->
+
+<!-- Ürün Ekle Modal -->
+<div class="modal-bg" id="urunEkleModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('urunEkleModal')">×</button>
+    <h3 id="urunEkleBaslik">➕ Yeni Ürün</h3>
+    <input type="hidden" id="urunEditId">
+    <div class="lbl">Ürün Adı *</div>
+    <input type="text" id="urunAd" placeholder="Kapı kilidi, Barel...">
+    <div class="lbl">Kategori *</div>
+    <select id="urunKat"><option value="">— Seç —</option></select>
+    <div class="btn-grid2" style="gap:8px">
+      <div><div class="lbl">Mevcut Adet</div><input type="number" id="urunAdet" placeholder="0" style="margin:0" min="0"></div>
+      <div><div class="lbl">Min. Stok Uyarısı</div><input type="number" id="urunMin" placeholder="2" style="margin:0" min="0"></div>
+    </div>
+    <div style="height:10px"></div>
+    <div class="lbl">Birim Fiyat (₺)</div>
+    <input type="number" id="urunFiyat" placeholder="0">
+    <div class="btn-grid2">
+      <button class="btn btn-ghost" onclick="closeM('urunEkleModal')">İptal</button>
+      <button class="btn btn-primary" onclick="urunKaydet()">✅ Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ürün Detay Modal -->
+<div class="modal-bg" id="urunDetayModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('urunDetayModal')">×</button>
+    <div id="urunDetayIcerik"></div>
+  </div>
+</div>
+
+<!-- Kategori Düzenle Modal -->
+<div class="modal-bg" id="katDuzModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeM('katDuzModal')">×</button>
+    <h3>✏️ Kategori Düzenle</h3>
+    <input type="hidden" id="katDuzId">
+    <div class="lbl">Ad</div>
+    <input type="text" id="katDuzAd">
+    <div class="lbl">İkon</div>
+    <select id="katDuzIkon" style="margin-bottom:10px">
+      <option>🚪</option><option>🪟</option><option>🚿</option>
+      <option>🔧</option><option>🔩</option><option>📦</option><option>⚙️</option>
+      <option>🏠</option><option>🔑</option>
+    </select>
+    <div class="btn-grid2">
+      <button class="btn btn-ghost" onclick="closeM('katDuzModal')">İptal</button>
+      <button class="btn btn-primary" onclick="katGuncelle()">✅ Güncelle</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const sb=supabase.createClient(SURL,SKEY);
+
+// ── STATE ──
+let kategoriler=[], urunler=[], hareketler=[], toptancilar=[];
+let rapDon='bu_ay';
+let harFiltre='', girisMod='tek', topluSatirListesi=[];
+let acikKatId=null;
+
+const fmt=n=>'₺'+(parseFloat(n)||0).toLocaleString('tr-TR',{maximumFractionDigits:0});
+const bugun=new Date().toISOString().split('T')[0];
+
+function toast(msg,tip){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.style.background=tip==='err'?'rgba(127,29,29,.95)':'#1e293b';
+  el.classList.add('show');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2500);
+}
+function openM(id){document.getElementById(id).classList.add('open')}
+function closeM(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-bg').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)b.classList.remove('open')}));
+function gTab(id,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('page-'+id).classList.add('active');
+  if(id==='hareketler') renderHareketler();
+  if(id==='kategoriler') renderKatListesi();
+  if(id==='giris'){doldurUrunSelectler(); renderTopluSatirlar(); yukleToptancilar();}
+  if(id==='rapor') renderRapor();
+}
+
+// ── INIT ──
+// ════ RAPOR ════
+
+function setRapDon(don, btn){
+  rapDon=don;
+  ['rp_buay','rp_3ay','rp_6ay','rp_yil','rp_tum'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.className='btn btn-sm btn-ghost';
+  });
+  if(btn) btn.className='btn btn-sm btn-primary';
+
+  var simdi=new Date();
+  var bas='', bit=bugun;
+  if(don==='bu_ay'){
+    bas=simdi.getFullYear()+'-'+String(simdi.getMonth()+1).padStart(2,'0')+'-01';
+    bit=bugun;
+  } else if(don==='3_ay'){
+    var d=new Date(simdi); d.setMonth(d.getMonth()-3);
+    bas=d.toISOString().split('T')[0];
+  } else if(don==='6_ay'){
+    var d2=new Date(simdi); d2.setMonth(d2.getMonth()-6);
+    bas=d2.toISOString().split('T')[0];
+  } else if(don==='yil'){
+    bas=simdi.getFullYear()+'-01-01';
+  } else {
+    bas=''; bit='';
+  }
+  var basEl=document.getElementById('rapBas');
+  var bitEl=document.getElementById('rapBit');
+  if(basEl) basEl.value=bas;
+  if(bitEl) bitEl.value=bit;
+  renderRapor();
+}
+
+function filterHareketler(){
+  var bas=document.getElementById('rapBas')?.value||'';
+  var bit=document.getElementById('rapBit')?.value||'';
+  return hareketler.filter(function(h){
+    if(h.tur!=='giris') return false;
+    if(bas && h.tarih<bas) return false;
+    if(bit && h.tarih>bit) return false;
+    return true;
+  });
+}
+
+function renderRapor(){
+  var liste=filterHareketler();
+
+  // ── ÖZET ──
+  var topTutar=liste.reduce(function(s,h){return s+(h.fiyat||0)*(h.adet||0)},0);
+  var topAdet=liste.reduce(function(s,h){return s+(h.adet||0)},0);
+  var tekUrun=new Set(liste.map(function(h){return h.urun_id})).size;
+  var grid=document.getElementById('rapOzetGrid');
+  if(grid) grid.innerHTML=[
+    {lbl:'Toplam Harcama',val:fmt(topTutar),renk:'var(--red)'},
+    {lbl:'Toplam Adet',val:topAdet,renk:'var(--accent)'},
+    {lbl:'Farklı Ürün',val:tekUrun,renk:'var(--purple)'},
+    {lbl:'Hareket Sayısı',val:liste.length,renk:'var(--muted)'}
+  ].map(function(x){
+    return '<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center">'
+      +'<div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">'+x.lbl+'</div>'
+      +'<div style="font-size:18px;font-weight:900;color:'+x.renk+'">'+x.val+'</div>'
+      +'</div>';
+  }).join('');
+
+  // ── TOPTANCI BAZLI ──
+  var tMap={};
+  liste.forEach(function(h){
+    var tAd=h.toptanci_ad||'Belirtilmemiş';
+    if(!tMap[tAd]) tMap[tAd]={tutar:0,adet:0};
+    tMap[tAd].tutar+=(h.fiyat||0)*(h.adet||0);
+    tMap[tAd].adet+=(h.adet||0);
+  });
+  var tList=Object.entries(tMap).sort(function(a,b){return b[1].tutar-a[1].tutar});
+  var maxT=tList.length?tList[0][1].tutar:1;
+  var tEl=document.getElementById('rapToptanci');
+  if(tEl){
+    if(!tList.length){tEl.innerHTML='<div class="empty">Bu dönemde veri yok</div>';}
+    else{
+      tEl.innerHTML=tList.map(function(item){
+        var ad=item[0]; var d=item[1];
+        var pct=Math.round(d.tutar/maxT*100);
+        return '<div style="margin-bottom:10px">'
+          +'<div style="display:flex;justify-content:space-between;margin-bottom:4px">'
+          +'<span style="font-size:13px;font-weight:700">'+ad+'</span>'
+          +'<span style="font-size:13px;font-weight:900;color:var(--red)">'+fmt(d.tutar)+'</span>'
+          +'</div>'
+          +'<div style="background:var(--card2);border-radius:4px;height:8px;overflow:hidden">'
+          +'<div style="height:100%;background:var(--accent);border-radius:4px;width:'+pct+'%"></div>'
+          +'</div>'
+          +'<div style="font-size:10px;color:var(--muted);margin-top:2px">'+d.adet+' adet alındı</div>'
+          +'</div>';
+      }).join('');
+    }
+  }
+
+  // ── EN ÇOK ALINAN ÜRÜNLER ──
+  var uMap={};
+  liste.forEach(function(h){
+    if(!uMap[h.urun_id]) uMap[h.urun_id]={ad:h.urun_ad,adet:0,tutar:0};
+    uMap[h.urun_id].adet+=(h.adet||0);
+    uMap[h.urun_id].tutar+=(h.fiyat||0)*(h.adet||0);
+  });
+  var uList=Object.values(uMap).sort(function(a,b){return b.adet-a.adet}).slice(0,10);
+  var caEl=document.getElementById('rapCokAlinan');
+  if(caEl){
+    if(!uList.length){caEl.innerHTML='<div class="empty">Veri yok</div>';}
+    else{
+      caEl.innerHTML=uList.map(function(u,i){
+        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">'
+          +'<div style="display:flex;align-items:center;gap:8px">'
+          +'<span style="width:20px;height:20px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:var(--muted)">'+(i+1)+'</span>'
+          +'<span style="font-size:13px;font-weight:700">'+u.ad+'</span>'
+          +'</div>'
+          +'<div style="text-align:right">'
+          +'<div style="font-size:13px;font-weight:900;color:var(--accent)">'+u.adet+' adet</div>'
+          +'<div style="font-size:10px;color:var(--muted)">'+fmt(u.tutar)+'</div>'
+          +'</div></div>';
+      }).join('');
+    }
+  }
+
+  // ── EN ÇOK ZAMLANDI ──
+  // Her ürün için ilk ve son fiyatı karşılaştır
+  var fMap={};
+  var siraliH=[...liste].sort(function(a,b){return a.tarih.localeCompare(b.tarih)});
+  siraliH.forEach(function(h){
+    if(!h.fiyat) return;
+    if(!fMap[h.urun_id]) fMap[h.urun_id]={ad:h.urun_ad,ilk:h.fiyat,son:h.fiyat};
+    fMap[h.urun_id].son=h.fiyat;
+  });
+  var zamList=Object.values(fMap)
+    .filter(function(x){return x.son>x.ilk})
+    .map(function(x){return {...x,artis:x.son-x.ilk,pct:Math.round((x.son-x.ilk)/x.ilk*100)}})
+    .sort(function(a,b){return b.pct-a.pct})
+    .slice(0,8);
+  var zamEl=document.getElementById('rapZam');
+  if(zamEl){
+    if(!zamList.length){zamEl.innerHTML='<div class="empty">Bu dönemde fiyat artışı yok</div>';}
+    else{
+      zamEl.innerHTML=zamList.map(function(u){
+        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">'
+          +'<div>'
+          +'<div style="font-size:13px;font-weight:700">'+u.ad+'</div>'
+          +'<div style="font-size:10px;color:var(--muted)">'+fmt(u.ilk)+' → '+fmt(u.son)+'</div>'
+          +'</div>'
+          +'<div style="text-align:right">'
+          +'<div style="font-size:14px;font-weight:900;color:var(--red)">+%'+u.pct+'</div>'
+          +'<div style="font-size:10px;color:var(--muted)">+'+fmt(u.artis)+'</div>'
+          +'</div></div>';
+      }).join('');
+    }
+  }
+
+  // ── STOK DEVİR ──
+  var girHar=hareketler.filter(function(h){
+    var bas=document.getElementById('rapBas')?.value||'';
+    var bit=document.getElementById('rapBit')?.value||'';
+    if(bas && h.tarih<bas) return false;
+    if(bit && h.tarih>bit) return false;
+    return true;
+  });
+  var girTopAdet=girHar.filter(function(h){return h.tur==='giris'}).reduce(function(s,h){return s+(h.adet||0)},0);
+  var cikTopAdet=girHar.filter(function(h){return h.tur==='cikis'}).reduce(function(s,h){return s+(h.adet||0)},0);
+  var dEl=document.getElementById('rapDevir');
+  if(dEl){
+    dEl.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+      +'<div style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:12px;text-align:center">'
+      +'<div style="font-size:10px;color:var(--muted);margin-bottom:4px">⬆ GİREN</div>'
+      +'<div style="font-size:22px;font-weight:900;color:var(--green)">'+girTopAdet+'</div>'
+      +'<div style="font-size:10px;color:var(--muted)">adet</div>'
+      +'</div>'
+      +'<div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:10px;padding:12px;text-align:center">'
+      +'<div style="font-size:10px;color:var(--muted);margin-bottom:4px">⬇ ÇIKAN</div>'
+      +'<div style="font-size:22px;font-weight:900;color:var(--red)">'+cikTopAdet+'</div>'
+      +'<div style="font-size:10px;color:var(--muted)">adet</div>'
+      +'</div>'
+      +'</div>';
+  }
+
+  // Stok değeri ve tüketim
+  renderStokDeger(null);
+  renderTuketim(null);
+}
+
+// ── MEVCUT STOK DEĞERİ ──
+var seciliStokKat=null, seciliTuketimKat=null;
+
+function renderStokDeger(katId){
+  seciliStokKat=katId;
+
+  // Kategori filtre butonları
+  var filtreEl=document.getElementById('stokDegerKatFiltre');
+  if(filtreEl){
+    var btns='<button class="btn btn-sm '+(seciliStokKat===null?'btn-primary':'btn-ghost')+'" onclick="renderStokDeger(null)">Tümü</button>';
+    kategoriler.forEach(function(k){
+      btns+='<button class="btn btn-sm '+(seciliStokKat===k.id?'btn-primary':'btn-ghost')+'" onclick="renderStokDeger(\''+k.id+'\')">'
+        +k.ikon+' '+k.ad+'</button>';
+    });
+    filtreEl.innerHTML=btns;
+  }
+
+  // Hesapla
+  var el=document.getElementById('rapStokDeger');
+  if(!el) return;
+
+  // Kategori bazlı değer
+  var katMap={};
+  urunler.forEach(function(u){
+    var kat=kategoriler.find(function(k){return k.id===u.kat_id});
+    var katAd=kat?(kat.ikon+' '+kat.ad):'Kategorisiz';
+    var katId2=u.kat_id||'_';
+    if(katId && katId2!==katId) return;
+    if(!katMap[katAd]) katMap[katAd]={deger:0,adet:0,urunSayisi:0};
+    katMap[katAd].deger+=(u.adet||0)*(u.son_fiyat||0);
+    katMap[katAd].adet+=(u.adet||0);
+    katMap[katAd].urunSayisi++;
+  });
+
+  var katList=Object.entries(katMap).sort(function(a,b){return b[1].deger-a[1].deger});
+  var toplamDeger=katList.reduce(function(s,x){return s+x[1].deger},0);
+  var maxD=katList.length?katList[0][1].deger:1;
+
+  if(!katList.length){el.innerHTML='<div class="empty">Stok bulunamadı</div>';return;}
+
+  var html='<div style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">'
+    +'<span style="font-size:13px;color:var(--muted)">Toplam Stok Değeri</span>'
+    +'<span style="font-size:20px;font-weight:900;color:var(--orange)">'+fmt(toplamDeger)+'</span>'
+    +'</div>';
+
+  // Eğer tek kategori seçiliyse ürün bazlı göster
+  if(katId){
+    var katUrunler=urunler.filter(function(u){return u.kat_id===katId});
+    katUrunler.sort(function(a,b){return ((b.adet||0)*(b.son_fiyat||0))-((a.adet||0)*(a.son_fiyat||0))});
+    html+=katUrunler.map(function(u){
+      var deger=(u.adet||0)*(u.son_fiyat||0);
+      var pct=toplamDeger>0?Math.round(deger/toplamDeger*100):0;
+      return '<div style="margin-bottom:10px">'
+        +'<div style="display:flex;justify-content:space-between;margin-bottom:3px">'
+        +'<span style="font-size:13px;font-weight:600">'+u.ad+'</span>'
+        +'<span style="font-size:13px;font-weight:900;color:var(--orange)">'+fmt(deger)+'</span>'
+        +'</div>'
+        +'<div style="background:var(--card2);border-radius:4px;height:6px;overflow:hidden">'
+        +'<div style="height:100%;background:var(--orange);border-radius:4px;width:'+pct+'%"></div>'
+        +'</div>'
+        +'<div style="font-size:10px;color:var(--muted);margin-top:2px">'+(u.adet||0)+' adet × '+fmt(u.son_fiyat||0)+'</div>'
+        +'</div>';
+    }).join('');
+  } else {
+    html+=katList.map(function(item){
+      var ad=item[0]; var d=item[1];
+      var pct=Math.round(d.deger/maxD*100);
+      return '<div style="margin-bottom:10px">'
+        +'<div style="display:flex;justify-content:space-between;margin-bottom:3px">'
+        +'<span style="font-size:13px;font-weight:700">'+ad+'</span>'
+        +'<span style="font-size:13px;font-weight:900;color:var(--orange)">'+fmt(d.deger)+'</span>'
+        +'</div>'
+        +'<div style="background:var(--card2);border-radius:4px;height:8px;overflow:hidden">'
+        +'<div style="height:100%;background:linear-gradient(90deg,var(--orange),var(--accent));border-radius:4px;width:'+pct+'%"></div>'
+        +'</div>'
+        +'<div style="font-size:10px;color:var(--muted);margin-top:2px">'+d.urunSayisi+' ürün · '+d.adet+' adet</div>'
+        +'</div>';
+    }).join('');
+  }
+
+  el.innerHTML=html;
+}
+
+// ── EN ÇOK TÜKETİLEN ──
+function renderTuketim(katId){
+  seciliTuketimKat=katId;
+
+  // Kategori filtre butonları
+  var filtreEl=document.getElementById('tuketimKatFiltre');
+  if(filtreEl){
+    var btns='<button class="btn btn-sm '+(seciliTuketimKat===null?'btn-primary':'btn-ghost')+'" onclick="renderTuketim(null)">Tümü</button>';
+    kategoriler.forEach(function(k){
+      btns+='<button class="btn btn-sm '+(seciliTuketimKat===k.id?'btn-primary':'btn-ghost')+'" onclick="renderTuketim(\''+k.id+'\')">'
+        +k.ikon+' '+k.ad+'</button>';
+    });
+    filtreEl.innerHTML=btns;
+  }
+
+  var el=document.getElementById('rapTuketim');
+  if(!el) return;
+
+  // Dönem filtresi uygula
+  var bas=document.getElementById('rapBas')?.value||'';
+  var bit=document.getElementById('rapBit')?.value||'';
+  var cikisHar=hareketler.filter(function(h){
+    if(h.tur!=='cikis') return false;
+    if(bas && h.tarih<bas) return false;
+    if(bit && h.tarih>bit) return false;
+    return true;
+  });
+
+  // Kategori filtrelemesi için urun_id → kat_id map
+  var urunKatMap={};
+  urunler.forEach(function(u){urunKatMap[u.id]=u.kat_id;});
+
+  if(katId){
+    cikisHar=cikisHar.filter(function(h){return urunKatMap[h.urun_id]===katId;});
+  }
+
+  // Ürün bazlı grupla
+  var tMap={};
+  cikisHar.forEach(function(h){
+    if(!tMap[h.urun_id]) tMap[h.urun_id]={ad:h.urun_ad,adet:0};
+    tMap[h.urun_id].adet+=(h.adet||0);
+  });
+
+  var tList=Object.values(tMap).sort(function(a,b){return b.adet-a.adet}).slice(0,10);
+  var maxA=tList.length?tList[0].adet:1;
+
+  if(!tList.length){el.innerHTML='<div class="empty">Bu dönemde çıkış hareketi yok</div>';return;}
+
+  el.innerHTML=tList.map(function(u,i){
+    var pct=Math.round(u.adet/maxA*100);
+    return '<div style="margin-bottom:10px">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">'
+      +'<div style="display:flex;align-items:center;gap:8px">'
+      +'<span style="width:18px;height:18px;border-radius:50%;background:'+(i<3?'rgba(245,158,11,.2)':'var(--card2)')+';display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:'+(i<3?'var(--orange)':'var(--muted)')+';">'+(i+1)+'</span>'
+      +'<span style="font-size:13px;font-weight:700">'+u.ad+'</span>'
+      +'</div>'
+      +'<span style="font-size:13px;font-weight:900;color:var(--red)">'+u.adet+' adet</span>'
+      +'</div>'
+      +'<div style="background:var(--card2);border-radius:4px;height:6px;overflow:hidden">'
+      +'<div style="height:100%;background:var(--red);border-radius:4px;width:'+pct+'%"></div>'
+      +'</div>'
+      +'</div>';
+  }).join('');
+}
+
+
+async function init(){
+  await Promise.all([yukleKategoriler(), yukleUrunler(), yukleHareketler(), yukleToptancilar()]);
+  renderStok();
+  doldurUrunSelectler();
+  renderTopluSatirlar();
+  checkUyari();
+  setRapDon('bu_ay', document.getElementById('rp_buay'));
+}
+
+async function yukleKategoriler(){
+  const {data}=await sb.from('bt_ayarlar').select('value').eq('key','stok_kategoriler').single();
+  kategoriler=data?.value||[
+    {id:'kapi',ad:'Kapı',ikon:'🚪',sira:0},
+    {id:'pencere',ad:'Pencere',ikon:'🪟',sira:1},
+    {id:'genel',ad:'Genel',ikon:'🔧',sira:2}
+  ];
+  kategoriler.sort((a,b)=>a.sira-b.sira);
+}
+async function yukleUrunler(){
+  const {data}=await sb.from('bt_ayarlar').select('value').eq('key','stok_urunler').single();
+  urunler=data?.value||[];
+}
+async function yukleHareketler(){
+  const {data}=await sb.from('bt_ayarlar').select('value').eq('key','stok_hareketler').single();
+  hareketler=data?.value||[];
+}
+async function yukleToptancilar(){
+  const {data}=await sb.from('bt_cariler').select('id,ad,borc').order('ad');
+  toptancilar=data||[];
+  // Toptancı select'leri doldur
+  const opts='<option value="">— Seç (opsiyonel) —</option>'
+    +toptancilar.map(t=>'<option value="'+t.id+'">'+t.ad+'</option>').join('');
+  ['girisToptanci','topluToptanci'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) el.innerHTML=opts;
+  });
+}
+
+async function kaydetKategoriler(){
+  await sb.from('bt_ayarlar').upsert({key:'stok_kategoriler',value:kategoriler});
+}
+async function kaydetUrunler(){
+  await sb.from('bt_ayarlar').upsert({key:'stok_urunler',value:urunler});
+}
+async function kaydetHareketler(){
+  await sb.from('bt_ayarlar').upsert({key:'stok_hareketler',value:hareketler});
+}
+
+// ── STOK RENDER ──
+function renderStok(){
+  const ara=(document.getElementById('stokAra').value||'').toLowerCase().trim();
+  const el=document.getElementById('stokListesi');
+  let html='';
+
+  kategoriler.forEach(kat=>{
+    const katUrunler=urunler.filter(u=>u.kat_id===kat.id&&(!ara||(u.ad||'').toLowerCase().includes(ara)));
+    if(!katUrunler.length&&ara) return;
+
+    const kritikSayi=katUrunler.filter(u=>u.adet<=(u.min_stok||0)).length;
+    const toplam=katUrunler.reduce((s,u)=>s+(u.adet||0),0);
+    const isOpen=acikKatId===kat.id||!!ara;
+
+    html+=`<div class="kat-kart">
+      <div class="kat-header" onclick="toggleKat('${kat.id}')">
+        <div class="kat-icon">${kat.ikon||'📦'}</div>
+        <div class="kat-bilgi">
+          <div class="kat-ad">${kat.ad}${kritikSayi?` <span style="color:var(--red);font-size:11px">⚠️ ${kritikSayi} kritik</span>`:''}</div>
+          <div class="kat-ozet">${katUrunler.length} ürün · ${toplam} adet toplam</div>
+        </div>
+        <div class="kat-actions">
+          <button class="kat-toggle ${isOpen?'open':''}" id="togBtn_${kat.id}">▼</button>
+        </div>
+      </div>
+      <div class="urun-liste ${isOpen?'open':''}" id="ul_${kat.id}">`;
+
+    if(!katUrunler.length){
+      html+=`<div class="empty" style="padding:14px">Bu kategoride ürün yok</div>`;
+    } else {
+      katUrunler.sort((a,b)=>(a.sira||0)-(b.sira||0)).forEach((u,idx)=>{
+        const min=u.min_stok||0;
+        const adet=u.adet||0;
+        const durum=adet<=0?'kritik':adet<=min?'uyari':'ok';
+        html+=`<div class="urun-satir ${durum}" onclick="urunDetay('${u.id}')">
+          <div style="display:flex;gap:6px;flex-shrink:0">
+            <button class="urun-sira-btn" onclick="event.stopPropagation();urunSiraUp('${u.id}')" ${idx===0?'style="opacity:.3"':''}>↑</button>
+            <button class="urun-sira-btn" onclick="event.stopPropagation();urunSiraDown('${u.id}')" ${idx===katUrunler.length-1?'style="opacity:.3"':''}>↓</button>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div class="urun-ad">${u.ad}</div>
+            <div class="urun-fiyat">${u.son_fiyat>0?fmt(u.son_fiyat)+'/adet':''}</div>
+          </div>
+          <div>
+            <div class="urun-adet ${durum}">${adet}</div>
+            <div style="font-size:9px;color:var(--muted);text-align:right">adet</div>
+          </div>
+        </div>`;
+      });
+    }
+    html+=`</div></div>`;
+  });
+
+  if(!html) html='<div class="empty">Henüz kategori yok. Kategoriler sekmesinden ekleyin.</div>';
+  el.innerHTML=html;
+  checkUyari();
+}
+
+function toggleKat(id){
+  acikKatId=acikKatId===id?null:id;
+  renderStok();
+}
+
+function checkUyari(){
+  const kritikler=urunler.filter(u=>(u.adet||0)<=(u.min_stok||0)&&(u.min_stok||0)>0);
+  const banner=document.getElementById('uyariBanner');
+  const text=document.getElementById('uyariText');
+  if(kritikler.length){
+    banner.classList.remove('gizli');
+    text.textContent=`⚠️ ${kritikler.length} ürün kritik seviyede: ${kritikler.slice(0,3).map(u=>u.ad).join(', ')}${kritikler.length>3?'...':''}`;
+  } else {
+    banner.classList.add('gizli');
+  }
+}
+
+// ── ÜRÜN DETAY ──
+function urunDetay(id){
+  const u=urunler.find(x=>x.id===id);if(!u)return;
+  const kat=kategoriler.find(k=>k.id===u.kat_id);
+  const min=u.min_stok||0;
+  const adet=u.adet||0;
+  const durum=adet<=0?'var(--red)':adet<=min?'var(--orange)':'var(--green)';
+
+  // Fiyat geçmişi
+  const gecmis=hareketler.filter(h=>h.urun_id===id&&h.tur==='giris'&&h.fiyat>0)
+    .slice(-5).reverse();
+
+  let fiyatHtml='<div class="empty" style="padding:10px">Fiyat geçmişi yok</div>';
+  if(gecmis.length){
+    fiyatHtml=gecmis.map(h=>`<div class="fiyat-satir">
+      <span style="color:var(--muted)">${h.tarih}</span>
+      <span style="font-weight:700">${fmt(h.fiyat)}</span>
+    </div>`).join('');
+  }
+
+  document.getElementById('urunDetayIcerik').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+      <div>
+        <div style="font-size:11px;color:var(--muted)">${kat?.ikon||'📦'} ${kat?.ad||'—'}</div>
+        <div style="font-size:20px;font-weight:900;margin-top:2px">${u.ad}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:28px;font-weight:900;color:${durum}">${adet}</div>
+        <div style="font-size:10px;color:var(--muted)">adet</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+      <div style="background:var(--card2);border-radius:10px;padding:10px;text-align:center">
+        <div style="font-size:9px;color:var(--muted);text-transform:uppercase">Son Fiyat</div>
+        <div style="font-size:15px;font-weight:900;color:var(--accent)">${u.son_fiyat>0?fmt(u.son_fiyat):'—'}</div>
+      </div>
+      <div style="background:var(--card2);border-radius:10px;padding:10px;text-align:center">
+        <div style="font-size:9px;color:var(--muted);text-transform:uppercase">Min. Stok</div>
+        <div style="font-size:15px;font-weight:900;color:var(--orange)">${min||'—'}</div>
+      </div>
+      <div style="background:var(--card2);border-radius:10px;padding:10px;text-align:center">
+        <div style="font-size:9px;color:var(--muted);text-transform:uppercase">Stok Durum</div>
+        <div style="font-size:12px;font-weight:900;color:${durum}">${adet<=0?'Tükendi':adet<=min?'Kritik':'İyi'}</div>
+      </div>
+    </div>
+    <div class="sec-title">📋 Fiyat Geçmişi (Son 5)</div>
+    ${fiyatHtml}
+    <div style="margin-top:14px;display:flex;gap:8px">
+      <button class="btn btn-primary btn-sm" style="flex:1" onclick="closeM('urunDetayModal');urunDuzAc('${u.id}')">✏️ Düzenle</button>
+      <button class="btn btn-red btn-sm" onclick="urunSil('${u.id}')">🗑 Sil</button>
+    </div>`;
+  openM('urunDetayModal');
+}
+
+// ── ÜRÜN EKLE/DÜZENLE ──
+function urunDuzAc(id){
+  const u=urunler.find(x=>x.id===id);if(!u)return;
+  document.getElementById('urunEkleBaslik').textContent='✏️ Ürün Düzenle';
+  document.getElementById('urunEditId').value=id;
+  document.getElementById('urunAd').value=u.ad||'';
+  document.getElementById('urunKat').value=u.kat_id||'';
+  document.getElementById('urunAdet').value=u.adet||0;
+  document.getElementById('urunMin').value=u.min_stok||0;
+  document.getElementById('urunFiyat').value=u.son_fiyat||0;
+  openM('urunEkleModal');
+}
+
+async function urunKaydet(){
+  const ad=document.getElementById('urunAd').value.trim();
+  if(!ad){toast('Ürün adı girin!','err');return}
+  const katId=document.getElementById('urunKat').value;
+  if(!katId){toast('Kategori seçin!','err');return}
+  const adet=parseInt(document.getElementById('urunAdet').value)||0;
+  const min=parseInt(document.getElementById('urunMin').value)||0;
+  const fiyat=parseFloat(document.getElementById('urunFiyat').value)||0;
+  const editId=document.getElementById('urunEditId').value;
+
+  if(editId){
+    const idx=urunler.findIndex(x=>x.id===editId);
+    if(idx>=0){urunler[idx]={...urunler[idx],ad,kat_id:katId,adet,min_stok:min,son_fiyat:fiyat};}
+  } else {
+    urunler.push({id:'u_'+Date.now(),ad,kat_id:katId,adet,min_stok:min,son_fiyat:fiyat,sira:urunler.length});
+  }
+
+  await kaydetUrunler();
+  closeM('urunEkleModal');
+  document.getElementById('urunEditId').value='';
+  document.getElementById('urunEkleBaslik').textContent='➕ Yeni Ürün';
+  ['urunAd','urunAdet','urunMin','urunFiyat'].forEach(id=>document.getElementById(id).value='');
+  toast('✅ Kaydedildi');
+  renderStok();
+  doldurUrunSelectler();
+}
+
+async function urunSil(id){
+  if(!confirm('Ürünü sil?'))return;
+  urunler=urunler.filter(x=>x.id!==id);
+  await kaydetUrunler();
+  closeM('urunDetayModal');
+  toast('🗑 Silindi');
+  renderStok();
+  doldurUrunSelectler();
+}
+
+async function urunSiraUp(id){
+  const kat_id=urunler.find(x=>x.id===id)?.kat_id;
+  const liste=urunler.filter(x=>x.kat_id===kat_id).sort((a,b)=>(a.sira||0)-(b.sira||0));
+  const idx=liste.findIndex(x=>x.id===id);
+  if(idx<=0)return;
+  const tmp=liste[idx].sira; liste[idx].sira=liste[idx-1].sira; liste[idx-1].sira=tmp;
+  await kaydetUrunler(); renderStok();
+}
+async function urunSiraDown(id){
+  const kat_id=urunler.find(x=>x.id===id)?.kat_id;
+  const liste=urunler.filter(x=>x.kat_id===kat_id).sort((a,b)=>(a.sira||0)-(b.sira||0));
+  const idx=liste.findIndex(x=>x.id===id);
+  if(idx>=liste.length-1)return;
+  const tmp=liste[idx].sira; liste[idx].sira=liste[idx+1].sira; liste[idx+1].sira=tmp;
+  await kaydetUrunler(); renderStok();
+}
+
+// ── GİRİŞ MODU ──
+function setGirisMod(mod){
+  girisMod=mod;
+  document.getElementById('tekBtn').style.background=mod==='tek'?'var(--accent)':'var(--card2)';
+  document.getElementById('tekBtn').style.color=mod==='tek'?'#fff':'var(--muted)';
+  document.getElementById('topluBtn').style.background=mod==='toplu'?'var(--accent)':'var(--card2)';
+  document.getElementById('topluBtn').style.color=mod==='toplu'?'#fff':'var(--muted)';
+  document.getElementById('tekGirisWrap').classList.toggle('hidden',mod==='toplu');
+  document.getElementById('topluGirisWrap').classList.toggle('hidden',mod==='tek');
+}
+
+function doldurUrunSelectler(){
+  const opts='<option value="">— Ürün Seç —</option>'+
+    kategoriler.map(kat=>{
+      const katUrunler=urunler.filter(u=>u.kat_id===kat.id);
+      if(!katUrunler.length)return'';
+      return `<optgroup label="${kat.ikon} ${kat.ad}">`
+        +katUrunler.sort((a,b)=>(a.sira||0)-(b.sira||0)).map(u=>`<option value="${u.id}">${u.ad} (${u.adet||0} adet)</option>`).join('')
+        +'</optgroup>';
+    }).join('');
+  ['girisUrun','cikisUrun'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.innerHTML=opts;
+  });
+  // Ürün ekleme modalındaki kategori select
+  const katEl=document.getElementById('urunKat');
+  if(katEl) katEl.innerHTML='<option value="">— Seç —</option>'+
+    kategoriler.map(k=>`<option value="${k.id}">${k.ikon} ${k.ad}</option>`).join('');
+  renderTopluSatirlar();
+}
+
+function girisUrunSecildi(){
+  const id=document.getElementById('girisUrun').value;
+  const u=urunler.find(x=>x.id===id);
+  const el=document.getElementById('girisUrunBilgi');
+  if(u){
+    el.textContent=`Mevcut: ${u.adet||0} adet · Son fiyat: ${u.son_fiyat>0?fmt(u.son_fiyat):'girilmemiş'}`;
+    el.style.display='block';
+    if(u.son_fiyat>0) document.getElementById('girisFiyat').value=u.son_fiyat;
+  } else {
+    el.style.display='none';
+  }
+}
+
+async function tekGirisKaydet(){
+  const urunId=document.getElementById('girisUrun').value;
+  if(!urunId){toast('Ürün seçin!','err');return}
+  const adet=parseInt(document.getElementById('girisAdet').value)||0;
+  if(adet<=0){toast('Adet girin!','err');return}
+  const fiyat=parseFloat(document.getElementById('girisFiyat').value)||0;
+  if(fiyat<=0){toast('Fiyat girin!','err');return}
+  const not=document.getElementById('girisNot').value.trim();
+
+  const u=urunler.find(x=>x.id===urunId);if(!u)return;
+  u.adet=(u.adet||0)+adet;
+  u.son_fiyat=fiyat;
+
+  const toptId=parseInt(document.getElementById('girisToptanci').value)||null;
+  const topt=toptancilar.find(t=>t.id===toptId);
+  hareketler.unshift({id:'h_'+Date.now(),tur:'giris',urun_id:urunId,urun_ad:u.ad,adet,fiyat,not,tarih:bugun,toptanci_id:toptId,toptanci_ad:topt?.ad||''});
+
+  await Promise.all([kaydetUrunler(),kaydetHareketler()]);
+  toast('✅ '+adet+' adet '+u.ad+' eklendi');
+  document.getElementById('girisAdet').value='';
+  document.getElementById('girisNot').value='';
+  renderStok();doldurUrunSelectler();
+}
+
+// ── TOPLU GİRİŞ ──
+function renderTopluSatirlar(){
+  if(!topluSatirListesi.length) topluSatirListesi=[{id:Date.now()}];
+  const el=document.getElementById('topluSatirlar');
+  if(!el) return;
+  const urunOpts=urunler.sort((a,b)=>(a.sira||0)-(b.sira||0)).map(u=>`<option value="${u.id}">${u.ad}</option>`).join('');
+  el.innerHTML=topluSatirListesi.map((s,i)=>`
+    <div class="toplu-satir">
+      <div class="toplu-satir-header">
+        <span style="font-size:12px;color:var(--muted);font-weight:700">${i+1}. ÜRÜN</span>
+        ${topluSatirListesi.length>1?`<button class="btn btn-red btn-sm" onclick="topluSatirSil('${s.id}')">×</button>`:''}
+      </div>
+      <select id="ts_urun_${s.id}" style="margin-bottom:6px"><option value="">— Seç —</option>${urunOpts}</select>
+      <div style="display:flex;gap:8px">
+        <input type="number" id="ts_adet_${s.id}" placeholder="Adet" min="1" style="flex:1;margin:0">
+        <input type="number" id="ts_fiyat_${s.id}" placeholder="₺/adet" min="0" style="flex:1;margin:0">
+      </div>
+    </div>`).join('');
+}
+
+function topluSatirEkle(){
+  topluSatirListesi.push({id:Date.now()});
+  renderTopluSatirlar();
+}
+function topluSatirSil(id){
+  topluSatirListesi=topluSatirListesi.filter(s=>s.id!=id);
+  renderTopluSatirlar();
+}
+
+async function topluGirisKaydet(){
+  const not=document.getElementById('topluNot').value.trim();
+  let count=0;
+  const gunceller=[];
+
+  topluSatirListesi.forEach(s=>{
+    const urunId=document.getElementById('ts_urun_'+s.id)?.value;
+    const adet=parseInt(document.getElementById('ts_adet_'+s.id)?.value)||0;
+    const fiyat=parseFloat(document.getElementById('ts_fiyat_'+s.id)?.value)||0;
+    if(!urunId||adet<=0) return;
+    const u=urunler.find(x=>x.id===urunId);if(!u)return;
+    u.adet=(u.adet||0)+adet;
+    if(fiyat>0) u.son_fiyat=fiyat;
+    const tId=parseInt(document.getElementById('topluToptanci').value)||null;
+    const tAd=toptancilar.find(t=>t.id===tId)?.ad||'';
+    hareketler.unshift({id:'h_'+Date.now()+count,tur:'giris',urun_id:urunId,urun_ad:u.ad,adet,fiyat,not,tarih:bugun,toptanci_id:tId,toptanci_ad:tAd});
+    count++;
+  });
+
+  if(!count){toast('En az 1 ürün doldurun!','err');return}
+  await Promise.all([kaydetUrunler(),kaydetHareketler()]);
+  toast('✅ '+count+' ürün için stok girişi yapıldı');
+  topluSatirListesi=[{id:Date.now()}];
+  document.getElementById('topluNot').value='';
+  renderTopluSatirlar();
+  renderStok();doldurUrunSelectler();
+}
+
+// ── ÇIKIŞ ──
+async function cikisKaydet(){
+  const urunId=document.getElementById('cikisUrun').value;
+  if(!urunId){toast('Ürün seçin!','err');return}
+  const adet=parseInt(document.getElementById('cikisAdet').value)||0;
+  if(adet<=0){toast('Adet girin!','err');return}
+  const not=document.getElementById('cikisNot').value.trim();
+
+  const u=urunler.find(x=>x.id===urunId);if(!u)return;
+  if((u.adet||0)<adet){toast('Stok yetersiz! Mevcut: '+(u.adet||0),'err');return}
+  u.adet=(u.adet||0)-adet;
+  hareketler.unshift({id:'h_'+Date.now(),tur:'cikis',urun_id:urunId,urun_ad:u.ad,adet,not,tarih:bugun});
+
+  await Promise.all([kaydetUrunler(),kaydetHareketler()]);
+  toast('✅ '+adet+' adet '+u.ad+' düşüldü');
+  document.getElementById('cikisAdet').value='';
+  document.getElementById('cikisNot').value='';
+  renderStok();doldurUrunSelectler();
+}
+
+// ── HAREKETLER ──
+function setHarF(f,btn){
+  harFiltre=f;
+  ['hfTumu','hfGiris','hfCikis'].forEach(id=>document.getElementById(id).className='btn btn-sm btn-ghost');
+  btn.className='btn btn-sm btn-primary';
+  renderHareketler();
+}
+function renderHareketler(){
+  const el=document.getElementById('hareketListe');
+  let liste=harFiltre?hareketler.filter(h=>h.tur===harFiltre):hareketler;
+  if(!liste.length){el.innerHTML='<div class="empty">Hareket yok</div>';return}
+  el.innerHTML=liste.slice(0,100).map(h=>`
+    <div class="hareket-item">
+      <div class="hareket-sol">
+        <div class="hareket-ad">${h.urun_ad||'—'}</div>
+        <div class="hareket-meta">${h.tarih||''}${h.fiyat>0?' · '+fmt(h.fiyat)+'/adet':''}${h.not?' · '+h.not:''}</div>
+      </div>
+      <div class="hareket-sag">
+        <div class="hareket-adet ${h.tur}">${h.tur==='giris'?'+':'-'}${h.adet}</div>
+        <div style="font-size:10px;color:var(--muted)">${h.tur==='giris'?'giriş':'çıkış'}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ── KATEGORİLER ──
+async function kategoriEkle(){
+  const ad=document.getElementById('yeniKatAd').value.trim();
+  if(!ad){toast('Kategori adı girin!','err');return}
+  const ikon=document.getElementById('yeniKatIkon').value;
+  kategoriler.push({id:'k_'+Date.now(),ad,ikon,sira:kategoriler.length});
+  await kaydetKategoriler();
+  document.getElementById('yeniKatAd').value='';
+  toast('✅ Kategori eklendi');
+  renderKatListesi();
+  doldurUrunSelectler();
+}
+
+function renderKatListesi(){
+  const el=document.getElementById('katListesi');
+  if(!kategoriler.length){el.innerHTML='<div class="empty">Kategori yok</div>';return}
+  el.innerHTML=kategoriler.map((k,i)=>`
+    <div class="card" style="padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:8px">
+      <div style="font-size:20px">${k.ikon}</div>
+      <div style="flex:1;font-size:14px;font-weight:700">${k.ad}</div>
+      <div style="display:flex;gap:6px">
+        <button class="kat-sira-btn" onclick="katSiraUp('${k.id}')" ${i===0?'style="opacity:.3"':''}>↑</button>
+        <button class="kat-sira-btn" onclick="katSiraDown('${k.id}')" ${i===kategoriler.length-1?'style="opacity:.3"':''}>↓</button>
+        <button class="btn btn-ghost btn-sm" onclick="katDuzAc('${k.id}')">✏️</button>
+        <button class="btn btn-red btn-sm" onclick="katSil('${k.id}')">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+async function katSiraUp(id){
+  const idx=kategoriler.findIndex(k=>k.id===id);
+  if(idx<=0)return;
+  [kategoriler[idx-1],kategoriler[idx]]=[kategoriler[idx],kategoriler[idx-1]];
+  kategoriler.forEach((k,i)=>k.sira=i);
+  await kaydetKategoriler();
+  renderKatListesi();renderStok();
+}
+async function katSiraDown(id){
+  const idx=kategoriler.findIndex(k=>k.id===id);
+  if(idx>=kategoriler.length-1)return;
+  [kategoriler[idx],kategoriler[idx+1]]=[kategoriler[idx+1],kategoriler[idx]];
+  kategoriler.forEach((k,i)=>k.sira=i);
+  await kaydetKategoriler();
+  renderKatListesi();renderStok();
+}
+
+function katDuzAc(id){
+  const k=kategoriler.find(x=>x.id===id);if(!k)return;
+  document.getElementById('katDuzId').value=id;
+  document.getElementById('katDuzAd').value=k.ad;
+  document.getElementById('katDuzIkon').value=k.ikon;
+  openM('katDuzModal');
+}
+async function katGuncelle(){
+  const id=document.getElementById('katDuzId').value;
+  const k=kategoriler.find(x=>x.id===id);if(!k)return;
+  k.ad=document.getElementById('katDuzAd').value.trim()||k.ad;
+  k.ikon=document.getElementById('katDuzIkon').value;
+  await kaydetKategoriler();
+  closeM('katDuzModal');
+  toast('✅ Kategori güncellendi');
+  renderKatListesi();renderStok();doldurUrunSelectler();
+}
+async function katSil(id){
+  const urunVar=urunler.some(u=>u.kat_id===id);
+  if(urunVar){toast('Bu kategoride ürün var, önce ürünleri taşıyın!','err');return}
+  if(!confirm('Kategoriyi sil?'))return;
+  kategoriler=kategoriler.filter(k=>k.id!==id);
+  await kaydetKategoriler();
+  toast('🗑 Silindi');
+  renderKatListesi();renderStok();
+}
+
+init();
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>

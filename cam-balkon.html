@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Biga Tamir — Teklif</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;--panel:#161b22;--card:#1c2128;--border:#30363d;
+  --accent:#58a6ff;--green:#3fb950;--orange:#d29922;--red:#f85149;
+  --glass:#388bfd20;--text:#e6edf3;--muted:#8b949e;
+  --font:'Barlow',sans-serif;--fontc:'Barlow Condensed',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh}
+
+.header{background:linear-gradient(180deg,#161b22,#0d1117);border-bottom:1px solid var(--border);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-family:var(--fontc);font-size:20px;font-weight:900;letter-spacing:1px;color:var(--accent)}
+.logo span{color:var(--text)}
+.badge{background:rgba(88,166,255,.15);border:1px solid rgba(88,166,255,.3);color:var(--accent);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px}
+
+.wrap{display:flex;flex-direction:column}
+.form-panel{padding:14px;background:var(--panel);max-width:800px;margin:0 auto;width:100%}
+.cizim-panel{width:100%}
+
+/* MİNYATÜR ÖNİZLEMELER */
+.mini-wrap{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mini-kart{flex:1;min-width:80px;max-width:140px;background:var(--card);border:2px solid var(--border);border-radius:8px;overflow:hidden;cursor:pointer;transition:border-color .15s}
+.mini-kart.on{border-color:var(--accent)}
+.mini-kart svg{width:100%;display:block;height:52px}
+.mini-kart-label{font-size:9px;font-weight:700;text-align:center;padding:3px;color:var(--muted);font-family:var(--fontc);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-kart.on .mini-kart-label{color:var(--accent)}
+
+/* PARÇA FORM */
+.parca-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.parca-tip-sec{display:flex;gap:6px}
+
+/* ÇİZİM */
+.cizim-kart{border-radius:12px;overflow:hidden;margin-bottom:10px;position:relative}
+.cizim-baslik{padding:8px 12px;font-family:var(--fontc);font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+
+/* FORM */
+.sec{margin-bottom:13px}
+.sec-title{font-family:var(--fontc);font-size:11px;font-weight:900;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.sec-title::before{content:'';display:inline-block;width:3px;height:12px;background:var(--accent);border-radius:2px}
+.lbl{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
+input,select,textarea{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:7px;padding:8px 10px;color:var(--text);font-size:13px;font-family:var(--font);outline:none;margin-bottom:7px;-webkit-appearance:none;transition:border-color .2s}
+input:focus,select:focus{border-color:var(--accent)}
+select option{background:#1c2128}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+
+.opt-grid{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.opt{padding:5px 9px;border-radius:6px;border:1.5px solid var(--border);background:var(--card);color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all .15s;white-space:nowrap}
+.opt.on{border-color:var(--accent);color:var(--accent);background:var(--glass)}
+.opt:active{transform:scale(.96)}
+
+.divider{height:1px;background:var(--border);margin:11px 0}
+.fiyat-kutu{background:linear-gradient(135deg,rgba(88,166,255,.1),rgba(88,166,255,.04));border:1px solid rgba(88,166,255,.25);border-radius:10px;padding:11px;margin-bottom:9px}
+.fiyat-toplam{font-family:var(--fontc);font-size:24px;font-weight:900;color:var(--accent)}
+.fiyat-detay{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+.btn-full{width:100%;padding:10px;border:none;border-radius:9px;color:#fff;font-size:13px;font-weight:800;font-family:var(--font);cursor:pointer;margin-bottom:6px}
+.btn-blue{background:linear-gradient(135deg,#388bfd,#1f6feb)}
+.btn-green{background:linear-gradient(135deg,#2ea043,#238636)}
+.btn-orange{background:var(--card);border:1.5px solid var(--border) !important;color:var(--orange);font-size:12px}
+.btn-red-sm{background:rgba(248,81,73,.15);border:1px solid rgba(248,81,73,.3);border-radius:6px;color:var(--red);font-size:11px;font-weight:700;padding:4px 9px;cursor:pointer;font-family:var(--font)}
+
+.ayar-toggle{font-size:11px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:5px;margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;user-select:none}
+
+/* ISICAM TOGGLE */
+.isicam-row{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--border);border-radius:7px;padding:8px 10px;margin-bottom:7px;cursor:pointer}
+.isicam-row.on{border-color:var(--accent);background:var(--glass)}
+.isicam-cb{width:16px;height:16px;accent-color:var(--accent);margin:0;cursor:pointer}
+.isicam-lbl{font-size:12px;font-weight:700;flex:1}
+.isicam-fiyat{font-size:11px;color:var(--muted)}
+/* ── TAKVİM ── */
+.takvim-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;align-items:flex-end;justify-content:center}
+.takvim-overlay.ac{display:flex}
+.takvim-kutu{background:#161b22;border:1px solid var(--border);border-radius:20px 20px 0 0;padding:20px 16px 32px;width:100%;max-width:420px}
+.takvim-ust{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.takvim-ay-adi{font-size:15px;font-weight:800}
+.takvim-nav{background:rgba(255,255,255,.08);border:none;border-radius:9px;padding:7px 13px;color:var(--text);font-size:16px;cursor:pointer}
+.takvim-gunler-baslik{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.takvim-gunler{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.takvim-gun{text-align:center;padding:9px 2px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--text)}
+.takvim-gun:hover{background:rgba(88,166,255,.2)}
+.takvim-gun.bugün{border:1.5px solid var(--accent);color:var(--accent)}
+.takvim-gun.secili{background:var(--accent);color:#fff;font-weight:800}
+.takvim-gun.bos{visibility:hidden}
+.takvim-input-wrap{position:relative;margin-top:4px}
+.takvim-input-wrap input{padding-right:38px;cursor:pointer}
+.takvim-input-wrap .takvim-ikon{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}
+.takvim-temizle{background:none;border:1px solid var(--border);border-radius:9px;padding:8px 16px;color:var(--muted);font-size:13px;cursor:pointer;width:100%;margin-top:12px;font-family:var(--font)}
+</style>
+</head>
+<body>
+
+
+<!-- CAM BALKON TEKLİFLERİM MODALI -->
+<div id="cbTeklifModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;overflow-y:auto">
+  <div style="background:#161b22;border:1px solid var(--border);border-radius:16px 16px 0 0;margin-top:60px;padding:18px;min-height:calc(100vh - 60px)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="font-size:15px;font-weight:900">🧾 Cam Balkon Teklifleri</div>
+      <button onclick="document.getElementById('cbTeklifModal').style.display='none'" style="background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer">✕</button>
+    </div>
+    <div id="cbTeklifListesi"><div style="text-align:center;padding:30px;color:var(--muted)">⏳ Yükleniyor...</div></div>
+  </div>
+</div>
+
+<!-- CAM BALKON TEKLİF DETAY MODALI -->
+<div id="cbTeklifDetayModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:400;overflow-y:auto">
+  <div style="background:#161b22;border:1px solid var(--border);border-radius:16px;margin:16px;padding:18px;position:relative">
+    <button onclick="document.getElementById('cbTeklifDetayModal').style.display='none'" style="position:absolute;top:12px;right:12px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer">✕</button>
+    <div id="cbTeklifDetayIcerik"></div>
+  </div>
+</div>
+
+<!-- TAKVİM MODALI -->
+<div class="takvim-overlay" id="takvimiOverlay" onclick="if(event.target===this)takvimiKapat()">
+  <div class="takvim-kutu">
+    <div class="takvim-ust">
+      <button class="takvim-nav" onclick="takvimiGezin(-1)">‹</button>
+      <div class="takvim-ay-adi" id="takvimiAyAdi"></div>
+      <button class="takvim-nav" onclick="takvimiGezin(1)">›</button>
+    </div>
+    <div class="takvim-gunler-baslik">
+      <div>Pzt</div><div>Sal</div><div>Çar</div><div>Per</div><div>Cum</div><div>Cmt</div><div>Paz</div>
+    </div>
+    <div class="takvim-gunler" id="takvimiGunler"></div>
+    <button class="takvim-temizle" onclick="takvimiTemizle()">Temizle</button>
+  </div>
+</div>
+
+<div class="header">
+  <div>
+    <div class="logo">BİGA <span>TAMİR</span></div>
+    <div style="font-size:9px;color:var(--muted);letter-spacing:.5px;margin-top:1px">PVC Doğrama · Cam Balkon · Korniş · Duşakabin · Sineklik</div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button onclick="cbTeklifleriniAc()" style="background:rgba(88,166,255,.15);border:1px solid rgba(88,166,255,.3);border-radius:8px;padding:5px 10px;color:var(--accent);font-size:11px;font-weight:700;cursor:pointer">🧾 Tekliflerim</button>
+    <div id="olcuBadge" class="badge">—</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- FORM -->
+<div class="form-panel">
+
+  <div class="sec">
+    <div class="sec-title">Müşteri</div>
+    <input type="hidden" id="musteriId">
+    <input type="text" id="musteri" placeholder="Ad Soyad" oninput="musteriOneri(this.value);guncelle()" autocomplete="off">
+    <div id="musteriOneriL" style="display:none;background:#1c2128;border:1px solid #30363d;border-radius:8px;margin-top:-7px;margin-bottom:7px;overflow:hidden;z-index:50;position:relative"></div>
+    <div class="row2">
+      <div><div class="lbl">Telefon</div><input type="text" id="tel" placeholder="0555 000 00 00"></div>
+      <div><div class="lbl">Tarih</div>
+        <div class="takvim-input-wrap">
+          <input type="text" id="tarih" placeholder="Tarih seçin" readonly onclick="takvimiAc('tarih')" style="cursor:pointer">
+          <span class="takvim-ikon">📅</span>
+        </div>
+      </div>
+    </div>
+    <div><div class="lbl">Adres</div><input type="text" id="adres" placeholder="Adres (opsiyonel)"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- MİNYATÜR ÖNİZLEMELER -->
+  <div class="sec">
+    <div class="sec-title" style="justify-content:space-between">
+      <span>Parçalar</span>
+      <button class="opt" style="font-size:11px" onclick="parcaEkle()">+ Parça Ekle</button>
+    </div>
+    <div class="mini-wrap" id="miniWrap"></div>
+  </div>
+
+  <!-- AKTİF PARÇA FORM -->
+  <div id="parcaForm"></div>
+
+  <div class="divider"></div>
+
+  <!-- ÇİZİM — ORTADA -->
+  <div class="sec">
+    <div class="sec-title" style="justify-content:space-between">
+      <span>Önizleme</span>
+      <div style="display:flex;align-items:center;gap:4px;background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:3px">
+        <button id="geceTgl" onclick="setGorunum('gece')" style="padding:4px 10px;border-radius:16px;border:none;font-size:11px;font-weight:800;cursor:pointer;font-family:var(--font);background:var(--accent);color:#fff;transition:all .15s">🌙 Gece</button>
+        <button id="gunduzTgl" onclick="setGorunum('gunduz')" style="padding:4px 10px;border-radius:16px;border:none;font-size:11px;font-weight:800;cursor:pointer;font-family:var(--font);background:transparent;color:var(--muted);transition:all .15s">☀️ Gündüz</button>
+      </div>
+    </div>
+    <div id="cizimPanel"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CAM & PROFİL -->
+  <div class="sec">
+    <div class="sec-title">Cam & Profil (Tüm Parçalar)</div>
+    <div class="lbl">Cam Tipi</div>
+    <div class="opt-grid" id="camOpt">
+      <button class="opt" data-v="mavi" onclick="secOpt('cam',this)">🔵 Mavi</button>
+      <button class="opt" data-v="seffaf" onclick="secOpt('cam',this)">◻ Şeffaf</button>
+      <button class="opt on" data-v="fume" onclick="secOpt('cam',this)">⬛ Füme</button>
+      <button class="opt" data-v="yesil" onclick="secOpt('cam',this)">🟢 Yeşil</button>
+      <button class="opt" data-v="kirmizi" onclick="secOpt('cam',this)">🔴 Kırmızı</button>
+      <button class="opt" data-v="diger" onclick="secOpt('cam',this)">🎨 Diğer</button>
+    </div>
+    <div id="camDigerWrap" style="display:none">
+      <div class="lbl">Özel Cam Rengi</div>
+      <input type="text" id="camDiger" placeholder="Renk adı..." oninput="guncelle()">
+    </div>
+    <label class="isicam-row" id="isicamRow" onclick="toggleIsicam()">
+      <input type="checkbox" class="isicam-cb" id="isicamCb" onclick="event.stopPropagation()">
+      <span class="isicam-lbl">🌡️ Isıcam (Çift Cam)</span>
+      <span class="isicam-fiyat" id="isicamFiyatGoster"></span>
+    </label>
+    <div class="lbl">Profil Rengi</div>
+    <div class="opt-grid" id="profilOpt">
+      <button class="opt" data-v="naturel" onclick="secOpt('profil',this)" style="border-left:4px solid #c8c0b0">Natürel</button>
+      <button class="opt on" data-v="antrasit" onclick="secOpt('profil',this)" style="border-left:4px solid #484f5c">Antrasit</button>
+      <button class="opt" data-v="bronz" onclick="secOpt('profil',this)" style="border-left:4px solid #8B5E3C">Bronz</button>
+      <button class="opt" data-v="beyaz" onclick="secOpt('profil',this)" style="border-left:4px solid #d8dde4">Beyaz</button>
+      <button class="opt" data-v="ahsap" onclick="secOpt('profil',this)" style="border-left:4px solid #8B6340">Ahşap</button>
+      <button class="opt" data-v="diger" onclick="secOpt('profil',this)">🎨 Diğer</button>
+    </div>
+    <div id="profilDigerWrap" style="display:none">
+      <div class="lbl">Özel Profil Rengi</div>
+      <input type="text" id="profilDiger" placeholder="RAL kodu veya renk..." oninput="guncelle()">
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- GİZLİ AYARLAR -->
+  <div class="sec">
+    <div class="ayar-toggle" onclick="toggleAyar()">⚙️ Fiyat Ayarları <span id="ayarOk">▼</span></div>
+    <div id="ayarIcerik" style="display:none">
+      <div class="row2">
+        <div><div class="lbl">m² Birim (₺) — Şeffaf Cam</div><input type="number" id="birimFiyat" value="1800" oninput="guncelle()" onblur="fiyatKaydet()"></div>
+        <div><div class="lbl">Montaj (₺)</div><input type="number" id="montaj" value="2500" oninput="guncelle()" onblur="fiyatKaydet()"></div>
+      </div>
+      <div style="background:rgba(88,166,255,.06);border:1px solid rgba(88,166,255,.2);border-radius:8px;padding:9px 12px;font-size:11px;color:var(--muted);line-height:1.8">
+        🔷 Renkli cam (Füme/Mavi/Yeşil/Kırmızı/Diğer): <b style="color:var(--text)">+%30</b> otomatik eklenir<br>
+        🌡️ Isıcam seçilirse: <b style="color:var(--text)">+%40</b> (renkli cam seçildiyse onun üzerine)<br>
+        <span style="font-size:10px;opacity:.7">Örnek: Şeffaf 1.800₺ → Füme 2.340₺ → Füme+Isıcam 3.276₺/m²</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec">
+    <div class="fiyat-kutu">
+      <div class="fiyat-toplam" id="fiyatToplam">₺0</div>
+      <div class="fiyat-detay" id="fiyatDetay"></div>
+    </div>
+    <button class="btn-full btn-blue" onclick="pdfIndir()">📥 PDF İndir (Müşteri Teklifi)</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:6px">
+      <button class="btn-full btn-green" style="margin-bottom:0;font-size:12px" onclick="imalatPdfIndir()">🔧 İmalat PDF</button>
+      <button class="btn-full" style="margin-bottom:0;font-size:12px;background:linear-gradient(135deg,#25d366,#1da851);border:none;border-radius:9px;color:#fff;font-weight:800;cursor:pointer;font-family:var(--font);padding:10px" onclick="imalatFormuWa()">📱 İmalat WA</button>
+    </div>
+    <button class="btn-full" id="isTakipBtn" style="background:linear-gradient(135deg,#1d4ed8,#1e40af);border:none;border-radius:9px;color:#fff;font-size:13px;font-weight:800;cursor:pointer;font-family:var(--font);padding:10px;width:100%" onclick="isTakibeKaydet()">🧾 Teklif Ver & İş Takibe Gönder</button>
+    <div id="isTakipSonuc" style="display:none;margin-top:6px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);border-radius:8px;padding:8px 12px;font-size:12px;color:#10b981;font-weight:700"></div>
+  </div>
+
+</div><!-- /form -->
+
+</div><!-- /wrap -->
+
+<script src="config.js"></script>
+<script>
+// ─── SUPABASE DIRECT FETCH ───
+
+async function sbGet(table, params=''){
+  try{
+    const r=await fetch(`${_SU}/rest/v1/${table}?${params}`,{headers:{'apikey':_SK,'Authorization':'Bearer '+_SK}});
+    if(!r.ok) return [];
+    return await r.json();
+  }catch(e){return [];}
+}
+async function sbPost(table, body){
+  try{
+    const r=await fetch(`${_SU}/rest/v1/${table}`,{
+      method:'POST',headers:{'apikey':_SK,'Authorization':'Bearer '+_SK,'Content-Type':'application/json','Prefer':'return=representation'},
+      body:JSON.stringify(body)
+    });
+    const txt=await r.text();
+    if(!r.ok) throw new Error(txt);
+    const d=JSON.parse(txt);
+    return {data:Array.isArray(d)?d[0]:d, error:null};
+  }catch(e){return {data:null,error:e};}
+}
+
+let _musteriler=[];
+async function sbInit(){
+  _musteriler=await sbGet('bt_musteriler','order=ad.asc');
+}
+
+// Müşteri öneri
+function musteriOneri(v){
+  const el=document.getElementById('musteriOneriL');
+  const q=(v||'').toLowerCase().trim();
+  if(q.length<2){el.style.display='none';return;}
+  const r=_musteriler.filter(m=>(m.ad||'').toLowerCase().includes(q)).slice(0,5);
+  if(!r.length){el.style.display='none';return;}
+  el.innerHTML=r.map(m=>`<div onclick="musteriSec(${m.id})" style="padding:9px 12px;cursor:pointer;border-bottom:1px solid #30363d;font-size:13px;font-weight:600">${m.ad}<span style="color:#8b949e;font-size:11px;margin-left:8px">${m.telefon||''}</span></div>`).join('');
+  el.style.display='block';
+}
+function musteriSec(id){
+  const m=_musteriler.find(x=>x.id===id); if(!m) return;
+  document.getElementById('musteri').value=m.ad||'';
+  document.getElementById('tel').value=m.telefon||'';
+  document.getElementById('adres').value=m.adres||'';
+  document.getElementById('musteriId').value=m.id;
+  document.getElementById('musteriOneriL').style.display='none';
+  guncelle();
+}
+
+// Müşteriyi kaydet veya bul
+async function musteriKaydetVeyaBul(){
+  const ad=(document.getElementById('musteri').value||'').trim();
+  if(!ad) return null;
+  const mevcutId=document.getElementById('musteriId').value;
+  if(mevcutId) return parseInt(mevcutId);
+  const tel=(document.getElementById('tel').value||'').trim();
+  const adres=(document.getElementById('adres')?.value||'').trim();
+  const mevcut=_musteriler.find(m=>m.ad.toLowerCase()===ad.toLowerCase());
+  if(mevcut){ document.getElementById('musteriId').value=mevcut.id; return mevcut.id; }
+  const {data}=await sbPost('bt_musteriler',{ad,telefon:tel||null,adres:adres||null});
+  if(data){ _musteriler.push(data); document.getElementById('musteriId').value=data.id; return data.id; }
+  return null;
+}
+
+// İş takibe kaydet
+async function isTakibeKaydet(){
+  const musteri=(document.getElementById('musteri').value||'').trim();
+  if(!musteri){ alert('Müşteri adı giriniz!'); return; }
+  const btn=document.getElementById('isTakipBtn');
+  btn.textContent='⏳ Kaydediliyor...'; btn.disabled=true;
+  try{
+    const musteriId=await musteriKaydetVeyaBul();
+    const d=pdfVerileri();
+    // Türkçe format (GG.AA.YYYY) → ISO (YYYY-MM-DD)
+    const tarihHam=d.tarih||'';
+    const tarih=(()=>{
+      if(tarihHam.includes('.')){const p=tarihHam.split('.');return `${p[2]}-${p[1].padStart(2,'0')}-${p[0].padStart(2,'0')}`;}
+      if(tarihHam.includes('-')) return tarihHam;
+      return new Date().toISOString().split('T')[0];
+    })();
+    const aciklama='Cam Balkon — '+d.sistemler+' · '+d.tipAd+' · '+Math.round(d.topAlan*100)/100+'m²';
+    const adres=(document.getElementById('adres')?.value||'').trim()||null;
+    const isData={
+      musteri_ad:musteri,
+      musteri_tel:document.getElementById('tel').value||null,
+      tarih,
+      durum:'teklif',
+      modul:'cambalkon',
+      aciklama,
+      notlar:'Cam: '+d.camAciklama+' · Profil: '+(d.pAd[G.profil]||G.profil),
+      iscilik:Math.round(d.toplam)
+    };
+    if(musteriId) isData.musteri_id=musteriId;
+    if(adres) isData.adres=adres;
+    const {data,error}=await sbPost('bt_isler',isData);
+    if(error) throw error;
+    if(!data) throw new Error('Sunucu boş yanıt döndürdü');
+    const sonuc=document.getElementById('isTakipSonuc');
+    sonuc.style.display='block';
+    sonuc.textContent='✅ Tamir Defterine kaydedildi! İş #'+data.id;
+    btn.textContent='✅ Kaydedildi';
+  }catch(e){
+    btn.textContent='📋 Tamir Defterine Kaydet';
+    btn.disabled=false;
+    alert('Hata: '+e.message);
+  }
+}
+
+
+// ===== CAM BALKON TEKLİFLERİM =====
+let _cbTeklifler=[];
+
+async function cbTeklifleriniAc(){
+  document.getElementById('cbTeklifModal').style.display='block';
+  await cbTeklifleriYukle();
+}
+
+async function cbTeklifleriYukle(){
+  const el=document.getElementById('cbTeklifListesi');
+  el.innerHTML='<div style="text-align:center;padding:30px;color:var(--muted)">⏳ Yükleniyor...</div>';
+  try{
+    const r=await sbGet('bt_isler','modul=eq.cambalkon&order=id.desc');
+    _cbTeklifler=r||[];
+    cbTeklifleriRender();
+  }catch(e){
+    el.innerHTML='<div style="text-align:center;padding:20px;color:#f85149">❌ Yüklenemedi: '+e.message+'</div>';
+  }
+}
+
+function cbTeklifleriRender(){
+  const el=document.getElementById('cbTeklifListesi');
+  if(!_cbTeklifler.length){
+    el.innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)">Henüz kayıtlı teklif yok</div>';
+    return;
+  }
+  const durumRenk={teklif:'rgba(139,92,246,.2)',bekliyor:'rgba(245,158,11,.15)',devam:'rgba(59,130,246,.15)',tamamlandi:'rgba(63,185,80,.15)',iptal:'rgba(248,81,73,.15)'};
+  const durumClr={teklif:'#a78bfa',bekliyor:'#d29922',devam:'#58a6ff',tamamlandi:'#3fb950',iptal:'#f85149'};
+  const durumAd={teklif:'Teklif',bekliyor:'Bekliyor',devam:'Devam',tamamlandi:'Tamamlandı',iptal:'İptal'};
+  el.innerHTML=_cbTeklifler.map(is=>`
+    <div onclick="cbTeklifDetayAc(${is.id})" style="background:#1c2128;border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:8px;cursor:pointer">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+        <div style="font-size:15px;font-weight:800">${is.musteri_ad||'—'}</div>
+        <span style="background:${durumRenk[is.durum]||'rgba(255,255,255,.1)'};color:${durumClr[is.durum]||'#aaa'};font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px">${durumAd[is.durum]||is.durum}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:5px">${is.aciklama||'—'}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${is.tarih?`<span style="font-size:11px;background:rgba(255,255,255,.06);padding:2px 7px;border-radius:7px">📅 ${is.tarih}</span>`:''}
+        ${is.iscilik?`<span style="font-size:11px;background:rgba(63,185,80,.12);color:#3fb950;padding:2px 7px;border-radius:7px;font-weight:700">${Number(is.iscilik).toLocaleString('tr-TR')}₺</span>`:''}
+        ${is.musteri_tel?`<span style="font-size:11px;background:rgba(255,255,255,.06);padding:2px 7px;border-radius:7px">📞 ${is.musteri_tel}</span>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function cbTeklifDetayAc(isId){
+  const is=_cbTeklifler.find(x=>x.id===isId);
+  if(!is) return;
+  const durumAd={teklif:'Teklif',bekliyor:'Bekliyor',devam:'Devam Ediyor',tamamlandi:'Tamamlandı',iptal:'İptal'};
+  const durumClr={teklif:'#a78bfa',bekliyor:'#d29922',devam:'#58a6ff',tamamlandi:'#3fb950',iptal:'#f85149'};
+  let h=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;padding-right:30px">
+      <div>
+        <div style="font-size:10px;background:rgba(88,166,255,.15);color:var(--accent);padding:2px 8px;border-radius:10px;font-weight:700;display:inline-block;margin-bottom:6px">Cam Balkon</div>
+        <div style="font-size:20px;font-weight:900">${is.musteri_ad||'—'}</div>
+        ${is.musteri_tel?`<div style="font-size:12px;color:var(--muted)">📞 ${is.musteri_tel}</div>`:''}
+        ${is.adres?`<div style="font-size:12px;color:var(--muted)">📍 ${is.adres}</div>`:''}
+      </div>
+      <span style="color:${durumClr[is.durum]||'#aaa'};font-size:11px;font-weight:700">${durumAd[is.durum]||is.durum}</span>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;line-height:1.8">
+      ${is.tarih?`<div>📅 ${is.tarih}</div>`:''}
+      ${is.aciklama?`<div>📝 ${is.aciklama}</div>`:''}
+      ${is.notlar?`<div style="color:var(--muted);font-size:12px;margin-top:4px">📌 ${is.notlar}</div>`:''}
+    </div>`;
+  if(is.iscilik){
+    h+=`<div style="background:linear-gradient(135deg,rgba(63,185,80,.15),rgba(63,185,80,.08));border:1px solid rgba(63,185,80,.25);border-radius:10px;padding:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:12px;color:var(--muted)">Teklif Tutarı</div>
+      <div style="font-size:22px;font-weight:900;color:#3fb950">${Number(is.iscilik).toLocaleString('tr-TR')}₺</div>
+    </div>`;
+  }
+  h+=`<div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">DURUMU GÜNCELLE</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px">
+    <button onclick="cbTeklifDurum(${is.id},'bekliyor')" style="background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:9px;padding:10px;color:#d29922;font-size:12px;font-weight:700;cursor:pointer">📅 Randevuya Al</button>
+    <button onclick="cbTeklifDurum(${is.id},'devam')" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);border-radius:9px;padding:10px;color:#58a6ff;font-size:12px;font-weight:700;cursor:pointer">✅ Onaylandı</button>
+    <button onclick="cbTeklifDurum(${is.id},'tamamlandi')" style="background:rgba(63,185,80,.15);border:1px solid rgba(63,185,80,.3);border-radius:9px;padding:10px;color:#3fb950;font-size:12px;font-weight:700;cursor:pointer">🏁 Tamamlandı</button>
+    <button onclick="cbTeklifDurum(${is.id},'iptal')" style="background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.25);border-radius:9px;padding:10px;color:#f85149;font-size:12px;font-weight:700;cursor:pointer">❌ İptal</button>
+  </div>`;
+  document.getElementById('cbTeklifDetayIcerik').innerHTML=h;
+  document.getElementById('cbTeklifDetayModal').style.display='block';
+}
+
+async function cbTeklifDurum(isId, yeniDurum){
+  try{
+    let payload={durum:yeniDurum};
+
+    // Randevuya Al ise tarih seçtir
+    if(yeniDurum==='bekliyor'){
+      const is=_cbTeklifler.find(x=>x.id===isId)||{};
+      const inp=document.createElement('input');
+      inp.type='date';
+      const bugun=new Date();
+      const bugunStr=bugun.getFullYear()+'-'+String(bugun.getMonth()+1).padStart(2,'0')+'-'+String(bugun.getDate()).padStart(2,'0');
+      inp.value=is.tarih||bugunStr;
+      inp.style.cssText='position:fixed;opacity:0;top:50%;left:50%';
+      document.body.appendChild(inp);
+      inp.focus();inp.click();
+      const yeniTarih=await new Promise(res=>{
+        inp.onchange=()=>{document.body.removeChild(inp);res(inp.value);};
+        inp.onblur=()=>{setTimeout(()=>{if(document.body.contains(inp)){document.body.removeChild(inp);res(inp.value||bugunStr);}},300);};
+      });
+      if(!yeniTarih)return;
+      payload.tarih=yeniTarih;
+    }
+
+    const r=await fetch(`${_SU}/rest/v1/bt_isler?id=eq.${isId}`,{
+      method:'PATCH',
+      headers:{'apikey':_SK,'Authorization':'Bearer '+_SK,'Content-Type':'application/json','Prefer':'return=representation'},
+      body:JSON.stringify(payload)
+    });
+    if(!r.ok) throw new Error(await r.text());
+    _cbTeklifler=_cbTeklifler.map(x=>x.id===isId?{...x,...payload}:x);
+    document.getElementById('cbTeklifDetayModal').style.display='none';
+    cbTeklifleriRender();
+  }catch(e){alert('Hata: '+e.message);}
+}
+
+
+// ===== TAKVİM =====
+const TR_AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+let _takvimiHedefId=null, _takvimiYil, _takvimiAy;
+
+function takvimiAc(inputId){
+  _takvimiHedefId=inputId;
+  const bugun=new Date();
+  const mevcut=document.getElementById(inputId).value;
+  if(mevcut&&mevcut.includes('.')){
+    const p=mevcut.split('.');_takvimiAy=parseInt(p[1])-1;_takvimiYil=parseInt(p[2]);
+  } else {_takvimiAy=bugun.getMonth();_takvimiYil=bugun.getFullYear();}
+  takvimiCiz();
+  document.getElementById('takvimiOverlay').classList.add('ac');
+}
+function takvimiKapat(){document.getElementById('takvimiOverlay').classList.remove('ac');}
+function takvimiGezin(yon){
+  _takvimiAy+=yon;
+  if(_takvimiAy>11){_takvimiAy=0;_takvimiYil++;}
+  if(_takvimiAy<0){_takvimiAy=11;_takvimiYil--;}
+  takvimiCiz();
+}
+function takvimiCiz(){
+  document.getElementById('takvimiAyAdi').textContent=TR_AYLAR[_takvimiAy]+' '+_takvimiYil;
+  const ilkGun=new Date(_takvimiYil,_takvimiAy,1).getDay();
+  const bosluk=(ilkGun+6)%7;
+  const sonGun=new Date(_takvimiYil,_takvimiAy+1,0).getDate();
+  const bugun=new Date();
+  const mevcutDeger=_takvimiHedefId?document.getElementById(_takvimiHedefId).value:'';
+  let html='';
+  for(let i=0;i<bosluk;i++) html+='<button class="takvim-gun bos"></button>';
+  for(let g=1;g<=sonGun;g++){
+    const tarihStr=String(g).padStart(2,'0')+'.'+String(_takvimiAy+1).padStart(2,'0')+'.'+_takvimiYil;
+    const bugünMu=g===bugun.getDate()&&_takvimiAy===bugun.getMonth()&&_takvimiYil===bugun.getFullYear();
+    const seciliMu=tarihStr===mevcutDeger;
+    html+=`<button class="takvim-gun${bugünMu?' bugün':''}${seciliMu?' secili':''}" onclick="takvimiSec('${tarihStr}')">${g}</button>`;
+  }
+  document.getElementById('takvimiGunler').innerHTML=html;
+}
+function takvimiSec(tarihStr){
+  if(_takvimiHedefId) document.getElementById(_takvimiHedefId).value=tarihStr;
+  takvimiKapat();
+}
+function takvimiTemizle(){
+  if(_takvimiHedefId) document.getElementById(_takvimiHedefId).value='';
+  takvimiKapat();
+}
+
+
+// ===== FİYAT AYARLARI (Supabase) =====
+async function fiyatAyarlariYukle(){
+  try{
+    const keys=['cambalkon_birimFiyat','cambalkon_montaj'];
+    const r=await sbGet('bt_ayarlar','key=in.('+keys.map(k=>'"'+k+'"').join(',')+')');
+    if(r&&r.length){
+      r.forEach(a=>{
+        if(a.key==='cambalkon_birimFiyat'&&document.getElementById('birimFiyat'))
+          document.getElementById('birimFiyat').value=a.value;
+        if(a.key==='cambalkon_montaj'&&document.getElementById('montaj'))
+          document.getElementById('montaj').value=a.value;
+      });
+      guncelle();
+    }
+  }catch(e){console.warn('Fiyat yüklenemedi:',e);}
+}
+async function fiyatKaydet(){
+  const birim=document.getElementById('birimFiyat').value;
+  const montaj=document.getElementById('montaj').value;
+  const ayarlar=[
+    {key:'cambalkon_birimFiyat',value:birim},
+    {key:'cambalkon_montaj',value:montaj}
+  ];
+  try{
+    for(const a of ayarlar){
+      await fetch(`${_SU}/rest/v1/bt_ayarlar?key=eq.${a.key}`,{
+        method:'DELETE',headers:{'apikey':_SK,'Authorization':'Bearer '+_SK}
+      });
+      await sbPost('bt_ayarlar',a);
+    }
+  }catch(e){console.warn('Fiyat kaydedilemedi:',e);}
+}
+
+window.addEventListener('load',()=>{sbInit().then(()=>fiyatAyarlariYukle());});
+</script>
+
+<script>
+// ─── STATE ───
+const G = {
+  cam: 'fume', profil: 'antrasit', isicam: false,
+  parcalar: [], aktif: 0, gorunum: 'gece'
+};
+
+const PROFIL_CFG = {
+  naturel: {f:'#c8c0b0',s:'#a09880',hi:'#e0d8c8'},
+  antrasit:{f:'#2c3038',s:'#1a1d22',hi:'#404755'},
+  bronz:   {f:'#7a4e2a',s:'#5a3010',hi:'#9a6a3a'},
+  beyaz:   {f:'#d0d8e4',s:'#a0a8b4',hi:'#e8eef6'},
+  ahsap:   {f:'#7a5430',s:'#5a3810',hi:'#9a7040'},
+  diger:   {f:'#777',   s:'#444',   hi:'#999'}
+};
+
+const CAM_FILL  = {mavi:'rgba(30,80,200,0.22)',seffaf:'rgba(180,220,255,0.15)',fume:'rgba(30,30,45,0.65)',yesil:'rgba(20,120,50,0.30)',kirmizi:'rgba(180,20,20,0.28)',diger:'rgba(150,180,150,0.25)'};
+const CAM_STR   = {mavi:'rgba(40,100,220,0.5)',seffaf:'rgba(120,180,240,0.45)',fume:'rgba(60,60,85,0.70)',yesil:'rgba(20,140,60,0.55)',kirmizi:'rgba(200,30,30,0.55)',diger:'rgba(100,150,100,0.5)'};
+
+const SISTEM_AD = {surgu:'Sürgülü',katlanir:'Katlanır',giyotin:'Giyotin'};
+
+const _bugun=new Date();
+const _bugunTr=String(_bugun.getDate()).padStart(2,'0')+'.'+String(_bugun.getMonth()+1).padStart(2,'0')+'.'+_bugun.getFullYear();
+document.getElementById('tarih').value=_bugunTr;
+
+// ─── PARÇA YÖNETİMİ ───
+function yeniParca(idx) {
+  return {
+    tip: 'balkon', // 'balkon' | 'sabit'
+    sabitYon: 'yatay', // 'yatay' | 'dikey'
+    sistem: 'katlanir', yon: 'sag',
+    gen: idx===0?600:300, yuk: 220,
+    solSabit:false, solSabitGen:80,
+    sagSabit:false, sagSabitGen:80,
+    kombi:false, kombiYon:'sol', kombiX:50, kombiY:30,
+    klima:false, klimaYon:'sol', klimaX:200, klimaY:180,
+    menfez:false, menfezYon:'sol', menfezX:100, menfezY:80,
+    ad: idx===0?'Ön':idx===1?'Sol Yan':idx===2?'Sağ Yan':'Parça '+(idx+1)
+  };
+}
+
+function parcaEkle() {
+  G.parcalar.push(yeniParca(G.parcalar.length));
+  G.aktif = G.parcalar.length-1;
+  renderAll();
+}
+
+function parcaSil(i) {
+  if(G.parcalar.length<=1) return;
+  G.parcalar.splice(i,1);
+  G.aktif = Math.min(G.aktif, G.parcalar.length-1);
+  renderAll();
+}
+
+function secParca(i) {
+  G.aktif = i;
+  renderParcaTabs();
+  renderParcaForm();
+}
+
+function pp() { return G.parcalar[G.aktif]; }
+const vp = id => parseFloat(document.getElementById(id)?.value)||0;
+
+// ─── MİNYATÜR ───
+function renderParcaTabs() {
+  const el = document.getElementById('miniWrap');
+  el.innerHTML = G.parcalar.map((p,i) => {
+    const pr = PROFIL_CFG[G.profil]||PROFIL_CFG.antrasit;
+    const miniSvg = cizMini(p, pr);
+    return `<div class="mini-kart ${i===G.aktif?'on':''}" onclick="secParca(${i})">
+      <svg viewBox="0 0 120 52">${miniSvg}</svg>
+      <div class="mini-kart-label">${p.ad}</div>
+    </div>`;
+  }).join('');
+}
+
+function cizMini(p, pr) {
+  if(p.tip==='sabit'){
+    const fill = CAM_FILL[G.cam]||CAM_FILL.fume;
+    if(p.sabitYon==='yatay'){
+      return `<rect x="5" y="18" width="110" height="16" fill="${fill}" stroke="${pr.f}" stroke-width="3"/>
+              <line x1="40" y1="18" x2="40" y2="34" stroke="${pr.f}" stroke-width="1.5"/>
+              <line x1="80" y1="18" x2="80" y2="34" stroke="${pr.f}" stroke-width="1"/>`;
+    } else {
+      return `<rect x="48" y="4" width="24" height="44" fill="${fill}" stroke="${pr.f}" stroke-width="3"/>
+              <line x1="48" y1="20" x2="72" y2="20" stroke="${pr.f}" stroke-width="1"/>`;
+    }
+  }
+  // GİYOTİN mini
+  if(p.sistem==='giyotin'){
+    const fill=CAM_FILL[G.cam]||CAM_FILL.fume;
+    const W=110, H=44, x0=5, y0=4;
+    // Max 300cm — 2 giyotin
+    const giyotinler=p.gen>300?[{gen:p.gen/2},{gen:p.gen/2}]:[{gen:p.gen}];
+    const topGG=giyotinler.reduce((s,g)=>s+g.gen,0);
+    let h='', xg=x0;
+    giyotinler.forEach(g=>{
+      const gw=g.gen/topGG*W;
+      h+=`<rect x="${xg}" y="${y0}" width="${gw}" height="${H}" fill="${fill}" stroke="${pr.f}" stroke-width="3"/>`;
+      // 2 yatay çizgi = 3 bölme
+      h+=`<line x1="${xg}" y1="${y0+H/3}" x2="${xg+gw}" y2="${y0+H/3}" stroke="${pr.f}" stroke-width="1.5" opacity=".8"/>`;
+      h+=`<line x1="${xg}" y1="${y0+H*2/3}" x2="${xg+gw}" y2="${y0+H*2/3}" stroke="${pr.f}" stroke-width="1.5" opacity=".8"/>`;
+      // Yukarı ok her bölmede
+      for(let s=0;s<3;s++){
+        const my=y0+s*H/3+H/6;
+        h+=`<line x1="${xg+gw/2}" y1="${my+5}" x2="${xg+gw/2}" y2="${my-5}" stroke="${pr.f}" stroke-width="1.2" opacity=".7"/>`;
+        h+=`<path d="M${xg+gw/2-4},${my-2} L${xg+gw/2},${my-6} L${xg+gw/2+4},${my-2}" stroke="${pr.f}" stroke-width="1.2" fill="none" opacity=".7"/>`;
+      }
+      xg+=gw;
+    });
+    return h;
+  }
+  const bolumler = bolumHesapla(p);
+  const topG = bolumler.reduce((s,b)=>s+b.gen,0);
+  const W=110, H=44, x0=5, y0=4;
+  let h='', x=x0;
+  const fill=CAM_FILL[G.cam]||CAM_FILL.fume;
+  bolumler.forEach((b,i)=>{
+    const bw=b.gen/topG*W;
+    h+=`<rect x="${x+1}" y="${y0+1}" width="${bw-2}" height="${H-2}" fill="${fill}" stroke="${pr.f}" stroke-width="0.5"/>`;
+    if(i<bolumler.length-1) h+=`<line x1="${x+bw}" y1="${y0}" x2="${x+bw}" y2="${y0+H}" stroke="${pr.f}" stroke-width="1.5"/>`;
+    x+=bw;
+  });
+  h+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="none" stroke="${pr.f}" stroke-width="3"/>`;
+  return h;
+}
+
+// ─── AKTİF PARÇA FORMU ───
+function renderParcaForm() {
+  const p = pp();
+  const el = document.getElementById('parcaForm');
+  if(!p){ el.innerHTML=''; return; }
+
+  const yonOpts=(g,val)=>['sol','sag'].map(v=>`<button class="opt ${val===v?'on':''}" data-v="${v}" onclick="setParcaYon('${g}',this)">${v==='sol'?'← Soldan':'Sağdan →'}</button>`).join('');
+
+  let formHtml='';
+
+  // Parça başlık + tip seçimi
+  formHtml+=`<div class="parca-header">
+    <div style="display:flex;align-items:center;gap:8px">
+      <input type="text" id="parcaAd" value="${p.ad}" oninput="pp().ad=this.value;renderParcaTabs()" style="width:100px;margin:0;font-size:12px;padding:5px 8px">
+      ${G.parcalar.length>1?`<button class="btn-red-sm" onclick="parcaSil(${G.aktif})">🗑</button>`:''}
+    </div>
+    <div class="opt-grid" style="margin:0">
+      <button class="opt ${p.tip==='balkon'?'on':''}" onclick="setParcaTip('balkon')">🪟 Balkon</button>
+      <button class="opt ${p.tip==='sabit'?'on':''}" onclick="setParcaTip('sabit')">▪ Sabit Panel</button>
+    </div>
+  </div>`;
+
+  if(p.tip==='sabit'){
+    formHtml+=`<div class="lbl">Panel Yönü</div>
+    <div class="opt-grid">
+      <button class="opt ${p.sabitYon==='yatay'?'on':''}" onclick="setParcaVal('sabitYon','yatay');renderParcaForm();guncelle()">— Yatay</button>
+      <button class="opt ${p.sabitYon==='dikey'?'on':''}" onclick="setParcaVal('sabitYon','dikey');renderParcaForm();guncelle()">| Dikey</button>
+    </div>
+    <div class="row2">
+      <div><div class="lbl">Genişlik (cm)</div><input type="number" id="pGen" value="${p.gen}" oninput="setParcaNum('gen','pGen')"></div>
+      <div><div class="lbl">Yükseklik (cm)</div><input type="number" id="pYuk" value="${p.yuk}" oninput="setParcaNum('yuk','pYuk')"></div>
+    </div>`;
+  } else {
+    const giyotin = p.sistem==='giyotin';
+    const yonHtml = giyotin
+      ? `<div style="font-size:11px;color:var(--orange);background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:7px;padding:7px 10px;margin-bottom:7px">⬆ 3 yatay bölme · Yukarı açılır · Max 300cm — fazlası otomatik 2 ayrı giyotin olur</div>`
+      : `<div class="lbl">Açılma Yönü</div><div class="opt-grid">${['sag','sol','ortadan'].map(v=>`<button class="opt ${p.yon===v?'on':''}" data-v="${v}" onclick="setParcaOpt('yon',this)">${v==='sag'?'→ Sağa':v==='sol'?'← Sola':'↔ Ortadan'}</button>`).join('')}</div>`;
+
+    const delikHtml = giyotin ? '' : `
+    <div class="lbl" style="margin-top:4px">Özel Delikler</div>
+    <div class="opt-grid">
+      <button class="opt ${p.kombi?'on':''}" id="pKombiBtn" onclick="toggleParcaB('kombi','pKombiBtn','pKombiDetay')">🔧 Kombi</button>
+      <button class="opt ${p.klima?'on':''}" id="pKlimaBtn" onclick="toggleParcaB('klima','pKlimaBtn','pKlimaDetay')">❄️ Klima</button>
+      <button class="opt ${p.menfez?'on':''}" id="pMenfezBtn" onclick="toggleParcaB('menfez','pMenfezBtn','pMenfezDetay')">▭ Menfez</button>
+    </div>
+    <div id="pKombiDetay" style="display:${p.kombi?'block':'none'};background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:7px">
+      <div style="font-size:10px;font-weight:800;color:var(--red);margin-bottom:6px">🔧 Kombi Deliği</div>
+      <div class="opt-grid">${yonOpts('kombiYon',p.kombiYon)}</div>
+      <div class="row2">
+        <div><div class="lbl">${p.kombiYon==='sol'?'Soldan':'Sağdan'} (cm)</div><input type="number" id="pKombiX" value="${p.kombiX}" oninput="setParcaNum('kombiX','pKombiX')"></div>
+        <div><div class="lbl">Aşağıdan (cm)</div><input type="number" id="pKombiY" value="${p.kombiY}" oninput="setParcaNum('kombiY','pKombiY')"></div>
+      </div>
+    </div>
+    <div id="pKlimaDetay" style="display:${p.klima?'block':'none'};background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:7px">
+      <div style="font-size:10px;font-weight:800;color:var(--accent);margin-bottom:6px">❄️ Klima Çıkışı</div>
+      <div class="opt-grid">${yonOpts('klimaYon',p.klimaYon)}</div>
+      <div class="row2">
+        <div><div class="lbl">${p.klimaYon==='sol'?'Soldan':'Sağdan'} (cm)</div><input type="number" id="pKlimaX" value="${p.klimaX}" oninput="setParcaNum('klimaX','pKlimaX')"></div>
+        <div><div class="lbl">Aşağıdan (cm)</div><input type="number" id="pKlimaY" value="${p.klimaY}" oninput="setParcaNum('klimaY','pKlimaY')"></div>
+      </div>
+    </div>
+    <div id="pMenfezDetay" style="display:${p.menfez?'block':'none'};background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:7px">
+      <div style="font-size:10px;font-weight:800;color:var(--orange);margin-bottom:6px">⭕ Menfez Deliği</div>
+      <div class="opt-grid">${yonOpts('menfezYon',p.menfezYon)}</div>
+      <div class="row2">
+        <div><div class="lbl">${p.menfezYon==='sol'?'Soldan':'Sağdan'} (cm)</div><input type="number" id="pMenfezX" value="${p.menfezX}" oninput="setParcaNum('menfezX','pMenfezX')"></div>
+        <div><div class="lbl">Aşağıdan (cm)</div><input type="number" id="pMenfezY" value="${p.menfezY}" oninput="setParcaNum('menfezY','pMenfezY')"></div>
+      </div>
+    </div>`;
+
+    formHtml += `<div class="lbl">Sistem Tipi</div>
+    <div class="opt-grid">
+      ${['surgu','katlanir','giyotin'].map(v=>`<button class="opt ${p.sistem===v?'on':''}" data-v="${v}" onclick="setParcaOpt('sistem',this)">${v==='surgu'?'↔ Sürgülü':v==='katlanir'?'⊞ Katlanır':'⬆ Giyotin'}</button>`).join('')}
+    </div>
+    ${yonHtml}
+    <div class="row2">
+      <div><div class="lbl">Genişlik (cm)</div><input type="number" id="pGen" value="${p.gen}" oninput="setParcaNum('gen','pGen')"></div>
+      <div><div class="lbl">Yükseklik (cm)</div><input type="number" id="pYuk" value="${p.yuk}" oninput="setParcaNum('yuk','pYuk')"></div>
+    </div>
+    <div class="lbl">${giyotin?'Sabit Paneller (Opsiyonel)':'Sabit Paneller'}</div>
+    <div class="opt-grid">
+      <button class="opt ${p.solSabit?'on':''}" id="pSolSabitBtn" onclick="toggleParcaB('solSabit','pSolSabitBtn','pSolSabitDetay')">▐ Sol Sabit</button>
+      <button class="opt ${p.sagSabit?'on':''}" id="pSagSabitBtn" onclick="toggleParcaB('sagSabit','pSagSabitBtn','pSagSabitDetay')">▌ Sağ Sabit</button>
+    </div>
+    <div id="pSolSabitDetay" style="display:${p.solSabit?'block':'none'}">
+      <div class="lbl">Sol Sabit Genişliği (cm)</div>
+      <input type="number" id="pSolSabitGen" value="${p.solSabitGen||80}" oninput="setParcaNum('solSabitGen','pSolSabitGen')">
+    </div>
+    <div id="pSagSabitDetay" style="display:${p.sagSabit?'block':'none'}">
+      <div class="lbl">Sağ Sabit Genişliği (cm)</div>
+      <input type="number" id="pSagSabitGen" value="${p.sagSabitGen||80}" oninput="setParcaNum('sagSabitGen','pSagSabitGen')">
+    </div>
+    ${delikHtml}`;
+  }
+
+  el.innerHTML = formHtml;
+}
+
+function setParcaTip(tip) { pp().tip=tip; renderParcaForm(); guncelle(); }
+function setParcaVal(k,v){ pp()[k]=v; }
+function setParcaNum(k, inputId){
+  pp()[k]=parseFloat(document.getElementById(inputId)?.value)||0;
+  // Kombi X veya Y değişince menfez açıksa senkronize et
+  if((k==='kombiX'||k==='kombiY') && pp().menfez){
+    if(k==='kombiX') pp().menfezX=pp().kombiX;
+    if(k==='kombiY') pp().menfezY=pp().kombiY;
+    renderParcaForm();
+  }
+  // Kombi yönü değişince menfez yönü de ters olsun
+  guncelle();
+}
+function setParcaOpt(k, el){ pp()[k]=el.dataset.v; el.parentElement.querySelectorAll('.opt').forEach(b=>b.classList.remove('on')); el.classList.add('on'); guncelle(); }
+function toggleParcaB(k, btnId, detayId){
+  pp()[k]=!pp()[k];
+  document.getElementById(btnId)?.classList.toggle('on',pp()[k]);
+  const d=document.getElementById(detayId); if(d) d.style.display=pp()[k]?'block':'none';
+  // Menfez açılınca kombi varsa ters köşeye otomatik yerleştir
+  if(k==='menfez' && pp()[k] && pp().kombi){
+    pp().menfezYon = pp().kombiYon==='sol' ? 'sag' : 'sol';
+    pp().menfezX  = pp().kombiX;
+    pp().menfezY  = pp().kombiY;
+    renderParcaForm();
+  }
+  guncelle();
+}
+function setParcaYon(g, el){
+  pp()[g]=el.dataset.v;
+  el.parentElement.querySelectorAll('.opt').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  // Kombi yönü değişince menfez açıksa ters yöne çevir
+  if(g==='kombiYon' && pp().menfez){
+    pp().menfezYon = pp().kombiYon==='sol' ? 'sag' : 'sol';
+    renderParcaForm();
+  }
+  renderParcaForm(); guncelle();
+}
+function secOpt(g, el){
+  const m={cam:'camOpt',profil:'profilOpt'};
+  document.querySelectorAll('#'+m[g]+' .opt').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on'); G[g]=el.dataset.v;
+  document.getElementById('camDigerWrap').style.display = G.cam==='diger'?'block':'none';
+  document.getElementById('profilDigerWrap').style.display = G.profil==='diger'?'block':'none';
+  renderAll();
+}
+function toggleIsicam(){
+  G.isicam=!G.isicam;
+  document.getElementById('isicamCb').checked=G.isicam;
+  document.getElementById('isicamRow').classList.toggle('on',G.isicam);
+  guncelle();
+}
+function toggleAyar(){
+  const el=document.getElementById('ayarIcerik'), ok=document.getElementById('ayarOk');
+  const open=el.style.display==='none';
+  el.style.display=open?'block':'none'; ok.textContent=open?'▲':'▼';
+}
+
+const fmt = n => '₺'+Math.round(n).toLocaleString('tr-TR');
+const v = id => parseFloat(document.getElementById(id)?.value)||0;
+
+// ─── KANAT HESAPLA (50-55cm hedef, eşit bölünür) ───
+// İlk balkona parçanın kanat genişliğini hesapla (referans)
+function referansKanatGen() {
+  const ilk = G.parcalar.find(p=>p.tip==='balkon');
+  if(!ilk) return 52;
+  let hg = ilk.gen;
+  if(ilk.solSabit) hg -= (ilk.solSabitGen||80);
+  if(ilk.sagSabit) hg -= (ilk.sagSabitGen||80);
+  const n = kanatHesapla52(hg);
+  return hg / n;
+}
+
+// Saf 50-55cm hesabı (referans için)
+function kanatHesapla52(gen) {
+  if(gen<=0) return 1;
+  for(let n=1; n<=20; n++){
+    const g=gen/n;
+    if(g>=50 && g<=55) return n;
+  }
+  let bestN=1, bestDiff=999;
+  for(let n=1; n<=20; n++){
+    const g=gen/n;
+    const diff=Math.min(Math.abs(g-50), Math.abs(g-55));
+    if(diff<bestDiff){ bestDiff=diff; bestN=n; }
+  }
+  return bestN;
+}
+
+function kanatHesapla(gen, refGen) {
+  if(gen<=0) return 1;
+  const hedef = refGen || 52; // referans kanat genişliği
+  // Hedef genişliğe en yakın eşit bölünmeyi bul
+  let bestN=1, bestDiff=999;
+  for(let n=1; n<=20; n++){
+    const g=gen/n;
+    const diff=Math.abs(g-hedef);
+    if(diff<bestDiff){ bestDiff=diff; bestN=n; }
+  }
+  return bestN;
+}
+
+function bolumHesapla(p) {
+  if(p.tip==='sabit') return [{tip:'sabit-panel',gen:p.gen}];
+  const sw_sol = p.solSabitGen||80, sw_sag = p.sagSabitGen||80;
+  let bolumler=[], hg=p.gen;
+  if(p.solSabit){ hg-=sw_sol; bolumler.push({tip:'sabit',yon:'sol',gen:sw_sol}); }
+  // Referans kanat genişliğini kullan (ilk parça referans, diğerleri ona göre)
+  const refGen = referansKanatGen();
+  const n = kanatHesapla(hg, refGen);
+  const gk = hg/n;
+  for(let i=0;i<n;i++){
+    let ac=false;
+    if(p.yon==='sag'&&i===n-1) ac=true;
+    else if(p.yon==='sol'&&i===0) ac=true;
+    else if(p.yon==='ortadan'&&(i===0||i===n-1)) ac=true;
+    bolumler.push({tip:'hareketli',acilan:ac,gen:gk});
+  }
+  if(p.sagSabit) bolumler.push({tip:'sabit',yon:'sag',gen:sw_sag});
+  return bolumler;
+}
+
+// ─── CAM ÇARPANI ───
+function camCarpani() {
+  const renkliCamlar=['fume','mavi','yesil','kirmizi','diger'];
+  let carpan = 1.0;
+  if(renkliCamlar.includes(G.cam)) carpan *= 1.30; // +%30
+  if(G.isicam) carpan *= 1.40; // +%40 (renkli varsa onun üstüne)
+  return carpan;
+}
+
+// ─── FİYAT ───
+function guncelle() {
+  const birim=v('birimFiyat')||1800, mont=v('montaj')||2500;
+  const carpan=camCarpani();
+  const birimGercek=birim*carpan;
+  let topAlan=0;
+  G.parcalar.forEach(p=>{
+    const yukHesap=Math.max(p.yuk||220, 160);
+    topAlan += (p.gen/100)*(yukHesap/100);
+  });
+  const camToplam=topAlan*birimGercek;
+  const toplam=camToplam+mont;
+
+  document.getElementById('fiyatToplam').textContent=fmt(toplam);
+
+  // Detay açıklaması
+  const renkliCamlar=['fume','mavi','yesil','kirmizi','diger'];
+  let detay=`${topAlan.toFixed(2)} m²`;
+  if(carpan>1){
+    detay+=` · ${fmt(Math.round(birimGercek))}/m²`;
+    if(renkliCamlar.includes(G.cam)) detay+=` (+%30 renkli cam)`;
+    if(G.isicam) detay+=` (+%40 ısıcam)`;
+  }
+  detay+=` · KDV Hariç`;
+  document.getElementById('fiyatDetay').innerHTML=detay;
+
+  // Isıcam checkbox gösterimi
+  const isicamEl=document.getElementById('isicamFiyatGoster');
+  if(isicamEl){
+    const isicamFark=topAlan*birim*(renkliCamlar.includes(G.cam)?1.30:1)*0.40;
+    isicamEl.textContent=G.isicam?`+${fmt(Math.round(isicamFark))}`:`+%40`;
+  }
+
+  document.getElementById('olcuBadge').textContent=G.parcalar.map(p=>p.gen+'×'+p.yuk).join(' + ')+' cm';
+  renderCizimler();
+  renderParcaTabs();
+}
+
+function setGorunum(v){
+  G.gorunum=v;
+  const gece=document.getElementById('geceTgl'), gunduz=document.getElementById('gunduzTgl');
+  if(v==='gece'){
+    gece.style.background='var(--accent)'; gece.style.color='#fff';
+    gunduz.style.background='transparent'; gunduz.style.color='var(--muted)';
+  } else {
+    gunduz.style.background='var(--orange)'; gunduz.style.color='#fff';
+    gece.style.background='transparent'; gece.style.color='var(--muted)';
+  }
+  renderCizimler();
+}
+
+// ─── ÇİZİM ───
+function manzaraBg(W, H) {
+  if(G.gorunum==='gece'){
+    return `
+      <defs>
+        <linearGradient id="sky_g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#04060f"/><stop offset="50%" stop-color="#0a1428"/><stop offset="100%" stop-color="#162040"/>
+        </linearGradient>
+        <linearGradient id="sea_g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0e1c35"/><stop offset="100%" stop-color="#06101e"/>
+        </linearGradient>
+        <radialGradient id="moon_g" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff8e0"/><stop offset="100%" stop-color="#f0d880"/>
+        </radialGradient>
+        <radialGradient id="cityglow" cx="50%" cy="100%" r="60%">
+          <stop offset="0%" stop-color="rgba(255,140,30,0.25)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+        </radialGradient>
+      </defs>
+      <rect width="${W}" height="${H}" fill="url(#sky_g)"/>
+      <rect x="0" y="${H*.58}" width="${W}" height="${H*.42}" fill="url(#sea_g)"/>
+      <line x1="0" y1="${H*.58}" x2="${W}" y2="${H*.58}" stroke="rgba(80,130,200,0.20)" stroke-width="1"/>
+      <circle cx="${W*.78}" cy="${H*.16}" r="${H*.068}" fill="url(#moon_g)" opacity=".92"/>
+      <circle cx="${W*.812}" cy="${H*.132}" r="${H*.062}" fill="#0a1428"/>
+      <ellipse cx="${W*.78}" cy="${H*.68}" rx="${W*.032}" ry="${H*.09}" fill="rgba(255,248,200,0.09)"/>
+      <path d="M0,${H*.58}
+        L${W*.03},${H*.45} L${W*.05},${H*.50} L${W*.06},${H*.40} L${W*.08},${H*.38} L${W*.09},${H*.44}
+        L${W*.11},${H*.42} L${W*.13},${H*.36} L${W*.15},${H*.42} L${W*.17},${H*.48} L${W*.18},${H*.38}
+        L${W*.20},${H*.32} L${W*.22},${H*.38} L${W*.24},${H*.44} L${W*.26},${H*.34}
+        L${W*.28},${H*.40} L${W*.30},${H*.45} L${W*.32},${H*.36}
+        L${W*.36},${H*.50} L${W*.40},${H*.44} L${W*.44},${H*.52}
+        L${W*.48},${H*.40} L${W*.50},${H*.45} L${W*.52},${H*.38}
+        L${W*.55},${H*.44} L${W*.58},${H*.50} L${W*.60},${H*.42}
+        L${W*.63},${H*.36} L${W*.65},${H*.42} L${W*.67},${H*.48}
+        L${W*.70},${H*.38} L${W*.72},${H*.44} L${W*.75},${H*.50}
+        L${W*.78},${H*.40} L${W*.80},${H*.46} L${W*.82},${H*.52}
+        L${W*.85},${H*.42} L${W*.88},${H*.36} L${W*.90},${H*.42}
+        L${W*.92},${H*.48} L${W*.95},${H*.38} L${W*.97},${H*.44} L${W},${H*.58} Z"
+        fill="#080e1c"/>
+      <rect width="${W}" height="${H}" fill="url(#cityglow)"/>
+      <!-- Bina pencereleri (ışıklı) -->
+      ${Array.from({length:60},(_,i)=>{
+        const bx=Math.random()*W*0.94+W*0.02;
+        const by=H*0.38+Math.random()*H*0.18;
+        const on=Math.random()>0.35;
+        const c=on?`rgba(255,${180+Math.floor(Math.random()*60)},${80+Math.floor(Math.random()*80)},0.85)`:'rgba(30,50,80,0.4)';
+        return `<rect x="${bx}" y="${by}" width="3" height="4" fill="${c}" rx="0.5"/>`;
+      }).join('')}
+      <!-- Yıldızlar -->
+      <circle cx="${W*.10}" cy="${H*.07}" r="1.2" fill="rgba(255,255,255,.80)"/>
+      <circle cx="${W*.28}" cy="${H*.10}" r="0.9" fill="rgba(255,255,255,.70)"/>
+      <circle cx="${W*.45}" cy="${H*.05}" r="1.4" fill="rgba(255,255,255,.85)"/>
+      <circle cx="${W*.60}" cy="${H*.08}" r="0.8" fill="rgba(255,255,255,.65)"/>
+      <circle cx="${W*.20}" cy="${H*.15}" r="0.7" fill="rgba(255,255,255,.60)"/>
+      <circle cx="${W*.42}" cy="${H*.19}" r="1.0" fill="rgba(255,255,255,.50)"/>
+      <circle cx="${W*.68}" cy="${H*.12}" r="0.6" fill="rgba(255,255,255,.55)"/>
+    `;
+  } else {
+    // İkonik New York gündüz silüeti
+    return `
+      <defs>
+        <linearGradient id="sky_d" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1e6fa8"/><stop offset="35%" stop-color="#4a9fd4"/><stop offset="70%" stop-color="#8ec8e8"/><stop offset="100%" stop-color="#c8e8f8"/>
+        </linearGradient>
+        <linearGradient id="hudson" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5a9ec0"/><stop offset="100%" stop-color="#3a7a9a"/>
+        </linearGradient>
+        <linearGradient id="bldgA" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#c8d4e0"/><stop offset="60%" stop-color="#dce8f0"/><stop offset="100%" stop-color="#b0bcc8"/>
+        </linearGradient>
+        <linearGradient id="bldgB" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#b0bcc8"/><stop offset="40%" stop-color="#ccd8e4"/><stop offset="100%" stop-color="#a0aab8"/>
+        </linearGradient>
+        <radialGradient id="sunhalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(255,230,120,0.35)"/><stop offset="100%" stop-color="rgba(255,200,50,0)"/>
+        </radialGradient>
+      </defs>
+      <rect width="${W}" height="${H}" fill="url(#sky_d)"/>
+      <!-- Güneş -->
+      <circle cx="${W*.88}" cy="${H*.12}" r="${H*.065}" fill="url(#sunhalo)"/>
+      <circle cx="${W*.88}" cy="${H*.12}" r="${H*.042}" fill="rgba(255,230,80,0.90)"/>
+      <!-- Bulut solda -->
+      <ellipse cx="${W*.12}" cy="${H*.13}" rx="${W*.08}" ry="${H*.038}" fill="rgba(255,255,255,.88)"/>
+      <ellipse cx="${W*.17}" cy="${H*.10}" rx="${W*.055}" ry="${H*.028}" fill="rgba(255,255,255,.92)"/>
+      <ellipse cx="${W*.08}" cy="${H*.15}" rx="${W*.04}" ry="${H*.022}" fill="rgba(255,255,255,.80)"/>
+      <!-- Bulut orta -->
+      <ellipse cx="${W*.48}" cy="${H*.16}" rx="${W*.065}" ry="${H*.032}" fill="rgba(255,255,255,.82)"/>
+      <ellipse cx="${W*.52}" cy="${H*.13}" rx="${W*.04}" ry="${H*.022}" fill="rgba(255,255,255,.86)"/>
+      <!-- Su/zemin -->
+      <rect x="0" y="${H*.74}" width="${W}" height="${H*.26}" fill="url(#hudson)"/>
+      <line x1="0" y1="${H*.74}" x2="${W}" y2="${H*.74}" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+      <!-- Su yansıması -->
+      <ellipse cx="${W*.5}" cy="${H*.82}" rx="${W*.3}" ry="${H*.04}" fill="rgba(255,255,255,0.08)"/>
+      <!-- NY SİLÜETİ — Empire State, Chrysler, WTC tarzı -->
+      <!-- Arka binalar solda -->
+      <rect x="${W*.01}" y="${H*.55}" width="${W*.04}" height="${H*.19}" fill="#9aa8b8" opacity=".7"/>
+      <rect x="${W*.05}" y="${H*.48}" width="${W*.03}" height="${H*.26}" fill="#9aa8b8" opacity=".65"/>
+      <rect x="${W*.08}" y="${H*.52}" width="${W*.05}" height="${H*.22}" fill="#a8b4c0" opacity=".7"/>
+      <!-- Chrysler tarzı (sivri tepe) -->
+      <rect x="${W*.14}" y="${H*.38}" width="${W*.04}" height="${H*.36}" fill="url(#bldgA)"/>
+      <polygon points="${W*.14},${H*.38} ${W*.16},${H*.26} ${W*.18},${H*.38}" fill="#c8d4de"/>
+      <rect x="${W*.15}" y="${H*.26}" width="${W*.02}" height="${H*.04}" fill="#d0dcec"/>
+      <!-- Orta yüksek binalar -->
+      <rect x="${W*.20}" y="${H*.44}" width="${W*.06}" height="${H*.30}" fill="url(#bldgB)"/>
+      <rect x="${W*.27}" y="${H*.50}" width="${W*.05}" height="${H*.24}" fill="url(#bldgA)"/>
+      <!-- Empire State tarzı (merkez, en yüksek) -->
+      <rect x="${W*.34}" y="${H*.52}" width="${W*.04}" height="${H*.22}" fill="url(#bldgA)"/>
+      <rect x="${W*.35}" y="${H*.40}" width="${W*.06}" height="${H*.12}" fill="url(#bldgA)"/>
+      <rect x="${W*.355}" y="${H*.32}" width="${W*.05}" height="${H*.08}" fill="#d8e4ee"/>
+      <rect x="${W*.36}" y="${H*.26}" width="${W*.04}" height="${H*.06}" fill="#dce8f2"/>
+      <rect x="${W*.365}" y="${H*.22}" width="${W*.03}" height="${H*.04}" fill="#e0ecf6"/>
+      <rect x="${W*.368}" y="${H*.18}" width="${W*.024}" height="${H*.04}" fill="#c8d8e8"/>
+      <line x1="${W*.38}" y1="${H*.18}" x2="${W*.38}" y2="${H*.12}" stroke="#b0c0d0" stroke-width="2"/>
+      <!-- Orta sağ binalar -->
+      <rect x="${W*.42}" y="${H*.46}" width="${W*.05}" height="${H*.28}" fill="url(#bldgB)"/>
+      <rect x="${W*.48}" y="${H*.42}" width="${W*.04}" height="${H*.32}" fill="url(#bldgA)"/>
+      <rect x="${W*.53}" y="${H*.48}" width="${W*.06}" height="${H*.26}" fill="url(#bldgB)"/>
+      <!-- WTC tarzı (düz çift kule) -->
+      <rect x="${W*.61}" y="${H*.36}" width="${W*.04}" height="${H*.38}" fill="#ccd8e4"/>
+      <rect x="${W*.66}" y="${H*.36}" width="${W*.04}" height="${H*.38}" fill="#d4e0ea"/>
+      <!-- Sağ binalar -->
+      <rect x="${W*.72}" y="${H*.50}" width="${W*.05}" height="${H*.24}" fill="url(#bldgB)"/>
+      <rect x="${W*.78}" y="${H*.44}" width="${W*.04}" height="${H*.30}" fill="url(#bldgA)"/>
+      <rect x="${W*.83}" y="${H*.55}" width="${W*.05}" height="${H*.19}" fill="#a8b4c0" opacity=".8"/>
+      <rect x="${W*.89}" y="${H*.48}" width="${W*.04}" height="${H*.26}" fill="#9aa8b8" opacity=".75"/>
+      <rect x="${W*.94}" y="${H*.54}" width="${W*.06}" height="${H*.20}" fill="#9aa8b8" opacity=".7"/>
+      <!-- Zemin şeridi -->
+      <rect x="0" y="${H*.73}" width="${W}" height="${H*.015}" fill="rgba(60,80,100,0.3)"/>
+    `;
+  }
+}
+
+function cizParca(p, idx) {
+  const pr = PROFIL_CFG[G.profil]||PROFIL_CFG.antrasit;
+  const gece = G.gorunum==='gece';
+  // Metin/ölçü rengi: gece=profil rengi (açık), gündüz=koyu gri
+  const textR = gece ? pr.f : '#334';
+  const W=720, H=290, PL=48, PR_=36, PT=40, PB=46;
+  const DW=W-PL-PR_, DH=H-PT-PB;
+
+  // Sabit panel
+  if(p.tip==='sabit'){
+    const fill=CAM_FILL[G.cam]||CAM_FILL.fume;
+    let h=manzaraBg(W,H);
+    if(p.sabitYon==='yatay'){
+      const pH=Math.min((p.yuk/p.gen)*DW, DH*0.4);
+      const py=PT+DH/2-pH/2;
+      h+=`<text x="${PL+DW/2}" y="${PT-14}" text-anchor="middle" fill="${textR}" font-size="11" font-family="Barlow Condensed" font-weight="700" opacity=".85">${p.gen} cm</text>`;
+      h+=`<line x1="${PL}" y1="${PT-10}" x2="${PL+DW}" y2="${PT-10}" stroke="${textR}" stroke-width="0.8" opacity=".4"/>`;
+      h+=`<rect x="${PL}" y="${py}" width="${DW}" height="${pH}" fill="${fill}" stroke="${pr.f}" stroke-width="5"/>`;
+      const n=kanatHesapla(p.gen, referansKanatGen());
+      const bw=DW/n;
+      for(let i=1;i<n;i++){
+        h+=`<line x1="${PL+bw*i}" y1="${py}" x2="${PL+bw*i}" y2="${py+pH}" stroke="${pr.f}" stroke-width="1.5" opacity=".7"/>`;
+      }
+      h+=`<text x="${PL+DW/2}" y="${py+pH/2+4}" text-anchor="middle" fill="${pr.f}" font-size="11" font-family="Barlow Condensed" font-weight="900" opacity=".7">SABİT PANEL — ${p.gen}×${p.yuk} cm</text>`;
+    } else {
+      const pW=Math.min((p.gen/p.yuk)*DH*0.8, DW*0.5);
+      const px=PL+DW/2-pW/2;
+      h+=`<rect x="${px}" y="${PT}" width="${pW}" height="${DH}" fill="${fill}" stroke="${pr.f}" stroke-width="5"/>`;
+      const n=Math.max(1,Math.round(p.yuk/55));
+      const bh=DH/n;
+      for(let i=1;i<n;i++){
+        h+=`<line x1="${px}" y1="${PT+bh*i}" x2="${px+pW}" y2="${PT+bh*i}" stroke="${pr.f}" stroke-width="1.5" opacity=".7"/>`;
+      }
+      h+=`<text x="${px+pW/2}" y="${PT+DH/2+4}" text-anchor="middle" fill="${pr.f}" font-size="11" font-family="Barlow Condensed" font-weight="900" opacity=".7" transform="rotate(-90 ${px+pW/2} ${PT+DH/2})">SABİT — ${p.gen}×${p.yuk} cm</text>`;
+    }
+    return h;
+  }
+
+  // GİYOTİN — özel çizim
+  if(p.sistem==='giyotin'){
+    // Max 300cm, fazlası iki ayrı giyotin
+    const giyotinler = p.gen>300
+      ? [{gen:Math.ceil(p.gen/2), yuk:p.yuk}, {gen:Math.floor(p.gen/2), yuk:p.yuk}]
+      : [{gen:p.gen, yuk:p.yuk}];
+    const topGG=giyotinler.reduce((s,g)=>s+g.gen,0);
+    const scG=DW/topGG;
+    const camFill=CAM_FILL[G.cam]||CAM_FILL.fume;
+    const camStr=CAM_STR[G.cam]||CAM_STR.fume;
+    let xg=PL;
+    giyotinler.forEach((g,gi)=>{
+      const gw=g.gen*scG;
+      // Dış çerçeve
+      h+=`<rect x="${xg}" y="${PT}" width="${gw}" height="${DH}" fill="none" stroke="${pr.f}" stroke-width="${DKALIN}" rx="1"/>`;
+      // 3 yatay bölme (2 yatay çizgi)
+      const bh=DH/3;
+      for(let s=1;s<3;s++){
+        h+=`<rect x="${xg}" y="${PT+bh*s-1}" width="${gw}" height="${DINCE}" fill="${pr.f}" opacity=".85"/>`;
+      }
+      // Her bölmede cam dolgu + yukarı ok
+      for(let s=0;s<3;s++){
+        const by=PT+bh*s, bh_=bh;
+        h+=`<rect x="${xg+DKALIN/2}" y="${by+DKALIN/2}" width="${gw-DKALIN}" height="${bh_-DKALIN/2}" fill="${camFill}" stroke="${camStr}" stroke-width="0.6"/>`;
+        // Parlaklık
+        h+=`<rect x="${xg+DKALIN/2+2}" y="${by+DKALIN/2+2}" width="${Math.max(2,gw*0.07)}" height="${bh_-DKALIN-4}" fill="rgba(255,255,255,0.07)" rx="1"/>`;
+        // Yukarı ok
+        const mx=xg+gw/2, my=by+bh_/2;
+        const al=Math.min(bh_*0.22, 14);
+        h+=`<path d="M${mx},${my+al} L${mx},${my-al}" stroke="${pr.f}" stroke-width="2" opacity=".8"/>`;
+        h+=`<path d="M${mx-6},${my-al+7} L${mx},${my-al} L${mx+6},${my-al+7}" stroke="${pr.f}" stroke-width="2" fill="none" opacity=".8"/>`;
+        // Bölme no (1,2,3 yukarıdan)
+        h+=`<text x="${xg+gw-8}" y="${by+14}" text-anchor="end" fill="${textR}" font-size="8" font-family="Barlow Condensed" font-weight="700" opacity=".5">${s+1}</text>`;
+      }
+      // Alt cm etiketi
+      h+=`<text x="${xg+gw/2}" y="${PT+DH+18}" text-anchor="middle" fill="${textR}" font-size="9.5" font-family="Barlow Condensed" font-weight="700" opacity=".65">${g.gen.toFixed(0)}</text>`;
+      if(gi===0&&giyotinler.length>1){
+        h+=`<text x="${xg+gw/2}" y="${PT+DH+30}" text-anchor="middle" fill="${pr.f}" font-size="8" font-family="Barlow Condensed" font-weight="700" opacity=".45">GİY-1</text>`;
+      } else if(giyotinler.length>1){
+        h+=`<text x="${xg+gw/2}" y="${PT+DH+30}" text-anchor="middle" fill="${pr.f}" font-size="8" font-family="Barlow Condensed" font-weight="700" opacity=".45">GİY-2</text>`;
+      }
+      xg+=gw;
+    });
+    // Uyarı: 2'ye bölündü
+    if(giyotinler.length>1){
+      h+=`<text x="${PL+DW/2}" y="${PT+DH+42}" text-anchor="middle" fill="${pr.f}" font-size="9" font-family="Barlow Condensed" font-weight="700" opacity=".6">⚠ ${p.gen}cm > 300cm — 2 ayrı giyotin olarak üretilir</text>`;
+    }
+    // Kombi/klima/menfez göster
+    // (topG giyotin genişliği ile aynı)
+    const topGiyotin=topGG;
+    if(p.kombi){
+      const kxcm=p.kombiX||50, kycm=p.kombiY||30;
+      const kx=p.kombiYon==='sol'?PL+(kxcm/topGiyotin)*DW:PL+DW-(kxcm/topGiyotin)*DW;
+      const ky=PT+DH-(kycm/p.yuk)*DH;
+      h+=`<circle cx="${kx}" cy="${ky}" r="14" fill="rgba(255,255,255,0.78)" stroke="#f85149" stroke-width="2" stroke-dasharray="5,3"/>`;
+      h+=`<circle cx="${kx}" cy="${ky}" r="5" fill="rgba(248,81,73,0.25)" stroke="#f85149" stroke-width="1.5"/>`;
+      const lx=p.kombiYon==='sol'?kx+18:kx-18;
+      const anc=p.kombiYon==='sol'?'start':'end';
+      h+=`<text x="${lx}" y="${ky-5}" fill="#f85149" font-size="9" font-family="Barlow Condensed" font-weight="900" text-anchor="${anc}">KOMBİ</text>`;
+      h+=`<text x="${lx}" y="${ky+6}" fill="#f85149" font-size="8" font-family="Barlow" opacity=".9" text-anchor="${anc}">${p.kombiYon==='sol'?'←':'→'}${kxcm}cm ↑${kycm}cm</text>`;
+    }
+    if(p.menfez){
+      const mxcm=p.menfezX||100, mycm=p.menfezY||80;
+      const mxp=p.menfezYon==='sol'?PL+(mxcm/topGiyotin)*DW:PL+DW-(mxcm/topGiyotin)*DW;
+      const myp=PT+DH-(mycm/p.yuk)*DH;
+      h+=`<circle cx="${mxp}" cy="${myp}" r="14" fill="rgba(255,255,255,0.60)" stroke="${pr.f}" stroke-width="2"/>`;
+      for(let s=1;s<4;s++){const dy=myp-14+s*(28/4);const dx=Math.sqrt(Math.max(0,196-(dy-myp)*(dy-myp)));if(dx>1)h+=`<line x1="${mxp-dx}" y1="${dy}" x2="${mxp+dx}" y2="${dy}" stroke="${pr.s}" stroke-width="0.8" opacity=".6"/>`;}
+      const lx=p.menfezYon==='sol'?mxp+18:mxp-18;
+      const anc=p.menfezYon==='sol'?'start':'end';
+      h+=`<text x="${lx}" y="${myp-5}" fill="${pr.f}" font-size="9" font-family="Barlow Condensed" font-weight="900" text-anchor="${anc}">MENFEZ</text>`;
+      h+=`<text x="${lx}" y="${myp+6}" fill="${pr.f}" font-size="8" font-family="Barlow" opacity=".8" text-anchor="${anc}">${p.menfezYon==='sol'?'←':'→'}${mxcm}cm ↑${mycm}cm</text>`;
+    }
+    const cAd2={mavi:'Mavi',seffaf:'Şeffaf',fume:'Füme',yesil:'Yeşil',kirmizi:'Kırmızı',diger:document.getElementById('camDiger')?.value||'Özel'};
+    const pAd2={naturel:'Natürel',antrasit:'Antrasit',bronz:'Bronz',beyaz:'Beyaz',ahsap:'Ahşap',diger:document.getElementById('profilDiger')?.value||'Özel'};
+    h+=`<text x="${W/2}" y="${H-4}" text-anchor="middle" fill="${pr.f}" font-size="10" font-family="Barlow Condensed" font-weight="700" opacity=".4">Giyotin · ${cAd2[G.cam]||''} Cam${G.isicam?' · Isıcam':''} · Profil: ${pAd2[G.profil]||''} · 3 Yatay Bölme</text>`;
+    return h;
+  }
+
+  // Cam balkon
+  const bolumler=bolumHesapla(p);
+  const topG=bolumler.reduce((s,b)=>s+b.gen,0);
+  const sc=DW/topG;
+  const DKALIN=6, DINCE=2, DKAPI=4; // dış kalin, iç ince, kapı çıtası orta kalınlık
+
+  let h=manzaraBg(W,H);
+
+  // Ölçü çizgileri
+  h+=`<line x1="${PL}" y1="${PT-13}" x2="${PL+DW}" y2="${PT-13}" stroke="${textR}" stroke-width="0.8" opacity=".5"/>`;
+  h+=`<line x1="${PL}" y1="${PT-10}" x2="${PL}" y2="${PT-16}" stroke="${textR}" stroke-width="1.5" opacity=".7"/>`;
+  h+=`<line x1="${PL+DW}" y1="${PT-10}" x2="${PL+DW}" y2="${PT-16}" stroke="${textR}" stroke-width="1.5" opacity=".7"/>`;
+  h+=`<text x="${PL+DW/2}" y="${PT-17}" text-anchor="middle" fill="${textR}" font-size="11" font-family="Barlow Condensed" font-weight="700" opacity=".9">${p.gen} cm</text>`;
+  h+=`<line x1="${PL-14}" y1="${PT}" x2="${PL-14}" y2="${PT+DH}" stroke="${textR}" stroke-width="0.8" opacity=".5"/>`;
+  h+=`<text x="${PL-22}" y="${PT+DH/2}" text-anchor="middle" fill="${textR}" font-size="11" font-family="Barlow Condensed" font-weight="700" opacity=".9" transform="rotate(-90 ${PL-22} ${PT+DH/2})">${p.yuk} cm</text>`;
+
+  // Zemin
+  h+=`<rect x="${PL-3}" y="${PT+DH+1}" width="${DW+6}" height="5" fill="${pr.s}" rx="2" opacity=".8"/>`;
+
+  // DIŞ ÇERÇEVE — KALIN
+  h+=`<rect x="${PL}" y="${PT}" width="${DW}" height="${DH}" fill="none" stroke="${pr.f}" stroke-width="${DKALIN}" rx="1"/>`;
+  h+=`<rect x="${PL+1}" y="${PT+1}" width="${DW-2}" height="${DH*0.22}" fill="${pr.hi}" opacity=".07" rx="1"/>`;
+
+  // Bölümler — önce cam sonra çıtalar (doğru katman sırası)
+  // Kanat numaralandırma — açılma yönüne göre
+  const hareketliIdxler = bolumler.map((b,i)=>b.tip==='hareketli'?i:-1).filter(i=>i>=0);
+  const kanatNumarasi = {}; // bolum index → kanat no
+  if(p.yon==='sag'||p.yon==='ortadan'){
+    // Sağa açılan: en sağdaki 1, sola doğru artar
+    hareketliIdxler.slice().reverse().forEach((idx,n)=>{ kanatNumarasi[idx]=n+1; });
+  } else {
+    // Sola açılan: en soldaki 1, sağa doğru artar
+    hareketliIdxler.forEach((idx,n)=>{ kanatNumarasi[idx]=n+1; });
+  }
+
+  let x=PL;
+  bolumler.forEach((b,i)=>{
+    const bw=b.gen*sc;
+    const camFill=CAM_FILL[G.cam]||CAM_FILL.fume;
+    const camStr=CAM_STR[G.cam]||CAM_STR.fume;
+
+    if(b.tip==='sabit'){
+      h+=`<rect x="${x+DINCE}" y="${PT+DINCE}" width="${bw-DINCE*2}" height="${DH-DINCE*2}" fill="${camFill}" stroke="${camStr}" stroke-width="0.8"/>`;
+      h+=`<line x1="${x+6}" y1="${PT+6}" x2="${x+bw-6}" y2="${PT+DH-6}" stroke="${camStr}" stroke-width="0.8" opacity=".35"/>`;
+      h+=`<line x1="${x+bw-6}" y1="${PT+6}" x2="${x+6}" y2="${PT+DH-6}" stroke="${camStr}" stroke-width="0.8" opacity=".35"/>`;
+      h+=`<text x="${x+bw/2}" y="${PT+DH/2+4}" text-anchor="middle" fill="${pr.f}" font-size="9" font-family="Barlow Condensed" font-weight="900" opacity=".75" letter-spacing="1">SABİT</text>`;
+      h+=`<text x="${x+bw/2}" y="${PT+DH+18}" text-anchor="middle" fill="${textR}" font-size="9" font-family="Barlow Condensed" font-weight="700" opacity=".55">${b.gen.toFixed(0)}</text>`;
+    } else {
+      h+=`<rect x="${x+DINCE}" y="${PT+DINCE}" width="${bw-DINCE*2}" height="${DH-DINCE*2}" fill="${camFill}" stroke="${camStr}" stroke-width="0.6"/>`;
+      h+=`<rect x="${x+DINCE+2}" y="${PT+DINCE+2}" width="${Math.max(2,bw*0.09)}" height="${DH-DINCE*2-4}" fill="rgba(255,255,255,0.07)" rx="1"/>`;
+      if(G.isicam){
+        h+=`<rect x="${x+DINCE+4}" y="${PT+DINCE+4}" width="${bw-DINCE*2-8}" height="${DH-DINCE*2-8}" fill="none" stroke="${camStr}" stroke-width="0.5" opacity=".4"/>`;
+      }
+      // Ok (açılma yönü)
+      if(b.acilan){
+        const mx=x+bw/2, my=PT+DH/2, al=Math.min(bw*0.28,20);
+        const goSag=(p.yon==='sag'&&i===bolumler.length-1)||(p.yon==='ortadan'&&i>0);
+        if(goSag){
+          h+=`<path d="M${mx-al},${my} L${mx+al},${my}" stroke="${pr.f}" stroke-width="2" opacity=".8"/>`;
+          h+=`<path d="M${mx+al-6},${my-5} L${mx+al},${my} L${mx+al-6},${my+5}" stroke="${pr.f}" stroke-width="2" fill="none" opacity=".8"/>`;
+        } else {
+          h+=`<path d="M${mx+al},${my} L${mx-al},${my}" stroke="${pr.f}" stroke-width="2" opacity=".8"/>`;
+          h+=`<path d="M${mx-al+6},${my-5} L${mx-al},${my} L${mx-al+6},${my+5}" stroke="${pr.f}" stroke-width="2" fill="none" opacity=".8"/>`;
+        }
+      }
+      // Alt: cm + kanat numarası
+      const kNo = kanatNumarasi[i];
+      h+=`<text x="${x+bw/2}" y="${PT+DH+18}" text-anchor="middle" fill="${textR}" font-size="9.5" font-family="Barlow Condensed" font-weight="700" opacity=".65">${b.gen.toFixed(0)}</text>`;
+      if(kNo!==undefined){
+        h+=`<text x="${x+bw/2}" y="${PT+DH+30}" text-anchor="middle" fill="${textR}" font-size="8.5" font-family="Barlow Condensed" font-weight="900" opacity=".45">K${kNo}</text>`;
+      }
+    }
+    x+=bw;
+  });
+
+  // Çıtalar — ikinci geçiş (cam üstüne çizilsin)
+  x=PL;
+  bolumler.forEach((b,i)=>{
+    const bw=b.gen*sc;
+    if(i<bolumler.length-1){
+      // Açılan kanatla bir sonraki arasındaki çıta mı?
+      const buAcilan=b.tip==='hareketli'&&b.acilan;
+      const sonrakiAcilan=bolumler[i+1]?.tip==='hareketli'&&bolumler[i+1]?.acilan;
+      const kapiCitasi=buAcilan||sonrakiAcilan;
+
+      if(kapiCitasi){
+        // KALIN çıta
+        const citaW=DKAPI+2;
+        const citaX=x+bw-citaW/2;
+        h+=`<rect x="${citaX}" y="${PT}" width="${citaW}" height="${DH}" fill="${pr.f}" opacity=".95"/>`;
+        h+=`<rect x="${citaX}" y="${PT}" width="1.5" height="${DH}" fill="${pr.hi}" opacity=".45"/>`;
+
+        // PİMAPEN TARZI KOL — T şeklinde
+        const kolX=citaX+citaW/2;
+        const kolMY=PT+DH*0.48;
+        const kolH=Math.min(DH*0.22,38); // kol boyutu
+        const kolW=Math.min(citaW+8,14); // kol gövde genişliği
+
+        // Kol gövdesi (dikey)
+        h+=`<rect x="${kolX-kolW/2}" y="${kolMY-kolH/2}" width="${kolW}" height="${kolH}" fill="${pr.hi}" rx="${kolW/2}" stroke="${pr.s}" stroke-width="1.2"/>`;
+        // Kol başlığı (yatay T kısmı)
+        const baslikW=kolW*2.2, baslikH=kolW*0.8;
+        h+=`<rect x="${kolX-baslikW/2}" y="${kolMY-kolH/2-baslikH}" width="${baslikW}" height="${baslikH}" fill="${pr.hi}" rx="${baslikH/2}" stroke="${pr.s}" stroke-width="1.2"/>`;
+        // Alt topuz
+        h+=`<ellipse cx="${kolX}" cy="${kolMY+kolH/2}" rx="${kolW/2}" ry="${kolW/3}" fill="${pr.hi}" stroke="${pr.s}" stroke-width="1"/>`;
+        // Orta vida
+        h+=`<circle cx="${kolX}" cy="${kolMY}" r="2" fill="${pr.s}" opacity=".7"/>`;
+        // Kol parlaklığı
+        h+=`<rect x="${kolX-kolW/2+1.5}" y="${kolMY-kolH/2+2}" width="${kolW/3}" height="${kolH-4}" fill="${pr.hi}" opacity=".5" rx="${kolW/4}"/>`;
+      } else {
+        // İNCE çıta
+        h+=`<rect x="${x+bw-DINCE/2}" y="${PT}" width="${DINCE}" height="${DH}" fill="${pr.f}" opacity=".85"/>`;
+      }
+    }
+    x+=bw;
+  });
+
+  // KOMBİ
+  if(p.kombi){
+    const kxcm=p.kombiX||50, kycm=p.kombiY||30;
+    const kx=p.kombiYon==='sol'?PL+(kxcm/topG)*DW:PL+DW-(kxcm/topG)*DW;
+    const ky=PT+DH-(kycm/p.yuk)*DH;
+    const kxRel=(kx-PL)/DW*topG;
+    let kKanat='?',cumX=0;
+    for(let i=0;i<bolumler.length;i++){if(kxRel>=cumX&&kxRel<=cumX+bolumler[i].gen){kKanat=bolumler[i].tip==='sabit'?'Sabit':(kanatNumarasi[i]!==undefined?'K'+kanatNumarasi[i]:'?');break;}cumX+=bolumler[i].gen;}
+    h+=`<line x1="${p.kombiYon==='sol'?PL:PL+DW}" y1="${ky}" x2="${kx+(p.kombiYon==='sol'?-15:15)}" y2="${ky}" stroke="#f85149" stroke-width="0.8" stroke-dasharray="3,3" opacity=".6"/>`;
+    h+=`<line x1="${kx}" y1="${PT+DH}" x2="${kx}" y2="${ky+15}" stroke="#f85149" stroke-width="0.8" stroke-dasharray="3,3" opacity=".6"/>`;
+    h+=`<circle cx="${kx}" cy="${ky}" r="14" fill="rgba(255,255,255,0.78)" stroke="#f85149" stroke-width="2" stroke-dasharray="5,3"/>`;
+    h+=`<circle cx="${kx}" cy="${ky}" r="5" fill="rgba(248,81,73,0.25)" stroke="#f85149" stroke-width="1.5"/>`;
+    const lx=p.kombiYon==='sol'?kx+18:kx-18;
+    const anc=p.kombiYon==='sol'?'start':'end';
+    h+=`<text x="${lx}" y="${ky-6}" fill="#f85149" font-size="9" font-family="Barlow Condensed" font-weight="900" text-anchor="${anc}">KOMBİ · ${kKanat}</text>`;
+    h+=`<text x="${lx}" y="${ky+6}" fill="#f85149" font-size="8" font-family="Barlow" opacity=".9" text-anchor="${anc}">${p.kombiYon==='sol'?'←':'→'}${kxcm}cm ↑${kycm}cm</text>`;
+  }
+
+  // KLİMA
+  if(p.klima){
+    const lxcm=p.klimaX||200, lycm=p.klimaY||180;
+    const lx=p.klimaYon==='sol'?PL+(lxcm/topG)*DW:PL+DW-(lxcm/topG)*DW;
+    const ly=PT+DH-(lycm/p.yuk)*DH;
+    const lxRel=(lx-PL)/DW*topG;
+    let lKanat='?',cumX2=0;
+    for(let i=0;i<bolumler.length;i++){if(lxRel>=cumX2&&lxRel<=cumX2+bolumler[i].gen){lKanat=bolumler[i].tip==='sabit'?'Sabit':(kanatNumarasi[i]!==undefined?'K'+kanatNumarasi[i]:'?');break;}cumX2+=bolumler[i].gen;}
+    h+=`<line x1="${p.klimaYon==='sol'?PL:PL+DW}" y1="${ly}" x2="${lx+(p.klimaYon==='sol'?-16:16)}" y2="${ly}" stroke="#58a6ff" stroke-width="0.8" stroke-dasharray="3,3" opacity=".6"/>`;
+    h+=`<line x1="${lx}" y1="${PT+DH}" x2="${lx}" y2="${ly+10}" stroke="#58a6ff" stroke-width="0.8" stroke-dasharray="3,3" opacity=".6"/>`;
+    h+=`<rect x="${lx-14}" y="${ly-8}" width="28" height="16" fill="rgba(88,166,255,0.15)" stroke="#58a6ff" stroke-width="1.5" stroke-dasharray="4,3" rx="2"/>`;
+    const llx=p.klimaYon==='sol'?lx+18:lx-18;
+    const anc=p.klimaYon==='sol'?'start':'end';
+    h+=`<text x="${llx}" y="${ly-5}" fill="#58a6ff" font-size="9" font-family="Barlow Condensed" font-weight="900" text-anchor="${anc}">KLİMA · ${lKanat}</text>`;
+    h+=`<text x="${llx}" y="${ly+7}" fill="#58a6ff" font-size="8" font-family="Barlow" opacity=".9" text-anchor="${anc}">${p.klimaYon==='sol'?'←':'→'}${lxcm}cm ↑${lycm}cm</text>`;
+  }
+
+  // MENFEZ — kombi ile aynı boyut, yuvarlak ızgara
+  if(p.menfez){
+    const mxcm=p.menfezX||100, mycm=p.menfezY||80;
+    const mx=p.menfezYon==='sol'?PL+(mxcm/topG)*DW:PL+DW-(mxcm/topG)*DW;
+    const my=PT+DH-(mycm/p.yuk)*DH;
+    const r=14; // kombi ile aynı yarıçap
+    const mxRel=(mx-PL)/DW*topG;
+    let mKanat='?',cumX3=0;
+    for(let i=0;i<bolumler.length;i++){if(mxRel>=cumX3&&mxRel<=cumX3+bolumler[i].gen){mKanat=bolumler[i].tip==='sabit'?'Sabit':(kanatNumarasi[i]!==undefined?'K'+kanatNumarasi[i]:'?');break;}cumX3+=bolumler[i].gen;}
+    // Kılavuz çizgiler
+    h+=`<line x1="${p.menfezYon==='sol'?PL:PL+DW}" y1="${my}" x2="${mx+(p.menfezYon==='sol'?-r-2:r+2)}" y2="${my}" stroke="${pr.f}" stroke-width="0.8" stroke-dasharray="3,3" opacity=".5"/>`;
+    h+=`<line x1="${mx}" y1="${PT+DH}" x2="${mx}" y2="${my+r+2}" stroke="${pr.f}" stroke-width="0.8" stroke-dasharray="3,3" opacity=".5"/>`;
+    // Dış halka — şeffaf dolgu (menfez)
+    h+=`<circle cx="${mx}" cy="${my}" r="${r}" fill="rgba(255,255,255,0.60)" stroke="${pr.f}" stroke-width="2"/>`;
+    // İç ızgara çizgileri (yatay)
+    for(let s=1;s<4;s++){
+      const dy=my-r+s*(r*2/4);
+      const dx=Math.sqrt(Math.max(0,r*r-(dy-my)*(dy-my)));
+      if(dx>1) h+=`<line x1="${mx-dx}" y1="${dy}" x2="${mx+dx}" y2="${dy}" stroke="${pr.s}" stroke-width="0.8" opacity=".6"/>`;
+    }
+    // İç ızgara çizgileri (dikey)
+    for(let s=1;s<4;s++){
+      const ddx=mx-r+s*(r*2/4);
+      const ddy=Math.sqrt(Math.max(0,r*r-(ddx-mx)*(ddx-mx)));
+      if(ddy>1) h+=`<line x1="${ddx}" y1="${my-ddy}" x2="${ddx}" y2="${my+ddy}" stroke="${pr.s}" stroke-width="0.8" opacity=".6"/>`;
+    }
+    const lx=p.menfezYon==='sol'?mx+r+5:mx-r-5;
+    const anc=p.menfezYon==='sol'?'start':'end';
+    h+=`<text x="${lx}" y="${my-6}" fill="${pr.f}" font-size="9" font-family="Barlow Condensed" font-weight="900" text-anchor="${anc}" opacity=".9">MENFEZ · ${mKanat}</text>`;
+    h+=`<text x="${lx}" y="${my+6}" fill="${pr.f}" font-size="8" font-family="Barlow" opacity=".8" text-anchor="${anc}">${p.menfezYon==='sol'?'←':'→'}${mxcm}cm ↑${mycm}cm</text>`;
+  }
+
+  const sAd={surgu:'Sürgülü',katlanir:'Katlanır',giyotin:'Giyotin'};
+  const cAd={mavi:'Mavi',seffaf:'Şeffaf',fume:'Füme',yesil:'Yeşil',kirmizi:'Kırmızı',diger:document.getElementById('camDiger')?.value||'Özel'};
+  const pAd={naturel:'Natürel',antrasit:'Antrasit',bronz:'Bronz',beyaz:'Beyaz',ahsap:'Ahşap',diger:document.getElementById('profilDiger')?.value||'Özel'};
+  h+=`<text x="${W/2}" y="${H-4}" text-anchor="middle" fill="${pr.f}" font-size="10" font-family="Barlow Condensed" font-weight="700" opacity=".4">${sAd[p.sistem]||''} · ${cAd[G.cam]||''} Cam${G.isicam?' · Isıcam':''} · Profil: ${pAd[G.profil]||''}</text>`;
+
+  return h;
+}
+
+function renderCizimler() {
+  const panel=document.getElementById('cizimPanel');
+  const gece=G.gorunum==='gece';
+  let html='';
+  G.parcalar.forEach((p,i)=>{
+    const baslik=G.parcalar.length>1?p.ad+' — ':'';
+    const bgRenk=gece?'background:#0d1117;border:1px solid #30363d':'background:#fff;border:1px solid #ccd4de';
+    const baslikRenk=gece?'color:#8b949e;border-bottom:1px solid #30363d':'color:#445;border-bottom:1px solid #dde4ec';
+    const pr=PROFIL_CFG[G.profil]||PROFIL_CFG.antrasit;
+    const sAd={surgu:'Sürgülü',katlanir:'Katlanır',giyotin:'Giyotin'};
+    const maxGen = Math.max(...G.parcalar.map(pp=>pp.gen));
+    const oranW = Math.max(0.25, p.gen/maxGen);
+    html+=`<div style="${bgRenk};border-radius:12px;overflow:hidden;margin-bottom:10px">
+      <div style="padding:8px 12px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;${baslikRenk}">
+        <span>${baslik}${p.gen}×${p.yuk} cm &nbsp;·&nbsp; Dış Cephe Görünümü</span>
+        <span style="font-size:10px;opacity:.6">${p.tip==='sabit'?'Sabit Panel':((sAd[p.sistem]||'')+(G.isicam?' · Isıcam':''))}</span>
+      </div>
+      <svg viewBox="0 0 720 290" style="width:${Math.round(oranW*100)}%;min-width:180px;display:block">${cizParca(p,i)}</svg>
+    </div>`;
+  });
+  panel.innerHTML=html;
+}
+
+function renderAll(){
+  renderParcaTabs();
+  renderCizimler();
+}
+
+// ─── PDF ───
+// ─── ORTAK YARDIMCI ───
+function pdfVerileri(){
+  const musteri=document.getElementById('musteri').value||'—';
+  const tel=document.getElementById('tel').value||'—';
+  const tarih=document.getElementById('tarih').value||'—';
+  const birim=v('birimFiyat')||1800, mont=v('montaj')||2500;
+  const carpan=camCarpani();
+  const birimGercek=birim*carpan;
+  const cAd={mavi:'Mavi',seffaf:'Şeffaf',fume:'Füme',yesil:'Yeşil',kirmizi:'Kırmızı',diger:document.getElementById('camDiger')?.value||'Özel'};
+  const pAd={naturel:'Natürel',antrasit:'Antrasit',bronz:'Bronz',beyaz:'Beyaz',ahsap:'Ahşap',diger:document.getElementById('profilDiger')?.value||'Özel'};
+  let topAlan=0;
+  G.parcalar.forEach(p=>{ const yH=Math.max(p.yuk||220,160); topAlan+=(p.gen/100)*(yH/100); });
+  const toplam=topAlan*birimGercek+mont;
+  const svgEls=document.querySelectorAll('#cizimPanel svg');
+  const svgImglar=Array.from(svgEls).map(s=>'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(s)))));
+  const sistemler=[...new Set(G.parcalar.filter(p=>p.tip==='balkon').map(p=>SISTEM_AD[p.sistem]||p.sistem))].join(' / ');
+  const tipAd=G.parcalar.length===1?'Düz':G.parcalar.length===2?'L Tipi':'U Tipi';
+  const sipNo='SIP-'+Date.now().toString().slice(-6);
+  // Cam açıklaması
+  const renkliCamlar=['fume','mavi','yesil','kirmizi','diger'];
+  let camAciklama=cAd[G.cam]||'';
+  if(renkliCamlar.includes(G.cam)) camAciklama+=' (+%30)';
+  if(G.isicam) camAciklama+=' + Isıcam (+%40)';
+  return {musteri,tel,tarih,birim,birimGercek,carpan,mont,cAd,pAd,topAlan,toplam,svgImglar,sistemler,tipAd,sipNo,camAciklama};
+}
+
+const LOGO_SVG=`<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="44" height="44" rx="6" fill="#F5C400"/>
+  <rect x="10" y="28" width="4" height="10" fill="#111"/>
+  <rect x="17" y="22" width="4" height="16" fill="#111"/>
+  <rect x="24" y="16" width="4" height="22" fill="#111"/>
+  <rect x="10" y="28" width="18" height="3" fill="#111"/>
+</svg>`;
+
+function firmaBaslik(tarih, sipNo) {
+  return `
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px">
+    <!-- Sol: Logo + Firma Adı -->
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="background:#F5C400;border-radius:8px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        ${LOGO_SVG}
+      </div>
+      <div>
+        <div style="font-size:22px;font-weight:900;letter-spacing:-0.5px;line-height:1.1">BİGA TAMİR</div>
+        <div style="font-size:11px;color:#555;margin-top:2px">Ev Tamir Hizmetleri</div>
+        <div style="font-size:11px;color:#333;margin-top:3px">📞 0541 345 00 17 &nbsp;·&nbsp; 🌐 bigatamir.com</div>
+      </div>
+    </div>
+    <!-- Sağ: Belge no + tarih -->
+    <div style="text-align:right">
+      <div style="font-size:9px;color:#888;text-transform:uppercase;letter-spacing:1px">Belge No</div>
+      <div style="font-size:18px;font-weight:900;color:#F5C400;text-shadow:0 1px 0 #ccc">${sipNo}</div>
+      <div style="font-size:11px;color:#666;margin-top:2px">${tarih}</div>
+    </div>
+  </div>
+  <div style="height:4px;background:linear-gradient(90deg,#F5C400,#111,#F5C400);border-radius:2px;margin-bottom:16px"></div>`;
+}
+
+// ─── MÜŞTERİ TEKLİF PDF ───
+function pdfIndir(){
+  const d=pdfVerileri();
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>Cam Balkon Teklif — ${d.musteri}</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;color:#111;padding:24px 28px;max-width:780px;margin:0 auto;background:#fff}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+    .kart{background:#f8f9fb;border-radius:8px;padding:11px 14px;border-left:4px solid #F5C400}
+    .kart h3{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:7px;font-weight:800}
+    .kart p{margin-bottom:4px;font-size:13px;line-height:1.5}
+    .cizim-wrap{background:#f0f4f8;border-radius:8px;padding:8px;margin:10px 0;text-align:center}
+    .cizim-wrap img{max-height:185px;object-fit:contain;border-radius:6px}
+    .fiyat-blok{background:#111;color:#fff;border-radius:10px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+    .fiyat-blok .label{font-size:12px;opacity:.75;line-height:1.5}
+    .fiyat-blok .tutar{font-size:28px;font-weight:900;color:#F5C400}
+    .bilgi{background:#fffbea;border:1px solid #F5C400;border-radius:8px;padding:10px 14px;font-size:12px;color:#444;line-height:1.9;margin-bottom:12px}
+    .footer{border-top:2px solid #F5C400;padding-top:10px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#666}
+    .footer-logo{font-weight:900;font-size:14px;color:#111}
+    .print-btn{margin-top:16px;text-align:center}
+    @media print{.print-btn{display:none}body{padding:15px}}
+  </style></head><body>
+  ${firmaBaslik(d.tarih, d.sipNo)}
+  <div style="font-size:13px;font-weight:800;color:#111;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">📋 MÜŞTERİ TEKLİFİ — CAM BALKON</div>
+  <div class="g2">
+    <div class="kart"><h3>Müşteri Bilgileri</h3>
+      <p><b>${d.musteri}</b></p>
+      <p>📞 ${d.tel}</p>
+    </div>
+    <div class="kart"><h3>Sistem Özeti</h3>
+      <p><b>Tip:</b> ${d.tipAd} Cam Balkon</p>
+      <p><b>Sistem:</b> ${d.sistemler||'—'}</p>
+      <p><b>Cam:</b> ${d.camAciklama}</p>
+      <p><b>Profil:</b> ${d.pAd[G.profil]||''}</p>
+    </div>
+  </div>
+  <div class="g2" style="margin-bottom:0">
+    ${G.parcalar.map((p,i)=>{
+      if(p.tip==='sabit'){
+        return `<div class="kart"><h3>${p.ad}</h3><p>Sabit Cam Panel · ${p.sabitYon==='yatay'?'Yatay':'Dikey'}</p></div>`;
+      }
+      const bolumler=bolumHesapla(p);
+      const kanatSayisi=bolumler.filter(b=>b.tip==='hareketli').length;
+      const ozelVar=[p.kombi&&'Kombi Deliği',p.klima&&'Klima Çıkışı',p.menfez&&'Menfez'].filter(Boolean).join(', ');
+      return `<div class="kart">
+        <h3>${p.ad}</h3>
+        <p><b>${SISTEM_AD[p.sistem]||''} Cam Balkon</b></p>
+        <p>${kanatSayisi} Kapak · ${p.yon==='sag'?'Sağa Açılır':p.yon==='sol'?'Sola Açılır':'Ortadan Açılır'}</p>
+        ${ozelVar?`<p style="font-size:11px;color:#888">${ozelVar}</p>`:''}
+      </div>`;
+    }).join('')}
+  </div>
+  <div class="cizim-wrap">
+    ${d.svgImglar.map(src=>`<img src="${src}" alt="Teknik Çizim" style="max-width:100%;max-height:185px"/>`).join(' &nbsp; ')}
+  </div>
+  <div class="fiyat-blok">
+    <div class="label">Toplam Teklif Tutarı<br><span style="font-size:10px;opacity:.6">KDV Dahil Değildir</span></div>
+    <div class="tutar">${fmt(d.toplam)}</div>
+  </div>
+  <div class="bilgi">
+    ✅ Montaj işçiliği dahildir &nbsp;·&nbsp; 🛡️ 2 yıl montaj garantisi &nbsp;·&nbsp; ⏳ Teklif geçerlilik: 15 gün<br>
+    📋 Belirtilen fiyatlara KDV dahil değildir &nbsp;·&nbsp; Renk ve model onayından sonra sipariş kesinleşir
+  </div>
+  <div class="footer">
+    <div>
+      <div class="footer-logo">BİGA TAMİR</div>
+      <div>📞 0541 345 00 17 &nbsp;·&nbsp; 🌐 bigatamir.com</div>
+    </div>
+    <div style="text-align:right;color:#aaa">${d.tarih} · ${d.sipNo}</div>
+  </div>
+  <div class="print-btn">
+    <button onclick="window.print()" style="background:#111;color:#F5C400;border:none;padding:11px 30px;border-radius:8px;font-size:14px;cursor:pointer;font-weight:900;letter-spacing:.5px">📥 PDF Kaydet / Yazdır</button>
+  </div>
+  </body></html>`);
+  w.document.close();
+}
+
+// ─── İMALAT PDF ───
+function imalatPdfIndir(){
+  const d=pdfVerileri();
+  const mAd=d.musteri.trim().split(' ');
+  const gizliAd=mAd.map((k,i)=>i===mAd.length-1&&mAd.length>1?k[0]+'***':k).join(' ');
+
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>İmalat Formu — ${d.sipNo}</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;color:#111;padding:24px 28px;max-width:780px;margin:0 auto;background:#fff}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+    .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+    .kart{background:#f8f9fb;border-radius:8px;padding:11px 14px;border-left:4px solid #111}
+    .kart.sarı{border-left-color:#F5C400}
+    .kart h3{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:6px;font-weight:800}
+    .kart p{margin-bottom:3px;font-size:12px;line-height:1.5}
+    .kart p b{color:#111}
+    .ust-serit{background:#111;color:#fff;border-radius:8px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+    .ust-serit .baslik{font-size:13px;font-weight:900;letter-spacing:.5px}
+    .ust-serit .no{font-size:18px;font-weight:900;color:#F5C400}
+    .cizim-wrap{background:#1a1f2e;border-radius:8px;padding:8px;margin:10px 0;text-align:center}
+    .cizim-wrap img{max-height:190px;object-fit:contain;border-radius:6px}
+    .ozet-serit{background:#F5C400;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;font-weight:700;color:#111}
+    .detay-tablo{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12px}
+    .detay-tablo th{background:#111;color:#fff;padding:7px 10px;text-align:left;font-size:11px}
+    .detay-tablo td{padding:7px 10px;border-bottom:1px solid #eee;vertical-align:top}
+    .detay-tablo tr:nth-child(even) td{background:#f8f9fb}
+    .footer{border-top:3px solid #F5C400;padding-top:10px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#666}
+    .print-btn{margin-top:16px;text-align:center}
+    @media print{.print-btn{display:none}body{padding:15px}}
+  </style></head><body>
+  ${firmaBaslik(d.tarih, d.sipNo)}
+
+  <div class="ust-serit">
+    <div class="baslik">🔧 İMALAT / SİPARİŞ FORMU</div>
+    <div class="no">${d.sipNo}</div>
+  </div>
+
+  <div class="g2">
+    <div class="kart sarı">
+      <h3>Genel Bilgiler</h3>
+      <p><b>Tip:</b> ${d.tipAd} Cam Balkon</p>
+      <p><b>Cam:</b> ${d.camAciklama}</p>
+      <p><b>Profil:</b> ${d.pAd[G.profil]||''}</p>
+      <p><b>Toplam Alan:</b> ${d.topAlan.toFixed(2)} m²</p>
+    </div>
+    <div class="kart">
+      <h3>Müşteri Ref</h3>
+      <p><b>${gizliAd}</b></p>
+      <p style="color:#aaa;font-size:11px">Müşteri detayları gizlenmiştir</p>
+      <p style="margin-top:6px"><b>Sipariş:</b> ${d.sipNo}</p>
+      <p><b>Tarih:</b> ${d.tarih}</p>
+    </div>
+  </div>
+
+  <table class="detay-tablo">
+    <tr><th>Parça</th><th>Ölçü</th><th>Sistem / Detay</th><th>Özel Durumlar</th></tr>
+    ${G.parcalar.map(p=>{
+      const bolumler=bolumHesapla(p);
+      const kanatSayisi=bolumler.filter(b=>b.tip==='hareketli').length;
+      const kanatGen=(bolumler.find(b=>b.tip==='hareketli')?.gen||0).toFixed(1);
+      const ozeller=[];
+      if(p.tip==='balkon'){
+        if(p.solSabit) ozeller.push(`Sol Sabit: ${p.solSabitGen}cm`);
+        if(p.sagSabit) ozeller.push(`Sağ Sabit: ${p.sagSabitGen}cm`);
+        if(p.kombi) ozeller.push(`🔧 Kombi: ${p.kombiYon==='sol'?'Soldan':'Sağdan'} ${p.kombiX}cm ↑${p.kombiY}cm`);
+        if(p.klima) ozeller.push(`❄️ Klima: ${p.klimaYon==='sol'?'Soldan':'Sağdan'} ${p.klimaX}cm ↑${p.klimaY}cm`);
+        if(p.menfez) ozeller.push(`⭕ Menfez: ${p.menfezYon==='sol'?'Soldan':'Sağdan'} ${p.menfezX}cm`);
+      }
+      const sistemDetay=p.tip==='sabit'
+        ?`Sabit Panel · ${p.sabitYon==='yatay'?'Yatay':'Dikey'}`
+        :`${SISTEM_AD[p.sistem]||''} · ${kanatSayisi} Kapak (${kanatGen}cm)<br>${p.yon==='sag'?'Sağa Açılır':p.yon==='sol'?'Sola Açılır':'Ortadan Açılır'}`;
+      return `<tr>
+        <td><b>${p.ad}</b></td>
+        <td><b>${p.gen}×${p.yuk} cm</b></td>
+        <td>${sistemDetay}</td>
+        <td style="font-size:11px">${ozeller.join('<br>')||'—'}</td>
+      </tr>`;
+    }).join('')}
+  </table>
+
+  <div class="cizim-wrap">
+    ${d.svgImglar.map(src=>`<img src="${src}" alt="Teknik Çizim" style="max-width:100%;max-height:190px"/>`).join(' &nbsp; ')}
+  </div>
+
+  <div class="ozet-serit">
+    📐 Toplam Alan: <b>${d.topAlan.toFixed(2)} m²</b> &nbsp;·&nbsp;
+    🎨 Profil: <b>${d.pAd[G.profil]||''}</b> &nbsp;·&nbsp;
+    🔷 Cam: <b>${d.camAciklama}</b>
+  </div>
+
+  <div class="footer">
+    <div>
+      <div style="font-weight:900;font-size:13px">BİGA TAMİR</div>
+      <div>📞 0541 345 00 17 &nbsp;·&nbsp; 🌐 bigatamir.com</div>
+    </div>
+    <div style="text-align:right;color:#aaa">${d.tarih} · ${d.sipNo}</div>
+  </div>
+  <div class="print-btn">
+    <button onclick="window.print()" style="background:#F5C400;color:#111;border:none;padding:11px 30px;border-radius:8px;font-size:14px;cursor:pointer;font-weight:900;letter-spacing:.5px">📥 İmalat PDF Kaydet</button>
+  </div>
+  </body></html>`);
+  w.document.close();
+}
+
+// ─── İMALAT FORMU → WHATSAPP ───
+function imalatFormuWa(){
+  const d=pdfVerileri();
+
+  // Müşteri adını gizle: "Ali Yılmaz" → "Ali Y***"
+  const mAd=d.musteri.trim().split(' ');
+  const gizliAd=mAd.map((k,i)=>i===mAd.length-1&&mAd.length>1?k[0]+'***':k).join(' ');
+
+  // Parça detayları
+  const parcaDetay=G.parcalar.map((p,i)=>{
+    if(p.tip==='sabit') return `▪ ${p.ad}: Sabit Panel ${p.gen}×${p.yuk}cm (${p.sabitYon==='yatay'?'Yatay':'Dikey'})`;
+    const bolumler=bolumHesapla(p);
+    const kanatSayisi=bolumler.filter(b=>b.tip==='hareketli').length;
+    const kanatGen=(bolumler.find(b=>b.tip==='hareketli')?.gen||0).toFixed(0);
+    let s=`▪ ${p.ad}: ${p.gen}×${p.yuk}cm · ${SISTEM_AD[p.sistem]||''} · ${kanatSayisi} kanat (${kanatGen}cm)\n`;
+    s+=`  Açılma: ${p.yon==='sag'?'Sağa':p.yon==='sol'?'Sola':'Ortadan'}`;
+    if(p.solSabit) s+=` · Sol Sabit: ${p.solSabitGen}cm`;
+    if(p.sagSabit) s+=` · Sağ Sabit: ${p.sagSabitGen}cm`;
+    if(p.kombi) s+=`\n  🔧 Kombi: ${p.kombiYon==='sol'?'Soldan':'Sağdan'} ${p.kombiX}cm ↑${p.kombiY}cm`;
+    if(p.klima) s+=`\n  ❄️ Klima: ${p.klimaYon==='sol'?'Soldan':'Sağdan'} ${p.klimaX}cm ↑${p.klimaY}cm`;
+    if(p.menfez) s+=`\n  ⭕ Menfez: ${p.menfezYon==='sol'?'Soldan':'Sağdan'} ${p.menfezX}cm`;
+    return s;
+  }).join('\n');
+
+  const msg=
+    `🏗️ *İMALAT SİPARİŞİ*\n`+
+    `━━━━━━━━━━━━━━━━\n`+
+    `📋 *Sipariş No:* ${d.sipNo}\n`+
+    `📅 *Tarih:* ${d.tarih}\n`+
+    `👤 *Müşteri Ref:* ${gizliAd}\n`+
+    `━━━━━━━━━━━━━━━━\n`+
+    `🏠 *Tip:* ${d.tipAd} Cam Balkon\n`+
+    `🔷 *Cam:* ${d.camAciklama}\n`+
+    `🎨 *Profil:* ${d.pAd[G.profil]||''}\n`+
+    `━━━━━━━━━━━━━━━━\n`+
+    `📐 *PARÇA DETAYLARI:*\n${parcaDetay}\n`+
+    `━━━━━━━━━━━━━━━━\n`+
+    `📊 *Toplam Alan:* ${d.topAlan.toFixed(2)} m²\n`+
+    `━━━━━━━━━━━━━━━━\n`+
+    `🏢 *Biga Tamir*\n📞 0541 345 00 17\n🌐 bigatamir.com`;
+
+  const url=`https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+}
+
+// ─── BAŞLAT ───
+G.parcalar.push(yeniParca(0));
+G.aktif=0;
+renderParcaForm();
+guncelle();
+</script>
+</body>
+</html>

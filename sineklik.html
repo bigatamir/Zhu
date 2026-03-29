@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f1923">
+<title>Sineklik — Biga Tamir</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1923;--card:#1a2535;--card2:#212f42;--border:#2a3d56;--accent:#8b5cf6;--green:#10b981;--red:#ef4444;--orange:#f59e0b;--text:#e2e8f0;--muted:#64748b;--font:'Outfit',system-ui,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;padding-bottom:70px}
+.header{background:linear-gradient(135deg,#1a2535,#0f1923);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.header h1{font-size:18px;font-weight:900}.header h1 span{color:var(--accent)}
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:57px;z-index:99}
+.tab{flex:1;padding:11px 4px;text-align:center;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;text-transform:uppercase;letter-spacing:.5px;font-family:var(--font)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.page{display:none;padding:14px}.page.active{display:block}
+input,select,textarea{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:15px;font-family:var(--font);outline:none;margin-bottom:10px;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:none;height:70px}
+.lbl{font-size:11px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.btn{border:none;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.btn:active{opacity:.8}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
+.btn-red{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.3)}
+.btn-full{width:100%;padding:14px;font-size:15px;margin-bottom:10px}
+.btn-sm{padding:7px 12px;font-size:12px}
+.btn-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.btn-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid var(--border)}
+.sec-title{font-size:13px;font-weight:900;color:var(--accent);letter-spacing:1px;margin-bottom:12px;text-transform:uppercase}
+.seg-bar{display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-bottom:10px}
+.seg-opt{flex:1;padding:9px 4px;text-align:center;font-size:12px;font-weight:700;cursor:pointer;background:var(--card);color:var(--muted);border-right:1px solid var(--border)}
+.seg-opt:last-child{border-right:none}
+.seg-opt.on{background:var(--accent);color:#fff}
+.urun-satir{background:rgba(139,92,246,.07);border:1px solid rgba(139,92,246,.2);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.tamir-satir{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.ek-satir{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.2);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.fiyat-kutu{background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(139,92,246,.05));border:1px solid rgba(139,92,246,.3);border-radius:14px;padding:16px;margin-bottom:12px;text-align:center}
+.fiyat-val{font-size:32px;font-weight:900;color:var(--accent)}
+.siparis-kart{background:var(--card);border-radius:12px;padding:14px;margin-bottom:8px;border:1px solid var(--border);border-left:4px solid var(--accent);cursor:pointer}
+.siparis-kart.s-tamamlandi{border-left-color:var(--green)}
+.siparis-kart.s-iptal{border-left-color:var(--red);opacity:.6}
+.chip{background:var(--card2);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600;display:inline-block}
+.chip.g{color:var(--green)}.chip.p{color:var(--accent)}.chip.r{color:var(--red)}.chip.b{color:#3b82f6}
+.durum-badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.durum-badge.teklif{background:rgba(139,92,246,.15);color:var(--accent)}
+.durum-badge.bekliyor{background:rgba(59,130,246,.15);color:#3b82f6}
+.durum-badge.tamamlandi{background:rgba(16,185,129,.15);color:var(--green)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;overflow-y:auto;padding:16px}
+.modal-bg.show{display:flex;align-items:flex-start;justify-content:center}
+.modal{background:var(--card);border-radius:16px;padding:20px;width:100%;max-width:480px;border:1px solid var(--border)}
+.modal-title{font-size:18px;font-weight:900;color:var(--accent);margin-bottom:16px}
+.modal-close{float:right;background:var(--card2);border:none;border-radius:8px;width:32px;height:32px;color:var(--muted);font-size:18px;cursor:pointer;margin-top:-4px}
+.oneri-liste{background:var(--card2);border-radius:10px;margin-top:-8px;margin-bottom:10px;border:1px solid var(--border);overflow:hidden}
+.oneri-item{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border);font-size:14px}
+.oneri-item:last-child{border-bottom:none}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid var(--border);color:var(--text);padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:90vw}
+.toast.show{opacity:1}.toast.ok{border-color:var(--green);color:var(--green)}.toast.err{border-color:var(--red);color:var(--red)}
+.empty{text-align:center;padding:32px;color:var(--muted);font-size:13px}
+.renk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.renk-btn{padding:8px 4px;border-radius:8px;border:2px solid var(--border);background:var(--card);color:var(--text);font-size:11px;font-weight:700;cursor:pointer;text-align:center}
+.renk-btn.on{border-color:var(--accent);background:rgba(139,92,246,.15)}
+</style>
+</head>
+<body>
+<div class="header">
+  <div><h1>&#129442; <span>SİNEKLİK</span></h1><div style="font-size:10px;color:var(--muted)">Sipariş Sistemi</div></div>
+  <div style="font-size:11px;color:var(--muted);background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:5px 8px" id="tarihBadge"></div>
+</div>
+<div class="tabs">
+  <div class="tab active" onclick="goTab('yeni',this)">&#43; Yeni</div>
+  <div class="tab" onclick="goTab('liste',this)">&#128203; Kayıtlar</div>
+  <div class="tab" onclick="goTab('ayarlar',this)">&#9881; Fiyatlar</div>
+</div>
+
+<!-- YENİ -->
+<div class="page active" id="page-yeni">
+  <div class="card">
+    <div class="sec-title">&#128100; Müşteri</div>
+    <div class="lbl">Müşteri Adı *</div>
+    <input type="text" id="mAd" placeholder="Ahmet Yılmaz" oninput="mOneri(this.value,'mOneriL')" autocomplete="off">
+    <div id="mOneriL" class="oneri-liste" style="display:none"></div>
+    <div class="lbl">Telefon</div>
+    <input type="tel" id="mTel" placeholder="0555 000 00 00" oninput="mOneriTel(this.value,'mOneriT')" autocomplete="off">
+    <div id="mOneriT" class="oneri-liste" style="display:none"></div>
+    <input type="hidden" id="mId">
+    <div class="lbl">Adres</div>
+    <input type="text" id="mAdres" placeholder="Mahalle, sokak...">
+    <div class="btn-grid2">
+      <div><div class="lbl">Randevu</div><input type="date" id="randevuTarih"></div>
+      <div><div class="lbl">Saat</div><input type="time" id="randevuSaat"></div>
+    </div>
+  </div>
+
+  <!-- ÜRÜN EKLE -->
+  <div class="card">
+    <div class="sec-title">&#129442; Sineklik Ekle</div>
+    <div class="lbl">Tip</div>
+    <div class="seg-bar" id="tipBar">
+      <div class="seg-opt on" onclick="setTip('1725',this)">17x25</div>
+      <div class="seg-opt" onclick="setTip('pileli',this)">Pileli</div>
+      <div class="seg-opt" onclick="setTip('platin',this)">Platin</div>
+    </div>
+    <div class="lbl">Alt Tip</div>
+    <div class="seg-bar" id="altBar">
+      <div class="seg-opt on" onclick="setAlt('pencere',this)">&#129439; Pencere</div>
+      <div class="seg-opt" onclick="setAlt('kapi',this)">&#128682; Kapı</div>
+    </div>
+    <div id="yonWrap">
+      <div class="lbl">Yön (17x25)</div>
+      <div class="seg-bar" id="yonBar">
+        <div class="seg-opt on" onclick="setYon('sag',this)">&#9664; Sağ</div>
+        <div class="seg-opt" onclick="setYon('sol',this)">&#9654; Sol</div>
+      </div>
+    </div>
+    <div class="lbl">Kedi Tüllü</div>
+    <div class="seg-bar" id="kediBar">
+      <div class="seg-opt on" onclick="setKedi(false,this)">Hayır</div>
+      <div class="seg-opt" onclick="setKedi(true,this)">&#128049; Evet (+ücret)</div>
+    </div>
+    <div class="btn-grid2" style="gap:8px;margin-bottom:6px">
+      <div><div class="lbl">En (cm)</div><input type="number" id="urunEn" placeholder="80" oninput="hesapla()" style="margin-bottom:0"></div>
+      <div><div class="lbl">Boy (cm)</div><input type="number" id="urunBoy" placeholder="120" oninput="hesapla()" style="margin-bottom:0"></div>
+    </div>
+    <div style="height:8px"></div>
+    <div id="pileliYonWrap" style="display:none">
+      <div class="lbl">Çalışma Yönü</div>
+      <div class="seg-bar" id="pileliYonBar">
+        <div class="seg-opt on" onclick="setPileliYon('yatay',this)">↔ Yatay (Sağa/Sola)</div>
+        <div class="seg-opt" onclick="setPileliYon('dikey',this)">↕ Dikey (Yukarı/Aşağı)</div>
+      </div>
+    </div>
+    <div class="btn-grid2" style="gap:8px">
+      <div>
+        <div class="lbl">Oda / Konum</div>
+        <select id="urunOdaSec" onchange="odaSecDegisti()" style="margin-bottom:0">
+          <option value="Salon">Salon</option>
+          <option value="Mutfak">Mutfak</option>
+          <option value="Yatak Odası">Yatak Odası</option>
+          <option value="Çocuk Odası">Çocuk Odası</option>
+          <option value="Banyo">Banyo</option>
+          <option value="Balkon">Balkon</option>
+          <option value="diğer">Diğer</option>
+        </select>
+        <input type="text" id="urunOda" placeholder="Oda / Konum yaz..." style="display:none;margin-bottom:0;margin-top:4px">
+      </div>
+      <div>
+        <div class="lbl">Adet</div>
+        <select id="urunAdetSec" onchange="adetSecDegisti()" style="margin-bottom:0">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="diğer">Diğer</option>
+        </select>
+        <input type="number" id="urunAdet" value="1" min="1" max="99" oninput="hesapla()" style="display:none;margin-bottom:0;margin-top:4px">
+      </div>
+    </div>
+    <div style="height:10px"></div>
+    <div class="lbl">Renk</div>
+    <div class="renk-grid" id="renkGrid"></div>
+    <div id="birimBilgi" style="font-size:12px;color:var(--muted);margin-bottom:10px"></div>
+    <button class="btn btn-primary btn-full" onclick="urunEkle()">&#43; Ürünü Listeye Ekle</button>
+    <div id="urunListesi"></div>
+  </div>
+
+  <!-- TAMİR -->
+  <div class="card">
+    <div class="sec-title">&#128295; Tül Değişimi / Tamir</div>
+    <div class="lbl">Tip</div>
+    <div class="seg-bar" id="tamirTipBar">
+      <div class="seg-opt on" onclick="setTamirTip('1725',this)">17x25</div>
+      <div class="seg-opt" onclick="setTamirTip('pileli',this)">Pileli</div>
+    </div>
+    <div class="lbl">Alt Tip</div>
+    <div class="seg-bar" id="tamirAltBar">
+      <div class="seg-opt on" onclick="setTamirAlt('pencere',this)">Pencere</div>
+      <div class="seg-opt" onclick="setTamirAlt('kapi',this)">Kapı</div>
+    </div>
+    <div class="btn-grid2">
+      <div><div class="lbl">En (cm)</div><input type="number" id="tamirEn" placeholder="80"></div>
+      <div><div class="lbl">Boy (cm)</div><input type="number" id="tamirBoy" placeholder="120"></div>
+    </div>
+    <div class="lbl">Aksesuar Dahil</div>
+    <div class="seg-bar" id="aksesuarBar">
+      <div class="seg-opt on" onclick="setAksesuar(false,this)">Hayır</div>
+      <div class="seg-opt" onclick="setAksesuar(true,this)">Evet (+ücret)</div>
+    </div>
+    <button class="btn btn-ghost btn-full" onclick="tamirEkle()">&#43; Tamir Ekle</button>
+    <div id="tamirListesi"></div>
+  </div>
+
+  <!-- EK HİZMETLER -->
+  <div class="card">
+    <div class="sec-title">&#128295; Ek Hizmetler</div>
+    <div class="btn-grid3" style="margin-bottom:10px">
+      <select id="ekHizmetSec" style="margin-bottom:0">
+        <option value="">-- Seç --</option>
+        <option>Tablo Asma</option><option>Mobilya Kurulum</option>
+        <option>Pencere Tamiri</option><option>Kapı Tamiri</option>
+        <option>Perde / Stor Asma</option><option>Diğer</option>
+      </select>
+      <input type="number" id="ekFiyat" placeholder="₺" style="margin-bottom:0" min="0">
+      <button class="btn btn-primary btn-sm" onclick="ekEkle()">&#43; Ekle</button>
+    </div>
+    <div id="ekListesi"></div>
+  </div>
+
+  <div class="card">
+    <div class="lbl">Notlar</div>
+    <textarea id="notlar" placeholder="Ek not..."></textarea>
+  </div>
+
+  <div class="fiyat-kutu">
+    <div style="font-size:12px;color:var(--muted);margin-bottom:6px">TOPLAM FİYAT</div>
+    <div class="fiyat-val" id="toplamFiyat">&#8378;0</div>
+    <div id="fiyatDetay" style="font-size:11px;color:var(--muted);margin-top:6px"></div>
+  </div>
+
+  <div class="btn-grid2">
+    <button class="btn btn-ghost" onclick="teklifKaydet()">&#128196; Teklif Ver</button>
+    <button class="btn btn-primary" onclick="siparisKaydet()">&#9989; Sipariş Al</button>
+  </div>
+  <button class="btn btn-full" style="background:rgba(37,211,102,.12);color:#25d366;border:1px solid rgba(37,211,102,.35);margin-bottom:8px" onclick="waToptanciSiparis()">📦 Toptancıya WA Sipariş Gönder</button>
+  <button class="btn btn-full btn-ghost" id="editIptalBtn" style="display:none" onclick="editIptal()">&#10006; İptal</button>
+</div>
+
+<!-- LİSTE -->
+<div class="page" id="page-liste">
+  <input placeholder="&#128269; Ara..." oninput="listeAra(this.value)" style="margin-bottom:10px">
+  <div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px">
+    <button class="btn btn-sm btn-primary" onclick="setFiltre('',this)">Tümü</button>
+    <button class="btn btn-sm btn-ghost" onclick="setFiltre('teklif',this)">Teklif</button>
+    <button class="btn btn-sm btn-ghost" onclick="setFiltre('bekliyor',this)">Sipariş</button>
+    <button class="btn btn-sm btn-ghost" onclick="setFiltre('tamamlandi',this)">Tamamlandı</button>
+  </div>
+  <div id="siparisListesi"></div>
+</div>
+
+<!-- AYARLAR -->
+<div class="page" id="page-ayarlar">
+  <div class="card">
+    <div class="sec-title">📦 Toptancı Bilgileri</div>
+    <div class="lbl">Sineklikçi WhatsApp No</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input type="tel" id="topTelInp" placeholder="905XXXXXXXXX — Başında 90 ile" style="flex:1;margin:0">
+      <button class="btn btn-primary btn-sm" onclick="topTelKaydet()">💾 Kaydet</button>
+    </div>
+    <div id="topTelMevcut" style="font-size:11px;color:var(--muted);margin-top:6px"></div>
+  </div>
+  <div class="card">
+    <div class="sec-title">Sineklik Fiyat Listesi</div>
+    <div id="fiyatAyarListesi"></div>
+    <button class="btn btn-primary btn-full" onclick="fiyatKaydet()" style="margin-top:10px">&#128190; Fiyatları Kaydet</button>
+  </div>
+</div>
+
+<!-- DETAY -->
+<div class="modal-bg" id="detayModal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('detayModal')">&#215;</button>
+  <div id="detayIcerik"></div>
+</div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+<div style="position:fixed;bottom:16px;left:16px;z-index:9999">
+  <a href="index.html" style="display:flex;align-items:center;gap:7px;background:rgba(15,25,35,.95);border:1px solid var(--border);color:#94a3b8;text-decoration:none;padding:9px 14px;border-radius:30px;font-size:12px;font-weight:700;box-shadow:0 4px 20px rgba(0,0,0,.5)">&#127968; Menü</a>
+</div>
+<div style="position:fixed;bottom:16px;right:16px;z-index:9999">
+  <a href="is-takip.html" style="display:flex;align-items:center;gap:7px;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.4);color:var(--accent);text-decoration:none;padding:9px 14px;border-radius:30px;font-size:12px;font-weight:700">&#128295; Tamir Defteri</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const sb=supabase.createClient(SURL,SKEY);
+const bugun=new Date();
+const fmt=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(n||0);
+const tStr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+function toast(msg,tip='ok'){const el=document.getElementById('toastEl');el.textContent=msg;el.className='toast show '+(tip==='err'?'err':'ok');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2500)}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function goTab(name,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(el)el.classList.add('active');
+  if(name==='liste')loadListe();
+  if(name==='ayarlar')renderFiyatAyar();
+}
+
+// ── DURUM ──
+let fiyatlar={}, musteriler=[], siparisler=[], urunler=[], tamirler=[], ekler=[], editId=null;
+let secTip='1725',secAlt='pencere',secYon='sag',secKedi=false,secAksesuar=false,secTamirTip='1725',secTamirAlt='pencere';
+let araFiltre='',durumFiltre='';
+
+const RENKLER=[
+  {id:'beyaz',   label:'Beyaz',   hex:'#f5f5f5'},
+  {id:'antrasit',label:'Antrasit',hex:'#37474f'},
+  {id:'8003',    label:'RAL 8003',hex:'#8B6914'},
+  {id:'bronz',   label:'Bronz',   hex:'#8C6D3F'},
+  {id:'naturel', label:'Natürel', hex:'#C8B89A'}
+];
+let secRenk='beyaz';
+
+async function init(){
+  const [mR,fR,tR]=await Promise.all([
+    sb.from('bt_musteriler').select('*').order('ad'),
+    sb.from('bt_ayarlar').select('value').eq('key','sineklik_fiyatlar').single(),
+    sb.from('bt_ayarlar').select('value').eq('key','toptan_sineklik_tel').single()
+  ]);
+  musteriler=mR.data||[];
+  if(fR.data?.value) fiyatlar={...DEFAULT_FIYATLAR,...fR.data.value};
+  else fiyatlar={...DEFAULT_FIYATLAR};
+  window._topTel=(typeof tR.data?.value==='string'?tR.data.value.replace(/"/g,''):'')||'';
+  renderRenkler();
+  hesapla();
+}
+
+const DEFAULT_FIYATLAR={
+  '1725_pencere_normal':{label:'17x25 Pencere — Normal',fiyat:350},
+  '1725_pencere_kedi':{label:'17x25 Pencere — Kedi Tüllü',fiyat:450},
+  '1725_kapi_normal':{label:'17x25 Kapı — Normal',fiyat:400},
+  '1725_kapi_kedi':{label:'17x25 Kapı — Kedi Tüllü',fiyat:500},
+  'pileli_pencere_normal':{label:'Pileli Pencere — Normal',fiyat:550},
+  'pileli_pencere_kedi':{label:'Pileli Pencere — Kedi Tüllü',fiyat:650},
+  'pileli_kapi_normal':{label:'Pileli Kapı — Normal',fiyat:600},
+  'pileli_kapi_kedi':{label:'Pileli Kapı — Kedi Tüllü',fiyat:700},
+  'platin_tek_normal':{label:'Platin Tek Sürgü — Normal',fiyat:800},
+  'platin_tek_kedi':{label:'Platin Tek Sürgü — Kedi Tüllü',fiyat:950},
+  'platin_cift_normal':{label:'Platin Çift Sürgü — Normal',fiyat:1000},
+  'platin_cift_kedi':{label:'Platin Çift Sürgü — Kedi Tüllü',fiyat:1150},
+  // Tül Değişimi / Tamir
+  'tamir_1725_pencere':{label:'17x25 Tül Değişimi — Pencere',fiyat:150},
+  'tamir_1725_kapi':{label:'17x25 Tül Değişimi — Kapı',fiyat:200},
+  'tamir_pileli_pencere':{label:'Pileli Tül Değişimi — Pencere',fiyat:200},
+  'tamir_pileli_kapi':{label:'Pileli Tül Değişimi — Kapı',fiyat:250},
+  // Aksesuar
+  'aksesuar_1725':{label:'17x25 Aksesuar Ücreti',fiyat:80},
+  'aksesuar_pileli':{label:'Pileli Aksesuar Ücreti',fiyat:100}
+};
+
+function getBF(tip,alt,kedi){
+  const key=tip+'_'+alt+'_'+(kedi?'kedi':'normal');
+  return Number(fiyatlar[key]?.fiyat||0);
+}
+
+
+// ── ODA / ADET DROPDOWN YARDIMCILARI ──
+function odaSecDegisti(){
+  const sec=document.getElementById('urunOdaSec').value;
+  const inp=document.getElementById('urunOda');
+  if(sec==='diğer'){
+    inp.style.display='block';
+    inp.value='';
+    inp.focus();
+  } else {
+    inp.style.display='none';
+    inp.value=sec;
+  }
+}
+function adetSecDegisti(){
+  const sec=document.getElementById('urunAdetSec').value;
+  const inp=document.getElementById('urunAdet');
+  if(sec==='diğer'){
+    inp.style.display='block';
+    inp.value='1';
+    inp.focus();
+  } else {
+    inp.style.display='none';
+    inp.value=sec;
+  }
+  hesapla();
+}
+function getOdaDeger(){
+  const sec=document.getElementById('urunOdaSec').value;
+  if(sec==='diğer') return document.getElementById('urunOda').value.trim()||'Diğer';
+  return sec;
+}
+function getAdetDeger(){
+  const sec=document.getElementById('urunAdetSec').value;
+  if(sec==='diğer') return parseInt(document.getElementById('urunAdet').value)||1;
+  return parseInt(sec)||1;
+}
+
+function renderRenkler(){
+  document.getElementById('renkGrid').innerHTML=RENKLER.map(r=>`<button class="renk-btn ${secRenk===r.id?'on':''}" onclick="setRenk('${r.id}',this)" style="border-color:${secRenk===r.id?'var(--accent)':'var(--border)'}">
+    <div style="width:16px;height:16px;border-radius:50%;background:${r.hex};margin:0 auto 4px;border:1px solid rgba(255,255,255,.15)"></div>${r.label}</button>`).join('');
+}
+function setRenk(r,el){secRenk=r;renderRenkler();hesapla()}
+
+function setTip(v,el){secTip=v;seg('tipBar',el);
+  document.getElementById('yonWrap').style.display=v==='1725'?'block':'none';
+  if(v==='platin'){
+    document.getElementById('altBar').innerHTML='<div class="seg-opt on" onclick="setAlt(\'tek\',this)">Tek Sürgü</div><div class="seg-opt" onclick="setAlt(\'cift\',this)">Çift Sürgü</div>';
+    secAlt='tek';
+    document.getElementById('pileliYonWrap').style.display='none';
+  } else {
+    document.getElementById('altBar').innerHTML='<div class="seg-opt on" onclick="setAlt(\'pencere\',this)">&#129439; Pencere</div><div class="seg-opt" onclick="setAlt(\'kapi\',this)">&#128682; Kapı</div>';
+    secAlt='pencere';
+    document.getElementById('pileliYonWrap').style.display=(v==='pileli')?'block':'none';
+  }
+  hesapla();
+}
+function setAlt(v,el){secAlt=v;seg('altBar',el);
+  if(secTip==='pileli') document.getElementById('pileliYonWrap').style.display=v==='pencere'?'block':'none';
+  hesapla();
+}
+let secPileliYon='yatay';
+function setPileliYon(v,el){secPileliYon=v;seg('pileliYonBar',el);}
+function setYon(v,el){secYon=v;seg('yonBar',el)}
+function setKedi(v,el){secKedi=v;seg('kediBar',el);hesapla()}
+function setAksesuar(v,el){secAksesuar=v;seg('aksesuarBar',el)}
+function setTamirTip(v,el){secTamirTip=v;seg('tamirTipBar',el)}
+function setTamirAlt(v,el){secTamirAlt=v;seg('tamirAltBar',el)}
+function seg(barId,activeEl){document.querySelectorAll('#'+barId+' .seg-opt').forEach(e=>e.classList.remove('on'));if(activeEl)activeEl.classList.add('on')}
+
+function hesapla(){
+  const bf=getBF(secTip,secAlt,secKedi);
+  const adet=getAdetDeger();
+  let birimFiyat=0,topFiyat=0;
+  if(secTip==='platin'){
+    const en=parseFloat(document.getElementById('urunEn').value)||0;
+    const boy=parseFloat(document.getElementById('urunBoy').value)||0;
+    const m2=(en/100)*(boy/100);
+    birimFiyat=bf; topFiyat=m2>0?Math.round(bf*m2*adet*100)/100:0;
+    document.getElementById('birimBilgi').textContent=m2>0?`${fmt(bf)}/m² × ${m2.toFixed(2)}m² × ${adet} = ${fmt(topFiyat)}`:`${fmt(bf)}/m² — En ve Boy girin`;
+  } else {
+    birimFiyat=bf; topFiyat=bf*adet;
+    const en=document.getElementById('urunEn').value;
+    const boy=document.getElementById('urunBoy').value;
+    document.getElementById('birimBilgi').textContent=`${fmt(bf)}/adet × ${adet} = ${fmt(topFiyat)}`+(en&&boy?` · ${en}×${boy}cm`:'');
+  }
+  // Genel toplam
+  const urunTop=urunler.reduce((s,u)=>s+(parseFloat(u.toplam_fiyat)||0),0);
+  const tamirTop=tamirler.reduce((s,t)=>s+(parseFloat(t.toplam_fiyat)||0),0);
+  const ekTop=ekler.reduce((s,e)=>s+(e.fiyat||0),0);
+  const toplam=urunTop+tamirTop+ekTop;
+  document.getElementById('toplamFiyat').textContent=fmt(toplam);
+  const det=[];
+  if(urunTop>0)det.push(`Ürünler: ${fmt(urunTop)}`);
+  if(tamirTop>0)det.push(`Tamir: ${fmt(tamirTop)}`);
+  if(ekTop>0)det.push(`Ek: ${fmt(ekTop)}`);
+  document.getElementById('fiyatDetay').textContent=det.join(' + ');
+  return toplam;
+}
+
+function urunEkle(){
+  const bf=getBF(secTip,secAlt,secKedi);
+  const adet=getAdetDeger();
+  const oda=getOdaDeger();
+  const renk=RENKLER.find(r=>r.id===secRenk);
+  const en=parseFloat(document.getElementById('urunEn').value)||null;
+  const boy=parseFloat(document.getElementById('urunBoy').value)||null;
+  let topFiyat=0;
+  if(secTip==='platin'){
+    if(!en||!boy){toast('En ve Boy girin!','err');return}
+    const m2=(en/100)*(boy/100);
+    topFiyat=Math.round(bf*m2*adet*100)/100;
+  } else {
+    topFiyat=bf*adet;
+  }
+  const yon=secTip==='pileli'&&secAlt==='pencere'?secPileliYon:(secTip==='1725'?secYon:null);
+  urunler.push({id:Date.now(),tip:secTip,alt:secAlt,yon,kedi:secKedi,adet,oda,en,boy,renk_id:secRenk,renk_label:renk?.label||'',birim_fiyat:bf,toplam_fiyat:topFiyat});
+  renderUrunler();hesapla();
+  toast('✅ Ürün eklendi');
+}
+function urunSil(id){urunler=urunler.filter(u=>u.id!==id);renderUrunler();hesapla()}
+function renderUrunler(){
+  const el=document.getElementById('urunListesi');
+  if(!urunler.length){el.innerHTML='';return}
+  el.innerHTML=`<div class="sec-title" style="margin-top:10px">Eklenen Ürünler (${urunler.length})</div>`+
+  urunler.map(u=>{
+    const r=RENKLER.find(x=>x.id===u.renk_id);
+    const tip=u.tip==='1725'?'17x25':u.tip==='pileli'?'Pileli':'Platin';
+    const alt=u.alt==='pencere'?'Pencere':u.alt==='kapi'?'Kapı':u.alt==='tek'?'Tek Sürgü':'Çift Sürgü';
+    return `<div class="urun-satir">
+      <div><div style="font-size:13px;font-weight:700">${u.oda} · ${tip} ${alt}${u.kedi?' + Kedi':''}${u.adet>1?' × '+u.adet+' adet':''}</div>
+      <div style="font-size:11px;color:var(--muted)">${r?r.label:''} ${u.en&&u.boy?'· '+u.en+'×'+u.boy+'cm':''}</div></div>
+      <div style="display:flex;align-items:center;gap:8px"><span class="chip p">${fmt(u.toplam_fiyat)}</span>
+      <button class="btn btn-red btn-sm" onclick="urunSil(${u.id})">&#215;</button></div>
+    </div>`;
+  }).join('');
+}
+
+function tamirEkle(){
+  // Önce tamir_ key'inden, yoksa ürün key'inden al
+  const tamirKey='tamir_'+secTamirTip+'_'+secTamirAlt;
+  const urunKey=secTamirTip+'_'+secTamirAlt+'_normal';
+  const kalem=fiyatlar[tamirKey]||fiyatlar[urunKey];
+  if(!kalem){toast('Bu tip için fiyat yok!','err');return}
+  const en=parseFloat(document.getElementById('tamirEn').value)||null;
+  const boy=parseFloat(document.getElementById('tamirBoy').value)||null;
+  const aksFiyat=secAksesuar?(parseFloat(fiyatlar['aksesuar_'+secTamirTip]?.fiyat)||( secTamirTip==='pileli'?100:80)):0;
+  tamirler.push({id:Date.now(),tip:secTamirTip,alt:secTamirAlt,en,boy,aksesuar:secAksesuar,toplam_fiyat:kalem.fiyat+aksFiyat,label:kalem.label});
+  document.getElementById('tamirEn').value='';
+  document.getElementById('tamirBoy').value='';
+  renderTamirler();hesapla();
+}
+function tamirSil(id){tamirler=tamirler.filter(t=>t.id!==id);renderTamirler();hesapla()}
+function renderTamirler(){
+  const el=document.getElementById('tamirListesi');
+  if(!tamirler.length){el.innerHTML='';return}
+  el.innerHTML=tamirler.map(t=>`<div class="tamir-satir">
+    <div><div style="font-size:13px;font-weight:700">${t.label}</div>
+    <div style="font-size:11px;color:var(--muted)">${t.en&&t.boy?t.en+'×'+t.boy+'cm':''}${t.aksesuar?' + Aksesuar':''}</div></div>
+    <div style="display:flex;align-items:center;gap:8px"><span class="chip p">${fmt(t.toplam_fiyat)}</span>
+    <button class="btn btn-red btn-sm" onclick="tamirSil(${t.id})">&#215;</button></div>
+  </div>`).join('');
+}
+
+function ekEkle(){
+  const ad=document.getElementById('ekHizmetSec').value;
+  const fiyat=parseFloat(document.getElementById('ekFiyat').value)||0;
+  if(!ad){toast('Seçin!','err');return}
+  ekler.push({id:Date.now(),ad,fiyat});
+  document.getElementById('ekHizmetSec').value='';
+  document.getElementById('ekFiyat').value='';
+  renderEkler();hesapla();
+}
+function ekSil(id){ekler=ekler.filter(e=>e.id!==id);renderEkler();hesapla()}
+function renderEkler(){
+  document.getElementById('ekListesi').innerHTML=ekler.map(e=>`<div class="ek-satir">
+    <div style="font-size:13px;font-weight:700">${e.ad}</div>
+    <div style="display:flex;align-items:center;gap:8px"><span class="chip p">${fmt(e.fiyat)}</span>
+    <button class="btn btn-red btn-sm" onclick="ekSil(${e.id})">&#215;</button></div>
+  </div>`).join('');
+}
+
+// ── MÜŞTERİ ──
+function mOneri(v,lid){
+  const q=(v||'').toLowerCase().trim(),el=document.getElementById(lid);
+  if(q.length<2){el.style.display='none';return}
+  const r=musteriler.filter(m=>(m.ad||'').toLowerCase().includes(q)).slice(0,5);
+  if(!r.length){el.style.display='none';return}
+  el.innerHTML=r.map(m=>`<div class="oneri-item" onclick="mSec(${m.id})"><b>${m.ad}</b><div style="font-size:11px;color:var(--muted)">${m.telefon||''}</div></div>`).join('');
+  el.style.display='block';
+}
+function mOneriTel(v,lid){
+  const q=(v||'').replace(/\D/g,''),el=document.getElementById(lid);
+  if(q.length<4){el.style.display='none';return}
+  const r=musteriler.filter(m=>(m.telefon||'').replace(/\D/g,'').includes(q)).slice(0,5);
+  if(!r.length){el.style.display='none';return}
+  el.innerHTML=r.map(m=>`<div class="oneri-item" onclick="mSec(${m.id})"><b>${m.ad}</b><div style="font-size:11px;color:var(--muted)">${m.telefon||''}</div></div>`).join('');
+  el.style.display='block';
+}
+function mSec(id){
+  const m=musteriler.find(x=>x.id===id);if(!m)return;
+  document.getElementById('mAd').value=m.ad||'';
+  document.getElementById('mTel').value=m.telefon||'';
+  document.getElementById('mId').value=m.id;
+  document.getElementById('mAdres').value=m.adres||'';
+  document.getElementById('mOneriL').style.display='none';
+  document.getElementById('mOneriT').style.display='none';
+}
+
+// ── KAYDET ──
+async function kaydet(durum){
+  const ad=(document.getElementById('mAd').value||'').trim();
+  if(!ad){toast('Müşteri adı girin!','err');return}
+  if(!urunler.length&&!tamirler.length){toast('En az bir ürün/tamir ekleyin!','err');return}
+  const toplam=hesapla();
+  const tel=document.getElementById('mTel').value.trim();
+  const adres=document.getElementById('mAdres').value.trim();
+  const tarih=document.getElementById('randevuTarih').value||tStr(bugun);
+  const saat=document.getElementById('randevuSaat').value||null;
+  const notlar=document.getElementById('notlar').value.trim();
+
+  let musteriId=parseInt(document.getElementById('mId').value)||null;
+  if(!musteriId){
+    const mev=musteriler.find(m=>(m.ad||'').toLowerCase()===ad.toLowerCase()||(tel&&m.telefon===tel));
+    if(mev){musteriId=mev.id;}
+    else{const {data:yM}=await sb.from('bt_musteriler').insert({ad,telefon:tel||null,adres:adres||null}).select().single();if(yM){musteriler.push(yM);musteriId=yM.id;}}
+  }
+
+  const urunSayisi=urunler.reduce((s,u)=>s+(u.adet||1),0);
+  const aciklama=`🪲 Sineklik — ${urunSayisi} adet${tamirler.length?' + '+tamirler.length+' tamir':''}`;
+
+  let isId;
+  if(editId){
+    await sb.from('bt_isler').update({musteri_id:musteriId,musteri_ad:ad,musteri_tel:tel||null,adres:adres||null,aciklama,notlar:notlar||null,durum:durum==='teklif'?'teklif':'bekliyor',tarih,saat,iscilik:toplam}).eq('id',editId);
+    isId=editId;
+  } else {
+    const {data:isK}=await sb.from('bt_isler').insert({modul:'sineklik',musteri_id:musteriId,musteri_ad:ad,musteri_tel:tel||null,adres:adres||null,aciklama,notlar:notlar||null,durum:durum==='teklif'?'teklif':'bekliyor',tarih,saat,iscilik:toplam}).select().single();
+    isId=isK?.id;
+  }
+
+  const sinPayload={is_id:isId,urunler_json:urunler,tamirler_json:tamirler,ekler_json:ekler};
+  if(editId){
+    const {data:mevS}=await sb.from('bt_sineklik').select('id').eq('is_id',isId).single();
+    if(mevS) await sb.from('bt_sineklik').update(sinPayload).eq('id',mevS.id);
+    else await sb.from('bt_sineklik').insert(sinPayload);
+  } else {
+    await sb.from('bt_sineklik').insert(sinPayload);
+  }
+
+  toast(durum==='teklif'?'📄 Teklif kaydedildi!':'✅ Sipariş alındı!');
+  formTemizle();
+  if(editId){editId=null;document.getElementById('editIptalBtn').style.display='none';}
+}
+function teklifKaydet(){kaydet('teklif')}
+function siparisKaydet(){kaydet('siparis')}
+
+function formTemizle(){
+  ['mAd','mTel','mAdres','notlar'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('mId').value='';
+  document.getElementById('randevuTarih').value='';
+  document.getElementById('randevuSaat').value='';
+  urunler=[];tamirler=[];ekler=[];
+  renderUrunler();renderTamirler();renderEkler();hesapla();
+}
+function editIptal(){editId=null;document.getElementById('editIptalBtn').style.display='none';formTemizle();toast('İptal edildi')}
+
+// ── LİSTE ──
+async function loadListe(){
+  const {data}=await sb.from('bt_isler').select('*,bt_sineklik(urunler_json,tamirler_json,ekler_json)').eq('modul','sineklik').order('tarih',{ascending:false}).order('id',{ascending:false});
+  siparisler=data||[];renderListe();
+}
+function setFiltre(d,el){durumFiltre=d;document.querySelectorAll('#page-liste .btn').forEach(b=>b.className='btn btn-sm btn-ghost');if(el)el.className='btn btn-sm btn-primary';renderListe()}
+function listeAra(v){araFiltre=(v||'').toLowerCase().trim();renderListe()}
+function renderListe(){
+  let liste=[...siparisler];
+  if(durumFiltre)liste=liste.filter(i=>i.durum===durumFiltre);
+  if(araFiltre)liste=liste.filter(i=>(i.musteri_ad||'').toLowerCase().includes(araFiltre)||(i.aciklama||'').toLowerCase().includes(araFiltre));
+  const el=document.getElementById('siparisListesi');
+  if(!liste.length){el.innerHTML='<div class="empty">Kayıt yok</div>';return}
+  el.innerHTML=liste.map(i=>{
+    const kalan=Math.max(0,(parseFloat(i.iscilik)||0)-(parseFloat(i.odenen)||0));
+    const d=i.durum||'bekliyor';
+    return `<div class="siparis-kart s-${d}" onclick="siparisDetay(${i.id})">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div style="font-size:15px;font-weight:700">${i.musteri_ad||'—'}</div>
+        <span class="durum-badge ${d}">${{teklif:'📄 Teklif',bekliyor:'📦 Sipariş',devam:'🔄 Devam',tamamlandi:'✅ Tamam',iptal:'❌ İptal'}[d]||d}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">${i.aciklama||'—'}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${i.iscilik>0?`<span class="chip p">${fmt(i.iscilik)}</span>`:''}
+        ${kalan>0?`<span class="chip r">-${fmt(kalan)} kaldı</span>`:i.odenen>0?`<span class="chip g">✓ Tahsil</span>`:''}
+        ${i.tarih?`<span class="chip b">📅 ${i.tarih}</span>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function siparisDetay(id){
+  const i=siparisler.find(x=>x.id===id);if(!i)return;
+  const sd=i.bt_sineklik||{};
+  const kalan=Math.max(0,(parseFloat(i.iscilik)||0)-(parseFloat(i.odenen)||0));
+  const d=i.durum||'bekliyor';
+  let urunHtml='';
+  (sd.urunler_json||[]).forEach(function(u){
+    const tip=u.tip==='1725'?'17x25':u.tip==='pileli'?'Pileli':'Platin';
+    const alt=u.alt==='pencere'?'Pencere':u.alt==='kapi'?'Kapi':u.alt==='tek'?'Tek Surgu':'Cift Surgu';
+    const olcu=u.en&&u.boy?' · '+u.en+'×'+u.boy+'cm':'';
+    const kedi=u.kedi?' + Kedi':'';
+    const adet=u.adet>1?' × '+u.adet+' adet':'';
+    urunHtml+='<div class="urun-satir"><div><b>'+(u.oda||'')+'</b> · '+tip+' '+alt+kedi+olcu+adet+'</div><span class="chip p">'+fmt(u.toplam_fiyat)+'</span></div>';
+  });
+  let tamirHtml='';
+  (sd.tamirler_json||[]).forEach(function(t){
+    tamirHtml+='<div class="tamir-satir"><b>'+t.label+'</b><span class="chip p">'+fmt(t.toplam_fiyat)+'</span></div>';
+  });
+  let html='';
+  html+='<div style="font-size:20px;font-weight:900;margin-bottom:2px">'+(i.musteri_ad||'—')+'</div>';
+  if(i.musteri_tel) html+='<div style="font-size:13px;color:var(--muted);margin-bottom:4px">📞 '+i.musteri_tel+'</div>';
+  if(i.adres) html+='<div style="font-size:12px;color:var(--muted);margin-bottom:4px">📍 '+i.adres+'</div>';
+  if(i.tarih) html+='<div style="font-size:12px;color:var(--muted);margin-bottom:10px">📅 '+i.tarih+(i.saat?' '+i.saat:'')+'</div>';
+  if(urunHtml) html+='<div class="sec-title">Ürünler</div>'+urunHtml;
+  if(tamirHtml) html+='<div class="sec-title" style="margin-top:8px">Tamirler</div>'+tamirHtml;
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0">';
+  html+='<div class="card" style="text-align:center;padding:10px"><div style="font-size:10px;color:var(--muted)">Toplam</div><div style="font-size:18px;font-weight:900;color:var(--accent)">'+fmt(i.iscilik)+'</div></div>';
+  html+='<div class="card" style="text-align:center;padding:10px"><div style="font-size:10px;color:var(--muted)">Kalan</div><div style="font-size:18px;font-weight:900;color:'+(kalan>0?'var(--red)':'var(--green)')+'">'+fmt(kalan)+'</div></div>';
+  html+='</div>';
+  html+='<div class="btn-grid2" style="margin-bottom:8px">';
+  html+='<button class="btn btn-primary btn-sm" onclick="isDuzenle('+i.id+')">✏️ Düzenle</button>';
+  html+='<button class="btn btn-green btn-sm" onclick="tamirhaneAc('+i.id+')">🔧 Tamir Defteri</button>';
+  html+='</div>';
+  html+='<div class="btn-grid3" style="margin-bottom:8px">';
+  html+='<button class="btn btn-ghost btn-sm" onclick="durumDegistir('+i.id+',\'tamamlandi\')">✅ Tamamla</button>';
+  html+='<button class="btn btn-ghost btn-sm" onclick="waGonder('+i.id+')">📱 WA</button>';
+  html+='<button class="btn btn-red btn-sm" onclick="sil('+i.id+')">🗑 Sil</button>';
+  html+='</div>';
+  html+='<button class="btn btn-full" style="background:rgba(37,211,102,.12);color:#25d366;border:1px solid rgba(37,211,102,.35)" onclick="waToptanciDetay('+i.id+')">📦 Toptancıya Sipariş Gönder (WA)</button>';
+  document.getElementById('detayIcerik').innerHTML=html;
+  openModal('detayModal');
+}
+
+async function waToptanciDetay(id){
+  var i=siparisler.find(function(x){return x.id===id});if(!i)return;
+  var TOPTAN_TEL=window._topTel||'';
+  if(!TOPTAN_TEL){toast('Toptanci no girilmemis! Fiyatlar sekmesine git.','err');return}
+  toast('⏳ Veriler alınıyor...');
+  // DB'den taze çek — cache boş olabilir
+  var sd={};
+  var res=await sb.from('bt_sineklik').select('*').eq('is_id',id).single();
+  if(res.data) sd=res.data;
+  var msg=waFormatSineklik(sd.urunler_json||[], sd.tamirler_json||[], i.musteri_ad);
+  window.open('https://wa.me/'+TOPTAN_TEL+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+function adGizle(ad){
+  if(!ad) return '—';
+  var parcalar=ad.trim().split(/\s+/);
+  if(parcalar.length===1) return parcalar[0]; // tek isim, olduğu gibi
+  return parcalar[0]+' '+parcalar.slice(1).map(function(p){return p.charAt(0)+'***';}).join(' ');
+}
+function waFormatSineklik(liste_urunler, liste_tamirler, musteri_ad){
+  var RENK_LABEL={'beyaz':'Beyaz','antrasit':'Antrasit','8003':'RAL 8003','bronz':'Bronz','naturel':'Natürel'};
+  var lines=['📦 *BİGA TAMİR*','*SİNEKLİK SİPARİŞ FORMU*','━━━━━━━━━━━━━━━━━━━━',''];
+  if(musteri_ad) lines.push('👤 Müşteri: '+adGizle(musteri_ad));
+  lines.push('');
+
+  // Renk bazlı grupla
+  var renkGruplari={};
+  var renkSirasi=[];
+  liste_urunler.forEach(function(u){
+    var rId=u.renk_id||'';
+    var rLbl=RENK_LABEL[rId]||u.renk_label||rId||'Belirtilmedi';
+    if(!renkGruplari[rLbl]){renkGruplari[rLbl]=[];renkSirasi.push(rLbl);}
+    renkGruplari[rLbl].push(u);
+  });
+
+  renkSirasi.forEach(function(renk){
+    lines.push('🔹 *'+renk.toUpperCase()+'*');
+    lines.push('');
+    renkGruplari[renk].forEach(function(u){
+      var tip=u.tip==='1725'?'17x25':u.tip==='pileli'?'Pileli':'Platin';
+      var alt=u.alt==='pencere'?'Pencere':u.alt==='kapi'?'Kapı':u.alt==='tek'?'Tek Sürgü':'Çift Sürgü';
+      var kedi=u.kedi?' + Kedi Tüllü':'';
+      // Yön: SADECE pileli pencerede yaz
+      var yon='';
+      if(u.tip==='pileli'&&u.alt==='pencere'){
+        if(u.yon==='yatay') yon=' (Yukarıdan Aşağıya)';
+        else if(u.yon==='dikey') yon=' (Yandan Yana)';
+      }
+      // Ölçü: 17x25 ve pileli'de yaz, platin'de zaten m² hesabı var
+      var olcu='';
+      if(u.tip==='1725'||u.tip==='pileli'){
+        if(u.en&&u.boy) olcu='  '+u.en+' × '+u.boy+' cm — '+(u.adet||1)+' adet';
+        else olcu='  '+(u.adet||1)+' adet';
+      } else {
+        // Platin
+        if(u.en&&u.boy) olcu='  '+u.en+' × '+u.boy+' cm — '+(u.adet||1)+' adet';
+        else olcu='  '+(u.adet||1)+' adet';
+      }
+      lines.push('• '+tip+' '+alt+kedi+yon);
+      lines.push(olcu);
+    });
+    lines.push('');
+  });
+
+  // Tamir — ek hizmetler YOK
+  if(liste_tamirler&&liste_tamirler.length){
+    lines.push('🔧 *TÜL DEĞİŞİMİ / TAMİR*');
+    liste_tamirler.forEach(function(t){
+      var olcu=t.en&&t.boy?(' — '+t.en+' × '+t.boy+' cm'):'';
+      lines.push('• '+t.label+olcu);
+    });
+    lines.push('');
+  }
+
+  // EK HİZMETLER YAZILMIYOR — toptancıyı ilgilendirmez
+
+  lines.push('━━━━━━━━━━━━━━━━━━━━');
+  lines.push('');
+  lines.push('⚠️ ÖNEMLİ NOT');
+  lines.push('Belirtilen tüm ölçüler net üretim ölçüsüdür.');
+  lines.push('');
+  lines.push('Biga Tamir');
+  lines.push('bigatamir.com');
+  lines.push('0541 345 00 17');
+  return lines.join('\n');
+}
+function waToptanciSiparis(){
+  var TOPTAN_TEL=window._topTel||'';
+  if(!TOPTAN_TEL){toast('Toptanci no girilmemis! Fiyatlar sekmesine git.','err');return}
+  if(!urunler.length&&!tamirler.length){toast('Once urun ekleyin!','err');return}
+  var musteri=document.getElementById('mAd').value.trim();
+  var msg=waFormatSineklik(urunler, tamirler, musteri);
+  window.open('https://wa.me/'+TOPTAN_TEL+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+async function isDuzenle(id){
+  const i=siparisler.find(x=>x.id===id);if(!i)return;
+  editId=id;
+  // DB'den taze veri çek
+  const {data:dbSin}=await sb.from('bt_sineklik').select('*').eq('is_id',id).single();
+  const sd=dbSin||i.bt_sineklik||{};
+  document.getElementById('mAd').value=i.musteri_ad||'';
+  document.getElementById('mTel').value=i.musteri_tel||'';
+  document.getElementById('mId').value=i.musteri_id||'';
+  document.getElementById('mAdres').value=i.adres||'';
+  document.getElementById('randevuTarih').value=i.tarih||'';
+  document.getElementById('randevuSaat').value=i.saat||'';
+  document.getElementById('notlar').value=i.notlar||'';
+  urunler=(sd.urunler_json||[]).map(u=>({...u,id:u.id||Date.now()+Math.random()}));
+  tamirler=(sd.tamirler_json||[]).map(t=>({...t,id:t.id||Date.now()+Math.random()}));
+  ekler=(sd.ekler_json||[]).map(e=>({...e,id:e.id||Date.now()+Math.random()}));
+  renderUrunler();renderTamirler();renderEkler();hesapla();
+  document.getElementById('editIptalBtn').style.display='block';
+  closeModal('detayModal');
+  goTab('yeni',document.querySelector('.tab'));
+  window.scrollTo({top:0,behavior:'smooth'});
+  toast('✅ Düzenleme modu — bilgiler yüklendi');
+}
+
+function tamirhaneAc(id){window.location.href=`is-takip.html?is_id=${id}&modul=sineklik`}
+
+async function durumDegistir(id,yeni){
+  await sb.from('bt_isler').update({durum:yeni}).eq('id',id);
+  siparisler=siparisler.map(x=>x.id===id?{...x,durum:yeni}:x);
+  closeModal('detayModal');renderListe();toast('✅ Güncellendi');
+}
+async function sil(id){
+  if(!confirm('Sil?'))return;
+  await sb.from('bt_isler').delete().eq('id',id);
+  siparisler=siparisler.filter(x=>x.id!==id);
+  closeModal('detayModal');renderListe();toast('🗑 Silindi');
+}
+function waGonder(id){
+  const i=siparisler.find(x=>x.id===id);if(!i)return;
+  const tel=(i.musteri_tel||'').replace(/\D/g,'');
+  if(!tel){toast('Telefon yok!','err');return}
+  const msg=`🪲 *Biga Tamir — Sineklik*\n\nSayın ${i.musteri_ad},\n\n${i.aciklama||'Sineklik siparişiniz'}\n💰 Toplam: ${fmt(i.iscilik)}\n\nTeşekkürler 🙏`;
+  const no=tel.startsWith('90')?tel:'90'+tel.replace(/^0/,'');
+  window.open('https://wa.me/'+no+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+// ── FIYAT AYARLARI ──
+function renderFiyatAyar(){
+  const telEl=document.getElementById('topTelInp');
+  const telMev=document.getElementById('topTelMevcut');
+  if(telEl&&window._topTel){telEl.value=window._topTel;if(telMev)telMev.textContent='✅ Kayıtlı: +'+window._topTel;}
+
+  // Gruplu render: Ürün fiyatları + Tamir/Aksesuar fiyatları
+  const urunKeys=['1725_pencere_normal','1725_pencere_kedi','1725_kapi_normal','1725_kapi_kedi',
+    'pileli_pencere_normal','pileli_pencere_kedi','pileli_kapi_normal','pileli_kapi_kedi',
+    'platin_tek_normal','platin_tek_kedi','platin_cift_normal','platin_cift_kedi'];
+  const tamirKeys=['tamir_1725_pencere','tamir_1725_kapi','tamir_pileli_pencere','tamir_pileli_kapi'];
+  const aksesuarKeys=['aksesuar_1725','aksesuar_pileli'];
+
+  function satirHtml(k){
+    const v=fiyatlar[k]||{label:k,fiyat:0};
+    return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <div style="flex:1;font-size:12px;color:var(--muted)">${v.label||k}</div>
+      <input type="number" value="${v.fiyat||0}" oninput="fiyatlar['${k}'].fiyat=Number(this.value)" style="width:90px;margin:0;padding:8px 10px;font-size:13px">
+      <span style="font-size:11px;color:var(--muted)">₺</span>
+    </div>`;
+  }
+
+  let html='<div style="font-size:11px;font-weight:900;color:var(--accent);letter-spacing:1px;margin-bottom:8px;text-transform:uppercase">Ürün Fiyatları</div>';
+  html+=urunKeys.map(satirHtml).join('');
+  html+='<div style="font-size:11px;font-weight:900;color:var(--orange);letter-spacing:1px;margin:12px 0 8px;text-transform:uppercase">Tül Değişimi / Tamir</div>';
+  html+=tamirKeys.map(satirHtml).join('');
+  html+='<div style="font-size:11px;font-weight:900;color:var(--accent);letter-spacing:1px;margin:12px 0 8px;text-transform:uppercase">Aksesuar Ücreti</div>';
+  html+=aksesuarKeys.map(satirHtml).join('');
+
+  document.getElementById('fiyatAyarListesi').innerHTML=html;
+}
+async function topTelKaydet(){
+  const val=(document.getElementById('topTelInp').value||'').replace(/\D/g,'');
+  if(!val){toast('Numara girin!','err');return}
+  const no=val.startsWith('90')?val:'90'+val.replace(/^0/,'');
+  await sb.from('bt_ayarlar').upsert({key:'toptan_sineklik_tel',value:'"'+no+'"'});
+  window._topTel=no;
+  document.getElementById('topTelMevcut').textContent='✅ Kayıtlı: +'+no;
+  toast('✅ Toptancı numarası kaydedildi!');
+}
+
+
+async function fiyatKaydet(){
+  await sb.from('bt_ayarlar').upsert({key:'sineklik_fiyatlar',value:fiyatlar});
+  toast('✅ Fiyatlar kaydedildi!');
+}
+
+document.getElementById('tarihBadge').textContent=bugun.toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'long'});
+document.querySelectorAll('.modal-bg').forEach(el=>{el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('show')})});
+window.addEventListener('load',init);
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>

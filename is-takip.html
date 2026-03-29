@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f1923">
+<title>Tamir Defteri — Biga Tamir</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1923;--card:#1a2535;--card2:#212f42;--border:#2a3d56;
+  --accent:#3b82f6;--green:#10b981;--red:#ef4444;--orange:#f59e0b;--purple:#8b5cf6;
+  --text:#e2e8f0;--muted:#64748b;--font:'Outfit',system-ui,sans-serif;
+  --tamir:#3b82f6;--dusakabin:#06b6d4;--kornis:#f59e0b;--sineklik:#8b5cf6;--boya:#f97316;--perde:#f0883e;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;padding-bottom:70px}
+.header{background:linear-gradient(135deg,#1a2535,#0f1923);border-bottom:1px solid var(--border);padding:10px 16px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between}
+.header h1{font-size:17px;font-weight:900}
+.header small{font-size:10px;color:var(--muted);display:block}
+.tarih-badge{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-size:11px;color:var(--muted)}
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:57px;z-index:99;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:60px;padding:11px 4px;text-align:center;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;font-family:var(--font);user-select:none}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.page{display:none;padding:14px}.page.active{display:block}
+input,select,textarea{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:15px;font-family:var(--font);outline:none;margin-bottom:10px;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:none;height:70px}
+.lbl{font-size:11px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+.btn{border:none;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);transition:opacity .15s}
+.btn:active{opacity:.8}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-orange{background:var(--orange);color:#000}
+.btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
+.btn-full{width:100%;padding:14px;font-size:15px;margin-bottom:10px}
+.btn-sm{padding:7px 12px;font-size:12px}
+.btn-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.btn-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--border)}
+.sec-title{font-size:13px;font-weight:900;color:var(--accent);letter-spacing:1px;margin-bottom:12px;text-transform:uppercase}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-card{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--border);text-align:center}
+.stat-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;margin-bottom:4px;letter-spacing:.5px}
+.stat-val{font-size:20px;font-weight:900}
+.stat-val.g{color:var(--green)}.stat-val.r{color:var(--red)}.stat-val.b{color:var(--accent)}.stat-val.o{color:var(--orange)}
+.tak-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tak-ay{font-size:18px;font-weight:900}
+.tak-nav{background:var(--card2);border:none;border-radius:8px;width:36px;height:36px;color:var(--text);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tak-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:10px}
+.tak-ghdr{text-align:center;font-size:10px;color:var(--muted);font-weight:700;padding:4px 0}
+.tak-gun{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:var(--card);border:1px solid transparent;font-size:13px;font-weight:600;position:relative}
+.tak-gun.bos{background:transparent;cursor:default;border-color:transparent}
+.tak-gun.bugun{border-color:var(--accent);color:var(--accent)}
+.tak-gun.secili{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tak-dots{display:flex;gap:2px;position:absolute;bottom:3px}
+.dot{width:5px;height:5px;border-radius:50%}
+.dot.tamir{background:var(--tamir)}.dot.dusakabin{background:var(--dusakabin)}.dot.kornis{background:var(--kornis)}.dot.sineklik{background:var(--sineklik)}.dot.boya{background:var(--boya)}.dot.pvc{background:#10b981}.dot.cambalkon{background:#06b6d4}.dot.perde{background:var(--perde)}
+.is-kart{background:var(--card);border-radius:12px;padding:14px;margin-bottom:8px;border:1px solid var(--border);border-left:4px solid var(--accent);cursor:pointer}
+.is-kart.m-tamir{border-left-color:var(--tamir)}
+.is-kart.m-dusakabin{border-left-color:var(--dusakabin)}
+.is-kart.m-kornis{border-left-color:var(--kornis)}
+.is-kart.m-sineklik{border-left-color:var(--sineklik)}
+.is-kart.m-boya{border-left-color:var(--boya)}.is-kart.m-perde{border-left-color:var(--perde)}
+.is-kart.s-tamamlandi{border-left-color:var(--green)}
+.is-kart.s-iptal{border-left-color:var(--red);opacity:.6}
+.is-ust{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:6px}
+.is-musteri{font-size:15px;font-weight:700}
+.is-aciklama{font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.4}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--card2);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600}
+.chip.g{color:var(--green)}.chip.r{color:var(--red)}.chip.o{color:var(--orange)}.chip.b{color:var(--accent)}.chip.p{color:var(--purple)}
+.durum-badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0;margin-left:6px}
+.durum-badge.bekliyor{background:rgba(245,158,11,.15);color:var(--orange)}
+.durum-badge.devam{background:rgba(59,130,246,.15);color:var(--accent)}
+.durum-badge.tamamlandi{background:rgba(16,185,129,.15);color:var(--green)}
+.durum-badge.teklif{background:rgba(139,92,246,.15);color:var(--purple)}
+.durum-badge.iptal{background:rgba(239,68,68,.15);color:var(--red)}
+.modul-badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px;display:inline-block}
+.modul-badge.tamir{background:rgba(59,130,246,.15);color:var(--tamir)}
+.modul-badge.dusakabin{background:rgba(6,182,212,.15);color:var(--dusakabin)}
+.modul-badge.kornis{background:rgba(245,158,11,.15);color:var(--kornis)}
+.modul-badge.sineklik{background:rgba(139,92,246,.15);color:var(--sineklik)}
+.modul-badge.cambalkon{background:rgba(6,182,212,.15);color:#06b6d4}
+.modul-badge.pvc{background:rgba(16,185,129,.15);color:#10b981}
+.modul-badge.boya{background:rgba(249,115,22,.15);color:var(--boya)}.modul-badge.perde{background:rgba(240,136,62,.15);color:var(--perde)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;overflow-y:auto;padding:16px}
+.modal-bg.show{display:flex;align-items:flex-start;justify-content:center}
+.modal{background:var(--card);border-radius:16px;padding:20px;width:100%;max-width:480px;border:1px solid var(--border)}
+.modal-title{font-size:18px;font-weight:900;color:var(--accent);margin-bottom:16px}
+.modal-close{float:right;background:var(--card2);border:none;border-radius:8px;width:32px;height:32px;color:var(--muted);font-size:18px;cursor:pointer;margin-top:-4px}
+.odeme-satir{background:var(--card2);border-radius:10px;padding:11px 14px;margin-bottom:8px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.foto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.foto-item{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--card2);border:1px solid var(--border)}
+.foto-item img{width:100%;height:100%;object-fit:cover;cursor:pointer}
+.foto-sil{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.7);border:none;border-radius:50%;width:22px;height:22px;color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.foto-etiket{font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;position:absolute;bottom:4px;left:4px}
+.foto-etiket.oncesi{background:rgba(245,158,11,.85);color:#111}
+.foto-etiket.sonrasi{background:rgba(16,185,129,.85);color:#fff}
+.foto-ekle-btn{aspect-ratio:1;border-radius:10px;background:var(--card2);border:2px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:5px;color:var(--muted);font-size:11px;font-weight:700}
+.garanti-kart{background:var(--card);border-radius:12px;padding:13px;margin-bottom:8px;border:1px solid var(--border);border-left:4px solid var(--green)}
+.garanti-kart.yaklasan{border-left-color:var(--orange)}
+.garanti-kart.bitti{border-left-color:var(--muted);opacity:.7}
+.garanti-badge{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px}
+.garanti-badge.aktif{background:rgba(16,185,129,.15);color:var(--green)}
+.garanti-badge.yaklasan{background:rgba(245,158,11,.15);color:var(--orange)}
+.garanti-badge.bitti{background:rgba(100,116,139,.1);color:var(--muted)}
+.oneri-liste{background:var(--card2);border-radius:10px;margin-top:-8px;margin-bottom:10px;border:1px solid var(--border);overflow:hidden}
+.oneri-item{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border);font-size:14px}
+.oneri-item:last-child{border-bottom:none}
+.oneri-item:active{background:var(--card)}
+.kaynak-bilgi{background:var(--card2);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--muted);margin-bottom:10px;border-left:3px solid var(--accent)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding:8px 12px;background:var(--card);border-radius:10px;border:1px solid var(--border)}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);font-weight:600;cursor:pointer}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid var(--border);color:var(--text);padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:90vw}
+.toast.show{opacity:1}
+.toast.ok{border-color:var(--green);color:var(--green)}
+.toast.err{border-color:var(--red);color:var(--red)}
+.empty{text-align:center;padding:32px;color:var(--muted);font-size:13px}
+.scroll-x{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.scroll-x::-webkit-scrollbar{display:none}
+/* ── GARANTİ UYARI BARI ── */
+.garanti-uyari-bar{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(245,158,11,.06));border-bottom:1px solid rgba(245,158,11,.25);padding:10px 14px;display:none}
+.garanti-ayar-sure-liste{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.garanti-ayar-sure-chip{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.garanti-ayar-sure-chip .sil{color:var(--red);font-size:16px;line-height:1}
+.uzatma-yuzdesi-chip{background:var(--card2);border:2px solid var(--border);border-radius:10px;padding:10px;text-align:center;cursor:pointer;transition:all .15s;font-size:13px;font-weight:700}
+.uzatma-yuzdesi-chip.secili{border-color:var(--accent);background:rgba(59,130,246,.1);color:var(--accent)}
+.uzatma-hesap-info{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px;color:var(--green)}
+.garanti-uyari-bar.goster{display:block}
+.garanti-uyari-bar-baslik{font-size:11px;font-weight:900;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+.garanti-uyari-karti{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.garanti-uyari-karti:last-child{margin-bottom:0}
+.garanti-uyari-karti.kritik{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.25)}
+.garanti-uyari-karti.kritik .guk-tur{color:var(--red)}
+.guk-ust{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.guk-ad{font-size:14px;font-weight:700}
+.guk-rozet{font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;background:rgba(245,158,11,.2);color:var(--orange)}
+.guk-rozet.kritik{background:rgba(239,68,68,.2);color:var(--red)}
+.guk-tur{font-size:12px;color:var(--orange);margin-bottom:4px}
+.guk-alt{font-size:11px;color:var(--muted);margin-bottom:7px}
+.guk-butonlar{display:flex;gap:6px;flex-wrap:wrap}
+.guk-btn{border:none;border-radius:7px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font)}
+.guk-btn.detay{background:rgba(59,130,246,.15);color:var(--accent);border:1px solid rgba(59,130,246,.3)}
+.guk-btn.wa{background:rgba(37,211,102,.12);color:#25d366;border:1px solid rgba(37,211,102,.3)}
+.guk-btn.uzat{background:rgba(139,92,246,.12);color:var(--purple);border:1px solid rgba(139,92,246,.3)}
+.guk-btn.kapat{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
+/* ── GARANTİ UZATMA FİYAT TABLOSU ── */
+.uzatma-fiyat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.uzatma-fiyat-kart{background:var(--card2);border:2px solid var(--border);border-radius:10px;padding:12px;text-align:center;cursor:pointer;transition:all .15s}
+.uzatma-fiyat-kart.secili{border-color:var(--accent);background:rgba(59,130,246,.1)}
+.uzatma-fiyat-kart .ufk-sure{font-size:13px;font-weight:900;color:var(--text)}
+.uzatma-fiyat-kart .ufk-fiyat{font-size:18px;font-weight:900;color:var(--accent);margin-top:2px}
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <h1>🔧 Tamir Defteri</h1>
+    <small id="hdrAlt">Biga Tamir</small>
+  </div>
+  <div class="tarih-badge" id="tarihBadge"></div>
+</div>
+<!-- GARANTİ UYARI BARI -->
+<div class="garanti-uyari-bar" id="garantiUyariBar">
+  <div class="garanti-uyari-bar-baslik">
+    <span>🛡 Garanti Uyarıları</span>
+    <button onclick="garantiUyariBarKapat()" style="background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:0">&#215;</button>
+  </div>
+  <div id="garantiUyariBarIcerik"></div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="goTab('takvim',this)">📅 Takvim</div>
+  <div class="tab" onclick="goTab('isler',this)">🔧 İşler</div>
+  <div class="tab" onclick="goTab('musteriler',this)">👥 Müşteri</div>
+  <div class="tab" onclick="goTab('teklifler',this)">🧾 Teklif</div>
+  <div class="tab" onclick="goTab('garantiler',this)">🛡 Garanti</div>
+</div>
+
+<!-- TAKVİM SAYFASI -->
+<div class="page active" id="page-takvim">
+  <div style="display:flex;gap:8px;margin-bottom:12px">
+    <button class="btn btn-ghost btn-sm" onclick="yeniIsAc('teklif')" style="flex:1">🧾 Teklif</button>
+    <button class="btn btn-ghost btn-sm" onclick="openModal('musteriModal')" style="flex:1">👤 Müşteri</button>
+  </div>
+  <div class="legend">
+    <div class="legend-item" id="leg-tamir" onclick="toggleMod('tamir',this)"><div class="legend-dot" style="background:var(--tamir)"></div>Tamir</div>
+    <div class="legend-item" id="leg-dusakabin" onclick="toggleMod('dusakabin',this)"><div class="legend-dot" style="background:var(--dusakabin)"></div>Duşakabin</div>
+    <div class="legend-item" id="leg-kornis" onclick="toggleMod('kornis',this)"><div class="legend-dot" style="background:var(--kornis)"></div>Korniş</div>
+    <div class="legend-item" id="leg-sineklik" onclick="toggleMod('sineklik',this)"><div class="legend-dot" style="background:var(--sineklik)"></div>Sineklik</div>
+    <div class="legend-item" id="leg-cambalkon" onclick="toggleMod('cambalkon',this)"><div class="legend-dot" style="background:#06b6d4"></div>Cam Balkon</div>
+    <div class="legend-item" id="leg-pvc" onclick="toggleMod('pvc',this)"><div class="legend-dot" style="background:#10b981"></div>PVC</div>
+    <div class="legend-item" id="leg-boya" onclick="toggleMod('boya',this)"><div class="legend-dot" style="background:var(--boya)"></div>Boya</div>
+    <div class="legend-item" id="leg-perde" onclick="toggleMod('perde',this)"><div class="legend-dot" style="background:var(--perde)"></div>Perde</div>
+  </div>
+  <div class="tak-header">
+    <button class="tak-nav" onclick="ayDegistir(-1)">&#8249;</button>
+    <div class="tak-ay" id="takAy"></div>
+    <button class="tak-nav" onclick="ayDegistir(1)">&#8250;</button>
+  </div>
+  <div class="tak-grid" id="takGrid"></div>
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-lbl">Günlük Tahsilat</div><div class="stat-val g" id="gunGelir">&#8378;0</div></div>
+    <div class="stat-card"><div class="stat-lbl">İş Sayısı</div><div class="stat-val b" id="gunSay">0</div></div>
+  </div>
+  <button class="btn btn-primary btn-full" onclick="yeniIsAc('tamir')" style="margin-bottom:12px;font-size:16px;padding:15px;letter-spacing:.3px">&#128295; Yeni İş Ekle</button>
+  <div id="gunBaslik" style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:10px"></div>
+  <input placeholder="&#128269; Ara..." oninput="gunAra(this.value)" style="margin-bottom:10px">
+  <div id="gunIsler"></div>
+</div>
+
+<!-- İŞLER SAYFASI -->
+<div class="page" id="page-isler">
+  <button class="btn btn-primary btn-full" onclick="yeniIsAc('tamir')">+ Yeni İş Ekle</button>
+  <div class="scroll-x" id="durumFiltreler" style="margin-bottom:12px">
+    <button class="btn btn-sm btn-primary" onclick="setDurumF('',this)">Tümü</button>
+    <button class="btn btn-sm btn-ghost" onclick="setDurumF('bekliyor',this)">Bekliyor</button>
+    <button class="btn btn-sm btn-ghost" onclick="setDurumF('devam',this)">Devam</button>
+    <button class="btn btn-sm btn-ghost" onclick="setDurumF('tamamlandi',this)">Tamamlandı</button>
+    <button class="btn btn-sm btn-ghost" onclick="setDurumF('teklif',this)">Teklif</button>
+    <button class="btn btn-sm btn-ghost" onclick="setDurumF('iptal',this)">İptal</button>
+  </div>
+  <input placeholder="&#128269; Müşteri, açıklama ara..." oninput="islerAra(this.value)" style="margin-bottom:10px">
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-lbl">Toplam İş</div><div class="stat-val b" id="isTopSay">0</div></div>
+    <div class="stat-card"><div class="stat-lbl">Bekleyen Alacak</div><div class="stat-val o" id="isAlacak">&#8378;0</div></div>
+  </div>
+  <div id="islerListesi"></div>
+</div>
+
+<!-- MÜŞTERİLER SAYFASI -->
+<div class="page" id="page-musteriler">
+  <button class="btn btn-primary btn-full" onclick="openModal('musteriModal')">+ Yeni Müşteri</button>
+  <input placeholder="&#128269; Ad, telefon, adres..." oninput="musteriAra(this.value)" style="margin-bottom:10px">
+  <div id="musteriListesi"></div>
+</div>
+
+<!-- TEKLİFLER SAYFASI -->
+<div class="page" id="page-teklifler">
+  <button class="btn btn-ghost btn-full" onclick="yeniIsAc('teklif')">+ Yeni Teklif</button>
+  <div id="teklifListesi"></div>
+</div>
+
+<!-- GARANTİLER SAYFASI -->
+<div class="page" id="page-garantiler">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+    <div style="font-size:13px;font-weight:900;color:var(--accent);letter-spacing:1px;text-transform:uppercase">🛡 Garanti Merkezi</div>
+    <button onclick="garantiAyarlarAc()" style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:7px 12px;color:var(--muted);font-size:13px;cursor:pointer;font-family:var(--font);font-weight:700">⚙️ Ayarlar</button>
+  </div>
+  <!-- Özet Kutuları -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:12px">
+    <div class="stat-card" style="padding:10px;cursor:pointer" onclick="setGarantiFiltre('',this)" id="gfTum">
+      <div class="stat-lbl">Toplam</div>
+      <div class="stat-val b" id="gSayToplam">0</div>
+    </div>
+    <div class="stat-card" style="padding:10px;cursor:pointer" onclick="setGarantiFiltre('aktif',this)" id="gfAktif">
+      <div class="stat-lbl">Aktif</div>
+      <div class="stat-val g" id="gSayAktif">0</div>
+    </div>
+    <div class="stat-card" style="padding:10px;cursor:pointer;border-color:rgba(245,158,11,.3)" onclick="setGarantiFiltre('yaklasan',this)" id="gfYaklasan">
+      <div class="stat-lbl">Yaklaşan</div>
+      <div class="stat-val o" id="gSayYaklasan">0</div>
+    </div>
+    <div class="stat-card" style="padding:10px;cursor:pointer" onclick="setGarantiFiltre('bitti',this)" id="gfBitti">
+      <div class="stat-lbl">Bitti</div>
+      <div class="stat-val" style="color:var(--muted)" id="gSayBitti">0</div>
+    </div>
+  </div>
+  <input placeholder="&#128269; Müşteri, tür ara..." oninput="garantiAra(this.value)" style="margin-bottom:10px">
+  <div id="garantiListesi"><div class="empty">&#9203; Yükleniyor...</div></div>
+</div>
+
+<!-- ── MODALLER ── -->
+
+<!-- YENİ İŞ MODAL -->
+<div class="modal-bg" id="isModal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('isModal')">&#215;</button>
+  <div class="modal-title" id="isModalBaslik">&#128295; Yeni İş</div>
+  <input type="hidden" id="isEditId">
+  <input type="hidden" id="isKaynakMod">
+  <input type="hidden" id="isKaynakId">
+  <div id="kaynakBilgi" class="kaynak-bilgi" style="display:none"></div>
+  <div class="lbl">Müşteri Adı *</div>
+  <input type="text" id="isMusteriAd" placeholder="Ahmet Yılmaz" oninput="mOneri(this.value,'oneriAd')" autocomplete="off">
+  <div id="oneriAd" class="oneri-liste" style="display:none"></div>
+  <div class="lbl">Telefon</div>
+  <input type="tel" id="isTel" placeholder="0555 000 00 00" oninput="mOneriTel(this.value,'oneriTel')" autocomplete="off">
+  <div id="oneriTel" class="oneri-liste" style="display:none"></div>
+  <input type="hidden" id="isMusteriId">
+  <div class="lbl">Adres</div>
+  <input type="text" id="isAdres" placeholder="Mahalle, sokak...">
+  <div class="lbl">İş Açıklaması *</div>
+  <textarea id="isAciklama" placeholder="Ne yapılacak?"></textarea>
+  <div class="btn-grid2">
+    <div><div class="lbl">Tarih</div><input type="date" id="isTarih"></div>
+    <div><div class="lbl">Saat</div><input type="time" id="isSaat"></div>
+  </div>
+  <div class="lbl">Modül</div>
+  <select id="isModul">
+    <option value="tamir">&#128295; Tamir</option>
+    <option value="dusakabin">&#128703; Duşakabin</option>
+    <option value="kornis">&#128223; Korniş</option>
+    <option value="sineklik">&#129442; Sineklik</option>
+    <option value="perde">🪟 Perde</option>
+  </select>
+  <div class="lbl">Durum</div>
+  <select id="isDurum">
+    <option value="bekliyor">&#9203; Bekliyor</option>
+    <option value="devam">&#128260; Devam Ediyor</option>
+    <option value="tamamlandi">&#9989; Tamamlandı</option>
+    <option value="teklif">&#129534; Teklif</option>
+    <option value="iptal">&#10060; İptal</option>
+  </select>
+  <div class="lbl">İşçilik / Satış Fiyatı (&#8378;)</div>
+  <input type="number" id="isIscilik" placeholder="0">
+  <div class="lbl">Notlar</div>
+  <textarea id="isNotlar" placeholder="İç not..."></textarea>
+
+  <!-- TAŞERON ALANI -->
+  <div style="background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <div style="font-size:12px;font-weight:800;color:var(--orange)">🔨 Taşeron İşi</div>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" id="isTaseronToggle" onchange="taseronToggle()" style="width:18px;height:18px;accent-color:var(--orange);margin:0">
+        <span style="font-size:12px;color:var(--muted)">Bu iş taşerona devredildi</span>
+      </label>
+    </div>
+    <div id="taseronAlani" style="display:none;margin-top:10px">
+      <div class="lbl">Taşeron Firma (Cari'den seç)</div>
+      <select id="isTaseronCari">
+        <option value="">— Seç —</option>
+      </select>
+      <div class="lbl">Taşeron Maliyeti (₺)</div>
+      <input type="number" id="isTaseronMaliyet" placeholder="0">
+    </div>
+  </div>
+
+  <div class="btn-grid2">
+    <button class="btn btn-ghost" onclick="closeModal('isModal')">İptal</button>
+    <button class="btn btn-primary" onclick="isKaydet()">&#9989; Kaydet</button>
+  </div>
+</div>
+</div>
+
+<!-- DETAY MODAL -->
+<div class="modal-bg" id="detayModal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('detayModal')">&#215;</button>
+  <div id="detayIcerik"></div>
+</div>
+</div>
+
+<!-- ÖDEME MODAL -->
+<div class="modal-bg" id="odemeModal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('odemeModal')">&#215;</button>
+  <div class="modal-title">&#128176; Ödeme Al</div>
+  <div id="odemeOzet" style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;line-height:1.6"></div>
+  <div class="lbl">Tutar (&#8378;) *</div>
+  <input type="number" id="odemeTutar" placeholder="0">
+  <div class="lbl">Ödeme Yöntemi</div>
+  <div class="btn-grid3" style="margin-bottom:12px">
+    <button class="btn btn-sm btn-primary" id="oBtn0" onclick="oYon('nakit',0)">&#128181; Nakit</button>
+    <button class="btn btn-sm btn-ghost" id="oBtn1" onclick="oYon('havale',1)">&#127968; Havale</button>
+    <button class="btn btn-sm btn-ghost" id="oBtn2" onclick="oYon('pos',2)">&#128179; POS</button>
+  </div>
+  <div id="bankaSecWrap" style="display:none">
+    <div class="lbl">Hangi Banka?</div>
+    <select id="odemeBanka"></select>
+  </div>
+  <div id="posSecWrap" style="display:none">
+    <div class="lbl" style="color:var(--orange)">💳 Hangi Toptancıya Çekildi?</div>
+    <select id="odemePosKim">
+      <option value="">— Toptancı Seç —</option>
+    </select>
+    <div id="posAlacakInfo" style="display:none;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--green);margin-bottom:10px"></div>
+  </div>
+  <div class="lbl">Açıklama</div>
+  <input type="text" id="odemeAciklama" placeholder="Opsiyonel...">
+  <div class="lbl">Tarih</div>
+  <input type="date" id="odemeTarih">
+  <div class="btn-grid2">
+    <button class="btn btn-ghost" onclick="closeModal('odemeModal')">İptal</button>
+    <button class="btn btn-green" onclick="odemeKaydet()">&#9989; Kaydet</button>
+  </div>
+</div>
+</div>
+
+<!-- MÜŞTERİ MODAL -->
+<div class="modal-bg" id="musteriModal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('musteriModal')">&#215;</button>
+  <div class="modal-title">&#128100; Müşteri</div>
+  <input type="hidden" id="mEditId">
+  <div class="lbl">Ad Soyad *</div>
+  <input type="text" id="mAd" placeholder="Ahmet Yılmaz">
+  <div class="lbl">Telefon</div>
+  <input type="tel" id="mTel" placeholder="0555 000 00 00">
+  <div class="lbl">Adres</div>
+  <textarea id="mAdres" placeholder="Adres..."></textarea>
+  <div class="lbl">Not</div>
+  <input type="text" id="mNot" placeholder="Opsiyonel">
+  <div class="btn-grid2">
+    <button class="btn btn-ghost" onclick="closeModal('musteriModal')">İptal</button>
+    <button class="btn btn-primary" onclick="musteriKaydet()">&#9989; Kaydet</button>
+  </div>
+</div>
+</div>
+
+<!-- MALİYET MODAL -->
+<div class="modal-bg" id="maliyetModal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('maliyetModal')">&#215;</button>
+  <div class="modal-title">💸 Maliyet Gir</div>
+  <input type="hidden" id="maliyetIsId">
+  <div class="lbl">Bu iş için toplam harcama (₺)</div>
+  <input type="number" id="maliyetTutar" placeholder="0" style="font-size:22px;font-weight:900;text-align:center">
+  <div style="font-size:12px;color:var(--muted);margin-bottom:14px;margin-top:-4px">Malzeme, ürün, nakliye vs. dahil toplam maliyet</div>
+  <div class="btn-grid2">
+    <button class="btn btn-ghost" onclick="closeModal('maliyetModal')">İptal</button>
+    <button class="btn btn-primary" onclick="maliyetKaydet()">✅ Kaydet</button>
+  </div>
+</div>
+</div>
+
+<!-- GARANTİ EKLE MODAL -->
+<div class="modal-bg" id="garantiModal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('garantiModal')">&#215;</button>
+  <div class="modal-title">&#128737; Garanti Ekle</div>
+  <input type="hidden" id="gIsId">
+  <input type="hidden" id="gIsTarih">
+  <div class="lbl">Garanti Türü *</div>
+  <select id="gTur" style="width:100%;padding:11px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:15px;margin-bottom:10px">
+    <option value="">— Seçin —</option>
+    <option value="İşçilik Garantisi">👷 İşçilik Garantisi</option>
+    <option value="Ürün Garantisi">📦 Ürün Garantisi</option>
+    <option value="Tamir Garantisi">🔧 Tamir Garantisi</option>
+    <option value="Montaj Garantisi">🚿 Montaj Garantisi</option>
+    <option value="Diğer">✏️ Diğer</option>
+  </select>
+  <div class="lbl">Süre</div>
+  <select id="gSure" style="width:100%;padding:11px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:15px;margin-bottom:10px">
+    <option value="3">3 Ay</option>
+    <option value="6">6 Ay</option>
+    <option value="12" selected>12 Ay</option>
+    <option value="24">24 Ay</option>
+  </select>
+  <div class="lbl">Başlangıç Tarihi</div>
+  <div style="display:flex;gap:8px;margin-bottom:10px">
+    <input type="date" id="gBaslangic" style="flex:1;padding:11px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:15px">
+    <button class="btn btn-ghost btn-sm" style="white-space:nowrap;font-size:12px" onclick="gIsTarihineAyarla()">📅 İş Tarihinden</button>
+  </div>
+  <div class="lbl">Garanti Kapsamı</div>
+  <input type="text" id="gKapsam" placeholder="örn: yalnız montaj, aksesuar hariç..." style="margin-bottom:10px">
+  <div class="lbl">Not</div>
+  <input type="text" id="gNot" placeholder="Opsiyonel" style="margin-bottom:10px">
+  <div class="btn-grid2">
+    <button class="btn btn-ghost" onclick="closeModal('garantiModal')">İptal</button>
+    <button class="btn btn-green" onclick="garantiKaydet()">&#9989; Ekle</button>
+  </div>
+</div>
+</div>
+
+<!-- GARANTİ UZATMA MODAL -->
+<div class="modal-bg" id="garantiUzatmaModal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('garantiUzatmaModal')">&#215;</button>
+  <div class="modal-title">💼 Garanti Uzatma</div>
+  <input type="hidden" id="uzatmaGarantiId">
+  <div id="uzatmaGarantiBilgi" style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;line-height:1.8"></div>
+  <div class="lbl">Uzatma Süresi</div>
+  <div class="uzatma-fiyat-grid" id="uzatmaFiyatGrid" style="margin-bottom:10px"></div>
+  <input type="hidden" id="uzatmaSureAy" value="">
+  <div id="uzatmaHesapInfo" class="uzatma-hesap-info" style="display:none"></div>
+  <div class="lbl">Uzatma Ücreti (₺)</div>
+  <input type="number" id="uzatmaUcret" placeholder="Otomatik hesaplandı, düzenleyebilirsiniz" style="margin-bottom:12px" oninput="uzatmaUcretManuel()">
+  <div class="btn-grid2" style="margin-bottom:8px">
+    <button class="btn btn-ghost" style="background:rgba(37,211,102,.1);color:#25d366;border-color:rgba(37,211,102,.3)" onclick="garantiUzatmaWaGonder()">📱 WA Teklifi Gönder</button>
+    <button class="btn btn-primary" onclick="garantiUzatmaKaydet()">✅ Uzatıldı — Kaydet</button>
+  </div>
+  <button class="btn btn-ghost btn-full" onclick="closeModal('garantiUzatmaModal')">İptal</button>
+</div>
+</div>
+
+<!-- GARANTİ AYARLARI MODAL -->
+<div class="modal-bg" id="garantiAyarlarModal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('garantiAyarlarModal')">&#215;</button>
+  <div class="modal-title">⚙️ Garanti Ayarları</div>
+
+  <div class="lbl">Garanti Süre Seçenekleri (Ay)</div>
+  <div class="garanti-ayar-sure-liste" id="gAyarSureListe"></div>
+  <div style="display:flex;gap:8px;margin-bottom:16px">
+    <input type="number" id="gAyarYeniSure" placeholder="Yeni süre (ay)" style="margin-bottom:0;flex:1">
+    <button class="btn btn-ghost" style="white-space:nowrap" onclick="gAyarSureEkle()">+ Ekle</button>
+  </div>
+
+  <div class="lbl">Uzatma Ücreti Hesaplama</div>
+  <div style="background:var(--card2);border-radius:10px;padding:12px;margin-bottom:12px;font-size:12px;color:var(--muted);line-height:1.6">
+    Uzatma ücreti = İş tutarının seçilen yüzdesi.<br>
+    Tutar yoksa manuel girilir.
+  </div>
+  <div class="lbl">Varsayılan Yüzde (%)</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px" id="gAyarYuzdeListe"></div>
+  <div style="display:flex;gap:8px;margin-bottom:16px">
+    <input type="number" id="gAyarOzelYuzde" placeholder="Özel %" style="margin-bottom:0;flex:1" min="1" max="100">
+    <button class="btn btn-ghost" style="white-space:nowrap" onclick="gAyarOzelYuzdeUygula()">Uygula</button>
+  </div>
+
+  <div class="btn-grid2">
+    <button class="btn btn-ghost" onclick="closeModal('garantiAyarlarModal')">İptal</button>
+    <button class="btn btn-green" onclick="garantiAyarlarKaydet()">💾 Kaydet</button>
+  </div>
+</div>
+</div>
+
+<!-- FOTOĞRAF BÜYÜT -->
+<div class="modal-bg" id="fotoBuyukModal">
+<div class="modal" style="padding:10px">
+  <button class="modal-close" onclick="closeModal('fotoBuyukModal')">&#215;</button>
+  <img id="fotoImg" style="width:100%;border-radius:10px;max-height:70vh;object-fit:contain">
+</div>
+</div>
+
+<!-- MÜŞTERİ GEÇMİŞ MODAL -->
+<div class="modal-bg" id="mgModal">
+<div class="modal">
+  <button class="modal-close" onclick="closeModal('mgModal')">&#215;</button>
+  <div class="modal-title" id="mgBaslik"></div>
+  <div id="mgIcerik"></div>
+</div>
+</div>
+
+<!-- Randevu Tarih Modal -->
+<div class="modal-bg" id="randevuModal">
+<div class="modal" style="max-width:320px">
+  <button class="modal-close" onclick="closeModal('randevuModal')">&#215;</button>
+  <div class="modal-title">&#128197; Randevu Tarihi</div>
+  <div style="margin:16px 0">
+    <label class="lbl">Randevu günü seçin</label>
+    <input type="date" id="randevuTarihInp" style="width:100%;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:16px;margin-top:6px">
+  </div>
+  <div style="display:flex;gap:8px;margin-top:8px">
+    <button class="btn btn-ghost" style="flex:1" onclick="closeModal('randevuModal')">İptal</button>
+    <button class="btn btn-primary" style="flex:2" onclick="randevuOnayla()">&#9989; Randevu Oluştur</button>
+  </div>
+</div>
+</div>
+
+
+<!-- YOLA ÇIKTIM MODAL -->
+<div class="modal-bg" id="yolaCiktimModal">
+<div class="modal" style="max-width:420px">
+  <button class="modal-close" onclick="closeModal('yolaCiktimModal')">&#215;</button>
+  <div class="modal-title">🚗 Yola Çıktım Mesajı</div>
+  <input type="hidden" id="ycIsId">
+  <div class="lbl">Tahmini Varış Süresi</div>
+  <select id="ycSure" onchange="yolaOnizleGuncelle()">
+    <option value="15">15 dakika</option>
+    <option value="20" selected>20 dakika</option>
+    <option value="30">30 dakika</option>
+    <option value="45">45 dakika</option>
+    <option value="">Süre belirtme</option>
+  </select>
+  <div class="lbl">Mesaj Şablonu</div>
+  <textarea id="ycSablon" style="height:135px" oninput="yolaOnizleGuncelle()"></textarea>
+  <div style="font-size:11px;color:var(--muted);margin-top:-4px;margin-bottom:10px">
+    Kullanılabilir alanlar: {musteri_adi}, {adres}, {tarih}, {saat}, {sure}, {firma_adi}, {telefon}
+  </div>
+  <div class="lbl">Mesaj Önizleme</div>
+  <div id="ycOnizleme" style="background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:12px;line-height:1.6;white-space:pre-wrap;margin-bottom:12px"></div>
+  <div class="btn-grid2">
+    <button class="btn btn-ghost" onclick="yolaSablonVarsayilan()">Varsayılan</button>
+    <button class="btn btn-primary" onclick="yolaCiktimGonder()">📱 WhatsApp Aç</button>
+  </div>
+</div>
+</div>
+
+
+<div class="toast" id="toastEl"></div>
+<div style="position:fixed;bottom:16px;left:16px;z-index:9999">
+  <a href="index.html" style="display:flex;align-items:center;gap:7px;background:rgba(15,25,35,.95);border:1px solid var(--border);color:#94a3b8;text-decoration:none;padding:9px 14px;border-radius:30px;font-size:12px;font-weight:700;box-shadow:0 4px 20px rgba(0,0,0,.5)">&#127968; Menü</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+// ═══════════════════════════════════════════════
+// AYARLAR — Supabase'den aldıktan sonra buraya gir
+// ═══════════════════════════════════════════════
+const sb = supabase.createClient(SURL, SKEY);
+
+// ─── DURUM ───
+const bugun = new Date();
+let musteriler=[], isler=[], bankalar=[], cariler=[];
+let seciliGun=new Date(), takvimAy=new Date();
+let aktifIsId=null, odemeYontem='nakit';
+let durumFiltre='', araFiltre='', gunAraQ='';
+let modulAktif=new Set(['tamir','dusakabin','kornis','sineklik','cambalkon','pvc','boya','perde']);
+
+// ─── YARDIMCILAR ───
+const fmt=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(n||0);
+const tStr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const mEmoji=m=>({tamir:'🔧',dusakabin:'🚿',kornis:'🪟',sineklik:'🪲',cambalkon:'🏗️',pvc:'🪟',boya:'🎨',perde:'🪟'}[m]||'🔧');
+const mAd=m=>({tamir:'Tamir',dusakabin:'Duşakabin',kornis:'Korniş',sineklik:'Sineklik',cambalkon:'Cam Balkon',pvc:'PVC',boya:'Boya',perde:'Perde'}[m]||m);
+const dAd=d=>({bekliyor:'Bekliyor',devam:'Devam',tamamlandi:'Tamamlandı',teklif:'Teklif',iptal:'İptal'}[d]||d);
+
+async function ayarSilKey(key){
+  try{
+    const r=await fetch(`${SU}/rest/v1/bt_ayarlar?key=eq.${encodeURIComponent(key)}`,{method:'DELETE',headers:{'apikey':SK,'Authorization':'Bearer '+SK}});
+    return r.ok;
+  }catch(e){ return false; }
+}
+async function ayarOkuKey(key, fallback=''){
+  try{
+    const {data}=await sb.from('bt_ayarlar').select('value').eq('key',key).single();
+    if(data && data.value!==undefined && data.value!==null){
+      if(typeof data.value==='string'){
+        try{ return JSON.parse(data.value); }catch(e){ return data.value; }
+      }
+      return data.value;
+    }
+  }catch(e){}
+  return fallback;
+}
+async function ayarYazKey(key, value){
+  try{
+    await ayarSilKey(key);
+    return await sb.from('bt_ayarlar').insert({key, value});
+  }catch(e){ return null; }
+}
+
+
+const YOLA_SABLON_KEY='dusakabin_yola_sablon';
+const YOLA_VARSAYILAN='Merhaba {musteri_adi}, Biga Tamir’den yazıyorum. Bugünkü randevunuz için yola çıktım. {sure} adresinizde olacağım.';
+function telWaNo(v){
+  const tel=String(v||'').replace(/\D/g,'');
+  if(!tel) return '';
+  return tel.startsWith('90') ? tel : '90'+tel.replace(/^0/,'');
+}
+async function yolaSablonGetir(){
+  const fallback = YOLA_VARSAYILAN;
+  return await ayarOkuKey(YOLA_SABLON_KEY, fallback);
+}
+function yolaSablonKaydetDeger(v){
+  ayarYazKey(YOLA_SABLON_KEY, v||YOLA_VARSAYILAN);
+}
+function yolaDegerDoldur(sablon,is,sureVal){
+  let sureMetni = sureVal ? ' Yaklaşık '+sureVal+' dakika' : ' Kısa süre içinde';
+  const tarihMetni=is?.tarih ? new Date(is.tarih+'T12:00:00').toLocaleDateString('tr-TR',{day:'2-digit',month:'long',year:'numeric'}) : '';
+  return String(sablon||'')
+    .replaceAll('{musteri_adi}', is?.musteri_ad||'')
+    .replaceAll('{adres}', is?.adres||'')
+    .replaceAll('{tarih}', tarihMetni)
+    .replaceAll('{saat}', is?.saat||'')
+    .replaceAll('{sure}', sureMetni)
+    .replaceAll('{firma_adi}', 'Biga Tamir')
+    .replaceAll('{telefon}', '0541 345 00 17');
+}
+async function yolaCiktimAc(isId){
+  const is=isler.find(x=>x.id===isId); if(!is) return;
+  if(!is.musteri_tel){toast('Telefon yok!','err');return;}
+  document.getElementById('ycIsId').value=isId;
+  document.getElementById('ycSure').value='20';
+  document.getElementById('ycSablon').value=await yolaSablonGetir();
+  yolaOnizleGuncelle();
+  openModal('yolaCiktimModal');
+}
+function yolaOnizleGuncelle(){
+  const isId=parseInt(document.getElementById('ycIsId').value||'0');
+  const is=isler.find(x=>x.id===isId);
+  const sablon=document.getElementById('ycSablon').value||YOLA_VARSAYILAN;
+  const sureVal=document.getElementById('ycSure').value||'';
+  yolaSablonKaydetDeger(sablon);
+  document.getElementById('ycOnizleme').textContent=yolaDegerDoldur(sablon,is,sureVal);
+}
+function yolaSablonVarsayilan(){
+  document.getElementById('ycSablon').value=YOLA_VARSAYILAN;
+  yolaOnizleGuncelle();
+}
+function yolaCiktimGonder(){
+  const isId=parseInt(document.getElementById('ycIsId').value||'0');
+  const is=isler.find(x=>x.id===isId); if(!is) return;
+  const no=telWaNo(is.musteri_tel);
+  if(!no){toast('Telefon yok!','err');return;}
+  const sablon=document.getElementById('ycSablon').value||YOLA_VARSAYILAN;
+  const sureVal=document.getElementById('ycSure').value||'';
+  yolaSablonKaydetDeger(sablon);
+  const msg=yolaDegerDoldur(sablon,is,sureVal);
+  window.open('https://wa.me/'+no+'?text='+encodeURIComponent(msg),'_blank');
+  closeModal('yolaCiktimModal');
+}
+
+
+function toast(msg,tip='ok'){
+  const el=document.getElementById('toastEl');
+  el.textContent=msg;el.className='toast show '+(tip==='err'?'err':'ok');
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2500);
+}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+document.querySelectorAll('.modal-bg').forEach(el=>{
+  el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('show')});
+});
+function goTab(name,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(el)el.classList.add('active');
+  if(name==='isler')renderIsler();
+  else if(name==='musteriler')renderMusteriler();
+  else if(name==='teklifler')renderTeklifler();
+  else if(name==='garantiler')loadGarantiler();
+}
+
+// ─── YÜKLEME ───
+async function hepsiniYukle(){
+  const [mR,iR,bR,cR]=await Promise.all([
+    sb.from('bt_musteriler').select('*').order('ad'),
+    sb.from('bt_isler').select('*').order('tarih',{ascending:false}).order('id',{ascending:false}),
+    sb.from('bt_bankalar').select('*').order('sira').eq('aktif',true),
+    sb.from('bt_cariler').select('*').order('ad')
+  ]);
+  musteriler=mR.data||[]; isler=iR.data||[]; bankalar=bR.data||[];
+  cariler=cR.data||[];
+  window._cariler=cariler;
+  bankaSelectDoldur();
+  doldurTaseronSelect();
+}
+function bankaSelectDoldur(){
+  const el=document.getElementById('odemeBanka');
+  const list=bankalar.filter(b=>b.tip!=='nakit');
+  el.innerHTML=list.length?list.map(b=>`<option value="${b.id}">${b.ad} (${fmt(b.bakiye)})</option>`).join(''):'<option>Banka yok</option>';
+}
+function doldurTaseronSelect(){
+  const el=document.getElementById('isTaseronCari'); if(!el) return;
+  el.innerHTML='<option value="">— Seç —</option>'+cariler.map(c=>`<option value="${c.id}">${c.ad}</option>`).join('');
+}
+function taseronToggle(){
+  const checked=document.getElementById('isTaseronToggle').checked;
+  document.getElementById('taseronAlani').style.display=checked?'block':'none';
+}
+function taseronFormTemizle(){
+  const tog=document.getElementById('isTaseronToggle'); if(tog) tog.checked=false;
+  const alan=document.getElementById('taseronAlani'); if(alan) alan.style.display='none';
+  const mal=document.getElementById('isTaseronMaliyet'); if(mal) mal.value='';
+  const sel=document.getElementById('isTaseronCari'); if(sel) sel.value='';
+}
+
+// ─── TAKVİM ───
+const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const GUNLER=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+
+function ayDegistir(d){takvimAy=new Date(takvimAy.getFullYear(),takvimAy.getMonth()+d,1);takvimCiz()}
+
+function takvimCiz(){
+  const yil=takvimAy.getFullYear(),ay=takvimAy.getMonth();
+  document.getElementById('takAy').textContent=AYLAR[ay]+' '+yil;
+  const son=new Date(yil,ay+1,0);
+  let bas=new Date(yil,ay,1).getDay();bas=bas===0?6:bas-1;
+  const bStr=tStr(bugun),sStr=tStr(seciliGun);
+  let html=GUNLER.map(g=>`<div class="tak-ghdr">${g}</div>`).join('');
+  for(let i=0;i<bas;i++)html+=`<div class="tak-gun bos"></div>`;
+  for(let g=1;g<=son.getDate();g++){
+    const t=`${yil}-${String(ay+1).padStart(2,'0')}-${String(g).padStart(2,'0')}`;
+    const gunIs=isler.filter(i=>i.tarih===t&&modulAktif.has(i.modul||'tamir'));
+    const modls=[...new Set(gunIs.map(i=>i.modul||'tamir'))];
+    const dots=modls.map(m=>`<div class="dot ${m}"></div>`).join('');
+    let cls='tak-gun';
+    if(t===bStr)cls+=' bugun';
+    if(t===sStr)cls+=' secili';
+    html+=`<div class="${cls}" onclick="gunSec('${t}')">${g}${dots?`<div class="tak-dots">${dots}</div>`:''}</div>`;
+  }
+  document.getElementById('takGrid').innerHTML=html;
+  gunIslerGoster(tStr(seciliGun));
+}
+
+function gunSec(t){seciliGun=new Date(t+'T12:00:00');takvimCiz()}
+function gunAra(v){gunAraQ=(v||'').toLowerCase().trim();gunIslerGoster(tStr(seciliGun))}
+
+function gunIslerGoster(tarih){
+  const d=new Date(tarih+'T12:00:00');
+  document.getElementById('gunBaslik').textContent=d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'})+' İşleri';
+  let liste=isler.filter(i=>i.tarih===tarih&&modulAktif.has(i.modul||'tamir'));
+  if(gunAraQ)liste=liste.filter(i=>(i.musteri_ad||'').toLowerCase().includes(gunAraQ)||(i.aciklama||'').toLowerCase().includes(gunAraQ));
+  document.getElementById('gunSay').textContent=liste.length;
+  document.getElementById('gunGelir').textContent=fmt(liste.reduce((s,i)=>s+(parseFloat(i.odenen)||0),0));
+  const el=document.getElementById('gunIsler');
+  el.innerHTML=liste.length?liste.map(isKartHtml).join(''):`<div class="empty">Bu gün kayıt yok</div>`;
+}
+
+function toggleMod(m,el){
+  if(modulAktif.has(m)){modulAktif.delete(m);el.style.opacity='.4';}
+  else{modulAktif.add(m);el.style.opacity='1';}
+  takvimCiz();
+}
+
+// ─── İŞ KARTI ───
+function isKartHtml(is){
+  const kalan=Math.max(0,(parseFloat(is.iscilik)||0)-(parseFloat(is.odenen)||0));
+  const m=is.modul||'tamir';
+  return `<div class="is-kart m-${m} s-${is.durum||'bekliyor'}" onclick="isDetayAc(${is.id})">
+    <div class="is-ust">
+      <div>
+        <span class="modul-badge ${m}">${mEmoji(m)} ${mAd(m)}</span>
+        <div class="is-musteri" style="margin-top:5px">${is.musteri_ad||'—'}</div>
+      </div>
+      <span class="durum-badge ${is.durum||'bekliyor'}">${dAd(is.durum)}</span>
+    </div>
+    <div class="is-aciklama">${is.aciklama||'—'}</div>
+    <div class="chips">
+      ${is.iscilik>0?`<span class="chip g">${fmt(is.iscilik)}</span>`:''}
+      ${kalan>0?`<span class="chip r">-${fmt(kalan)} kaldı</span>`:is.odenen>0?`<span class="chip g">✓ Tahsil</span>`:''}
+      ${is.saat?`<span class="chip b">⏰ ${is.saat}</span>`:''}
+      ${is.taseron_cari_id?`<span class="chip" style="background:rgba(245,158,11,.15);color:var(--orange);border:1px solid rgba(245,158,11,.3)">🔨 Taşeron</span>`:''}
+    </div>
+  </div>`;
+}
+
+// ─── İŞLER LİSTESİ ───
+function setDurumF(d,el){
+  durumFiltre=d;
+  document.querySelectorAll('#durumFiltreler .btn').forEach(b=>{b.className='btn btn-sm btn-ghost';});
+  el.className='btn btn-sm btn-primary';
+  renderIsler();
+}
+function islerAra(v){araFiltre=(v||'').toLowerCase().trim();renderIsler()}
+function renderIsler(){
+  let liste=[...isler];
+  if(durumFiltre)liste=liste.filter(i=>i.durum===durumFiltre);
+  if(araFiltre)liste=liste.filter(i=>(i.musteri_ad||'').toLowerCase().includes(araFiltre)||(i.aciklama||'').toLowerCase().includes(araFiltre));
+  const alacak=liste.filter(i=>i.durum!=='iptal').reduce((s,i)=>s+Math.max(0,(parseFloat(i.iscilik)||0)-(parseFloat(i.odenen)||0)),0);
+  document.getElementById('isTopSay').textContent=liste.length;
+  document.getElementById('isAlacak').textContent=fmt(alacak);
+  const el=document.getElementById('islerListesi');
+  el.innerHTML=liste.length?liste.map(isKartHtml).join(''):`<div class="empty">Kayıt yok</div>`;
+}
+
+// ─── İŞ DETAY ───
+async function isDetayAc(isId){
+  aktifIsId=isId;
+  const is=isler.find(x=>x.id===isId);
+  if(!is)return;
+
+  const iscilik=parseFloat(is.iscilik)||0;
+  const odenen=parseFloat(is.odenen)||0;
+  const maliyet=parseFloat(is.maliyet)||0;
+  const kalan=Math.max(0,iscilik-odenen);
+
+  const [{data:odemeler},{data:fotolar},{data:garantiler}]=await Promise.all([
+    sb.from('bt_odemeler').select('*').eq('is_id',isId).order('tarih',{ascending:false}),
+    sb.from('bt_fotolar').select('*').eq('is_id',isId).order('created_at'),
+    sb.from('bt_garantiler').select('*').eq('is_id',isId)
+  ]);
+
+  const el=document.getElementById('detayIcerik');
+  let h='';
+
+  // ── BAŞLIK ──
+  h+='<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">';
+  h+='<div>';
+  h+='<span class="modul-badge '+(is.modul||'tamir')+'">'+mEmoji(is.modul)+' '+mAd(is.modul)+'</span>';
+  h+='<div style="font-size:20px;font-weight:900;margin-top:5px">'+(is.musteri_ad||'—')+'</div>';
+  if(is.musteri_tel) h+='<div style="font-size:12px;color:var(--muted)">📞 '+is.musteri_tel+'</div>';
+  if(is.adres)       h+='<div style="font-size:12px;color:var(--muted)">📍 '+is.adres+'</div>';
+  h+='</div>';
+  h+='<span class="durum-badge '+(is.durum||'bekliyor')+'">'+dAd(is.durum)+'</span>';
+  h+='</div>';
+
+  // ── BİLGİ KUTUSU ──
+  h+='<div class="card" style="margin-bottom:12px;font-size:13px;line-height:1.8">';
+  if(is.tarih) h+='<div>📅 '+is.tarih+(is.saat?' &nbsp;⏰ '+is.saat:'')+'</div>';
+  if(is.aciklama) h+='<div style="margin-top:4px;font-size:14px">📝 '+is.aciklama+'</div>';
+  if(is.notlar) h+='<div style="margin-top:6px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:6px">📌 '+is.notlar+'</div>';
+  // Taşeron bilgisi
+  if(is.taseron_cari_id){
+    const tCar=cariler?cariler.find(c=>c.id===is.taseron_cari_id):null;
+    const tAd=tCar?tCar.ad:`Cari #${is.taseron_cari_id}`;
+    h+='<div style="margin-top:6px;background:rgba(245,158,11,.08);border-radius:8px;padding:7px 10px;font-size:12px;border:1px solid rgba(245,158,11,.2)">';
+    h+='🔨 <b style="color:var(--orange)">Taşeron:</b> '+tAd;
+    if(is.taseron_maliyet>0) h+=' · Maliyet: <b style="color:var(--red)">'+fmt(is.taseron_maliyet)+'</b>';
+    h+='</div>';
+  }
+  h+='</div>';
+
+  // ── MALİ ÖZET ──
+  const odemeRenk=is.odeme_durum==='odendi'?'var(--green)':is.odeme_durum==='kismi'?'var(--orange)':'var(--red)';
+  const odemeLabel=is.odeme_durum==='odendi'?'✅ Ödendi':is.odeme_durum==='kismi'?'⏳ Kısmi':'🔴 Bekliyor';
+  h+='<div class="stat-grid" style="margin-bottom:10px">';
+  h+='<div class="stat-card"><div class="stat-lbl">İşçilik</div><div class="stat-val g">'+fmt(iscilik)+'</div></div>';
+  h+='<div class="stat-card"><div class="stat-lbl">Tahsil</div><div class="stat-val b">'+fmt(odenen)+'</div></div>';
+  h+='<div class="stat-card"><div class="stat-lbl">Kalan</div><div class="stat-val '+(kalan>0?'r':'g')+'">'+fmt(kalan)+'</div></div>';
+  h+='<div class="stat-card"><div class="stat-lbl">Durum</div><div class="stat-val" style="font-size:11px;color:'+odemeRenk+'">'+odemeLabel+'</div></div>';
+  h+='</div>';
+
+  // ── KAR/ZARAR PANEL (maliyet veya taşeron girilmişse göster) ──
+  const taseronMaliyet=parseFloat(is.taseron_maliyet)||0;
+  const toplamMaliyet=maliyet+taseronMaliyet;
+  if(toplamMaliyet>0){
+    const netKar=iscilik-toplamMaliyet;
+    h+='<div style="background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(16,185,129,.06));border:1px solid rgba(16,185,129,.25);border-radius:12px;padding:14px;margin-bottom:10px">';
+    h+='<div style="font-size:11px;font-weight:900;color:var(--green);letter-spacing:1px;margin-bottom:10px">💼 KAR/ZARAR</div>';
+    h+='<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:var(--muted)">💰 Müşteri Bedeli</span><span style="color:var(--green);font-weight:700">'+fmt(iscilik)+'</span></div>';
+    if(maliyet>0) h+='<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:var(--muted)">🔧 Malzeme</span><span style="color:var(--red);font-weight:700">-'+fmt(maliyet)+'</span></div>';
+    if(taseronMaliyet>0) h+='<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span style="color:var(--muted)">🔨 Taşeron</span><span style="color:var(--red);font-weight:700">-'+fmt(taseronMaliyet)+'</span></div>';
+    h+='<div style="border-top:1px solid rgba(16,185,129,.3);padding-top:8px;display:flex;justify-content:space-between;align-items:center">';
+    h+='<span style="font-size:15px;font-weight:900;color:var(--green)">NET KAR</span>';
+    h+='<span style="font-size:18px;font-weight:900;color:'+(netKar>=0?'var(--green)':'var(--red)')+'">'+fmt(netKar)+'</span>';
+    h+='</div></div>';
+  }
+
+  // ── BUTONLAR ──
+  if(is.durum==='teklif'){
+    // TEKLİF MODU
+    h+='<div style="margin-bottom:10px">';
+    h+='<button class="btn btn-full" style="background:linear-gradient(135deg,#25d366,#1ebe5d);color:#fff;font-size:15px;padding:14px;margin-bottom:8px;border-radius:12px" onclick="waTeklifGonder('+is.id+')">📋 WA Teklif Gönder</button>';
+    h+='<div class="btn-grid2" style="margin-bottom:8px">';
+    h+='<button class="btn btn-primary" onclick="randevuyaDonustur('+is.id+')">📅 Randevuya Dönüştür</button>';
+    h+='<button class="btn btn-ghost" onclick="isDuzenleAc('+is.id+')">✏️ Düzenle</button>';
+    h+='</div>';
+    h+='<button class="btn btn-ghost btn-full" style="color:var(--red);border-color:rgba(239,68,68,.3)" onclick="isDurumDegistir('+is.id+',\'iptal\')">❌ Teklifi İptal Et</button>';
+    h+='</div>';
+  } else {
+    // NORMAL MOD — eski görsel referans
+    h+='<div class="btn-grid3" style="margin-bottom:8px">';
+    h+='<button class="btn btn-ghost btn-sm" onclick="isDuzenleAc('+is.id+')">✏️ Düzenle</button>';
+    h+='<button class="btn btn-green btn-sm" style="grid-column:span 1" onclick="isDurumDegistir('+is.id+',\'tamamlandi\')">✅ Tamamlandı</button>';
+    h+='<button class="btn btn-ghost btn-sm" onclick="odemeModalAc('+is.id+')">💳 Ödeme</button>';
+    h+='</div>';
+    h+='<button class="btn btn-full btn-ghost" style="background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.3);margin-bottom:8px" onclick="maliyetModalAc('+is.id+','+(maliyet||0)+')">💸 Maliyet Gir '+(maliyet>0?'<span style=\'font-size:11px\'>('+fmt(maliyet)+' kayıtlı)</span>':'')+'</button>';
+    h+='<div class="btn-grid2" style="margin-bottom:8px">';
+    h+='<button class="btn btn-ghost btn-sm" style="background:rgba(34,197,94,.12);color:#22c55e;border-color:rgba(34,197,94,.3)" onclick="yolaCiktimAc('+is.id+')">🚗 Yola Çıktım</button>';
+    h+='<button class="btn btn-ghost btn-sm" style="background:rgba(37,211,102,.1);color:#25d366;border-color:rgba(37,211,102,.3)" onclick="waRandevuHatirlatma('+is.id+')">📱 WA Randevu</button>';
+    h+='</div>';
+    h+='<div class="btn-grid2" style="margin-bottom:8px">';
+    h+='<button class="btn btn-ghost btn-sm" style="background:rgba(245,158,11,.1);color:var(--orange);border-color:rgba(245,158,11,.3)" onclick="waYorumIste('+is.id+')">⭐ WA Tamam</button>';
+    h+='<button class="btn btn-ghost btn-sm" style="background:rgba(239,68,68,.1);color:var(--red);border-color:rgba(239,68,68,.3)" onclick="isDurumDegistir('+is.id+',\'iptal\')">🔴 İptal</button>';
+    h+='</div>';
+    if(is.durum==='tamamlandi'){
+      h+='<button class="btn btn-full" style="background:rgba(59,130,246,.12);color:var(--accent);border:1px solid rgba(59,130,246,.3);margin-bottom:8px" onclick="garantiAc('+is.id+')">🛡 Garanti Ekle</button>';
+    }
+  // Garanti Ekle butonu sadece tamamlanan işlere
+  }
+
+  // ── ÖDEMELER ──
+  h+='<div class="sec-title" style="margin-top:4px">💰 Ödemeler</div>';
+  if((odemeler||[]).length){
+    (odemeler||[]).forEach(o=>{
+      h+='<div class="odeme-satir"><div>';
+      h+='<b>'+fmt(o.tutar)+'</b>';
+      h+='<div style="font-size:11px;color:var(--muted)">'+(o.yontem||'nakit')+' · '+(o.tarih||'')+(o.aciklama?' · '+o.aciklama:'')+'</div>';
+      h+='</div></div>';
+    });
+  } else {
+    h+='<div style="color:var(--muted);font-size:13px;margin-bottom:10px">Henüz ödeme yok</div>';
+  }
+
+  // ── FOTOĞRAFLAR ──
+  h+='<div class="sec-title" style="margin-top:12px">📷 Fotoğraflar</div>';
+  h+='<div class="foto-grid">';
+  (fotolar||[]).forEach(f=>{
+    const etHtml=f.etiket?'<span class="foto-etiket '+f.etiket+'">'+(f.etiket==='oncesi'?'Önce':'Sonra')+'</span>':'';
+    h+='<div class="foto-item"><img src="'+f.url+'" onclick="fotoBuyut(\''+f.url+'\')">'
+      +etHtml
+      +'<button class="foto-sil" onclick="fotoSil('+f.id+',event)">&#215;</button></div>';
+  });
+  h+='<label class="foto-ekle-btn" for="fInput">&#128247;<span>Ekle</span></label>'
+    +'<input type="file" id="fInput" accept="image/*" capture="environment" style="display:none" onchange="fotoYukle(this)">';
+  h+='</div>';
+
+  // ── GARANTİLER ──
+  if((garantiler||[]).length){
+    h+='<div class="sec-title" style="margin-top:12px">🛡 Garantiler</div>';
+    (garantiler||[]).forEach(g=>{
+      const bit=new Date(g.baslangic);
+      bit.setMonth(bit.getMonth()+(parseInt(g.sure_ay)||0));
+      const kln=Math.floor((bit-bugun)/(1000*60*60*24));
+      const dur=kln<0?'bitti':kln<=30?'yaklasan':'aktif';
+      const durLabel=dur==='aktif'?'✅ Aktif':dur==='yaklasan'?'⚠️ Yaklaşıyor':'⏱ Bitti';
+      const tel=is.musteri_tel||'';
+      const ad=is.musteri_ad||'Müşteri';
+      const bitStr=tStr(bit);
+      h+='<div class="garanti-kart '+dur+'">'
+        +'<div style="display:flex;justify-content:space-between;align-items:center">'
+        +'<div style="font-size:14px;font-weight:700">'+(g.tur||'Garanti')+'</div>'
+        +'<span class="garanti-badge '+dur+'">'+durLabel+'</span></div>'
+        +'<div style="font-size:12px;color:var(--muted);margin-top:4px">'+g.sure_ay+' ay · '+g.baslangic+' → '+bitStr+' · '+(kln>0?kln+' gün kaldı':'<span style="color:var(--red)">'+Math.abs(kln)+' gün geçti</span>')+'</div>';
+      if(g.garanti_kapsamı||g.not) h+='<div style="font-size:11px;color:var(--muted);margin-top:3px">'+(g.garanti_kapsamı?'📋 '+g.garanti_kapsamı:'')+(g.not?' · 📝 '+g.not:'')+'</div>';
+      if(g.uzatildi_mi) h+='<div style="font-size:11px;color:var(--purple);margin-top:3px;font-weight:700">♻️ Uzatıldı'+(g.uzatma_ucreti?' — '+fmt(g.uzatma_ucreti):'')+'</div>';
+      // Aksiyon butonları
+      h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">';
+      if(tel) h+='<button class="guk-btn wa" onclick="event.stopPropagation();garantiDetayWaHatirlatma(\''+tel+'\',\''+ad+'\',\''+g.tur+'\',\''+bitStr+'\','+kln+')">📱 WA</button>';
+      if(dur!=='aktif'||kln<=30) h+='<button class="guk-btn uzat" onclick="event.stopPropagation();garantiUzatmaAc('+g.id+')">💼 Uzat</button>';
+      if(dur==='bitti') h+='<button class="guk-btn" style="background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2)" onclick="event.stopPropagation();garantiKapat('+g.id+')">🔒 Kapat</button>';
+      h+='</div>';
+      h+='</div>';
+    });
+  }
+
+  // ── İŞİ SİL ──
+  h+='<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">'
+    +'<button class="btn btn-full" style="background:rgba(239,68,68,.12);color:var(--red);border:1px solid rgba(239,68,68,.3)" onclick="isSil('+is.id+')">🗑 İşi Sil</button>'
+    +'</div>';
+
+  el.innerHTML=h;
+  openModal('detayModal');
+}
+
+
+
+// ─── İŞ KAYDET ───
+function yeniIsAc(modOverride){
+  document.getElementById('isEditId').value='';
+  document.getElementById('isKaynakMod').value='';
+  document.getElementById('isKaynakId').value='';
+  document.getElementById('isModalBaslik').textContent=modOverride==='teklif'?'🧾 Yeni Teklif':'🔧 Yeni İş';
+  ['isMusteriAd','isTel','isAdres','isAciklama','isSaat','isIscilik','isNotlar'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('isMusteriId').value='';
+  document.getElementById('isTarih').value=tStr(bugun);
+  document.getElementById('isModul').value='tamir';
+  document.getElementById('isDurum').value=modOverride==='teklif'?'teklif':'bekliyor';
+  document.getElementById('kaynakBilgi').style.display='none';
+  document.getElementById('oneriAd').style.display='none';
+  document.getElementById('oneriTel').style.display='none';
+  openModal('isModal');
+}
+
+// Modüllerden çağrılır
+window.disModuldenIsAc=function(data){
+  document.getElementById('isEditId').value='';
+  document.getElementById('isKaynakMod').value=data.modul||'';
+  document.getElementById('isKaynakId').value=data.kaynak_id||'';
+  document.getElementById('isModalBaslik').textContent=mEmoji(data.modul)+' '+mAd(data.modul)+' — İş Ekle';
+  document.getElementById('isMusteriAd').value=data.musteri_ad||'';
+  document.getElementById('isTel').value=data.musteri_tel||'';
+  document.getElementById('isMusteriId').value=data.musteri_id||'';
+  document.getElementById('isAdres').value=data.adres||'';
+  document.getElementById('isAciklama').value=data.aciklama||'';
+  document.getElementById('isTarih').value=data.tarih||tStr(bugun);
+  document.getElementById('isSaat').value=data.saat||'';
+  document.getElementById('isModul').value=data.modul||'tamir';
+  document.getElementById('isDurum').value=data.durum||'bekliyor';
+  document.getElementById('isIscilik').value=data.iscilik||'';
+  document.getElementById('isNotlar').value=data.notlar||'';
+  const kb=document.getElementById('kaynakBilgi');
+  kb.style.display='block';
+  kb.style.borderLeftColor='var(--'+data.modul+')';
+  kb.textContent=mEmoji(data.modul)+' '+mAd(data.modul)+' modülünden · Sipariş #'+(data.kaynak_id||'?');
+  document.getElementById('oneriAd').style.display='none';
+  document.getElementById('oneriTel').style.display='none';
+  openModal('isModal');
+};
+
+async function isKaydet(){
+  const editId=parseInt(document.getElementById('isEditId').value)||0;
+  const ad=document.getElementById('isMusteriAd').value.trim();
+  if(!ad){toast('Müşteri adı girin!','err');return}
+  const aciklama=document.getElementById('isAciklama').value.trim();
+  if(!aciklama){toast('Açıklama girin!','err');return}
+  const tel=document.getElementById('isTel').value.trim();
+  const adres=document.getElementById('isAdres').value.trim();
+
+  // Müşteri bul/oluştur
+  let musteriId=parseInt(document.getElementById('isMusteriId').value)||null;
+  if(!musteriId){
+    const mev=musteriler.find(m=>(m.ad||'').toLowerCase()===ad.toLowerCase()||(tel&&m.telefon===tel));
+    if(mev){musteriId=mev.id;}
+    else{
+      try{
+        const {data:yM}=await sb.from('bt_musteriler').insert({ad,telefon:tel||null,adres:adres||null}).select().single();
+        if(yM){musteriler.push(yM);musteriId=yM.id;}
+      }catch(me){console.warn('müşteri ekle:',me);}
+    }
+  }
+
+  const iscilik=parseFloat(document.getElementById('isIscilik').value)||0;
+  const kaynakMod=document.getElementById('isKaynakMod').value||document.getElementById('isModul').value;
+  const kaynakId=parseInt(document.getElementById('isKaynakId').value)||null;
+
+  const taseronToggle=document.getElementById('isTaseronToggle').checked;
+  const taseronCariId=taseronToggle?parseInt(document.getElementById('isTaseronCari').value)||null:null;
+  const taseronMaliyet=taseronToggle?parseFloat(document.getElementById('isTaseronMaliyet').value)||0:0;
+
+  // Temel payload - tabloda kesin olan kolonlar
+  const payload={
+    modul:document.getElementById('isModul').value||'tamir',
+    musteri_ad:ad,
+    musteri_tel:tel||null,
+    aciklama,
+    notlar:document.getElementById('isNotlar').value.trim()||null,
+    adres:adres||null,
+    durum:document.getElementById('isDurum').value||'bekliyor',
+    tarih:document.getElementById('isTarih').value||tStr(bugun),
+    saat:document.getElementById('isSaat').value||null,
+    iscilik:iscilik||0
+  };
+  // Opsiyonel kolonları sadece varsa ekle (tablo schema'ya göre)
+  if(musteriId) payload.musteri_id=musteriId;
+  if(kaynakMod) payload.kaynak_modul=kaynakMod;
+  if(kaynakId) payload.kaynak_siparis_id=kaynakId;
+  if(taseronCariId) payload.taseron_cari_id=taseronCariId;
+  if(taseronMaliyet>0) payload.taseron_maliyet=taseronMaliyet;
+
+  if(editId){
+    const {error:ue}=await sb.from('bt_isler').update(payload).eq('id',editId);
+    if(ue){toast('❌ Güncelleme hatası: '+ue.message,'err');return;}
+    isler=isler.map(x=>x.id===editId?{...x,...payload}:x);
+    toast('✅ Güncellendi!');
+  } else {
+    const {data,error}=await sb.from('bt_isler').insert(payload).select().single();
+    if(error){
+      console.error('insert error:',error);
+      // Kolonlar eksikse minimal payload ile tekrar dene
+      const minPayload={
+        modul:payload.modul,
+        musteri_id:payload.musteri_id,
+        musteri_ad:payload.musteri_ad,
+        musteri_tel:payload.musteri_tel||null,
+        aciklama:payload.aciklama,
+        notlar:payload.notlar||null,
+        adres:payload.adres||null,
+        durum:payload.durum,
+        tarih:payload.tarih,
+        saat:payload.saat||null,
+        iscilik:payload.iscilik||0
+      };
+      const {data:d2,error:e2}=await sb.from('bt_isler').insert(minPayload).select().single();
+      if(e2){toast('❌ Hata: '+e2.message,'err');return;}
+      isler.unshift(d2);
+      toast('✅ İş eklendi!');
+    } else {
+      isler.unshift(data);
+      if(taseronCariId && taseronMaliyet>0){
+        const {data:car}=await sb.from('bt_cariler').select('borc').eq('id',taseronCariId).single();
+        if(car){
+          const yeniBorc=(parseFloat(car.borc)||0)+taseronMaliyet;
+          await sb.from('bt_cariler').update({borc:yeniBorc}).eq('id',taseronCariId);
+        }
+      }
+      toast('✅ İş eklendi!');
+    }
+  }
+  closeModal('isModal');
+  takvimCiz();
+  renderIsler();
+
+  // Not: Cüzdan geliri ödemeKaydet() içinde zaten doğru tip/banka ile kaydediliyor
+  // Burada tekrar kaydetmeye gerek yok
+}
+
+function isDuzenleAc(isId){
+  const is=isler.find(x=>x.id===isId);if(!is)return;
+  document.getElementById('isEditId').value=is.id;
+  document.getElementById('isKaynakMod').value=is.kaynak_modul||'';
+  document.getElementById('isKaynakId').value=is.kaynak_siparis_id||'';
+  document.getElementById('isModalBaslik').textContent='✏️ İş Düzenle';
+  document.getElementById('isMusteriAd').value=is.musteri_ad||'';
+  document.getElementById('isTel').value=is.musteri_tel||'';
+  document.getElementById('isMusteriId').value=is.musteri_id||'';
+  document.getElementById('isAdres').value=is.adres||'';
+  document.getElementById('isAciklama').value=is.aciklama||'';
+  document.getElementById('isTarih').value=is.tarih||'';
+  document.getElementById('isSaat').value=is.saat||'';
+  document.getElementById('isModul').value=is.modul||'tamir';
+  document.getElementById('isDurum').value=is.durum||'bekliyor';
+  document.getElementById('isIscilik').value=is.iscilik||'';
+  document.getElementById('isNotlar').value=is.notlar||'';
+  document.getElementById('kaynakBilgi').style.display='none';
+  // Taşeron alanları
+  taseronFormTemizle();
+  if(is.taseron_cari_id){
+    document.getElementById('isTaseronToggle').checked=true;
+    document.getElementById('taseronAlani').style.display='block';
+    document.getElementById('isTaseronCari').value=is.taseron_cari_id;
+    document.getElementById('isTaseronMaliyet').value=is.taseron_maliyet||'';
+  }
+  closeModal('detayModal');
+  openModal('isModal');
+}
+
+async function isDurumDegistir(isId,yeni){
+  await sb.from('bt_isler').update({durum:yeni}).eq('id',isId);
+  isler=isler.map(x=>x.id===isId?{...x,durum:yeni}:x);
+  toast('✅ Durum güncellendi');
+  closeModal('detayModal');
+  takvimCiz();
+}
+
+async function isSil(isId){
+  if(!confirm('Bu işi ve bağlı tüm ödemeleri silmek istiyor musun?\n\nÖdeme alındıysa banka bakiyesi geri düzeltilecek!'))return;
+
+  try{
+    // 1. Bu işe ait ödemeleri çek
+    const {data:odemeler}=await sb.from('bt_odemeler').select('*').eq('is_id',isId);
+
+    // 2. Her ödeme için bakiyeyi geri al + bt_islemler kaydını sil
+    if(odemeler && odemeler.length){
+      for(const od of odemeler){
+        // Bakiyeyi geri al
+        if(od.yontem==='nakit'){
+          const nakit=bankalar.find(b=>b.tip==='nakit');
+          if(nakit){
+            const yb=(parseFloat(nakit.bakiye)||0)-od.tutar;
+            await sb.from('bt_bankalar').update({bakiye:yb}).eq('id',nakit.id);
+            nakit.bakiye=yb;
+          }
+        } else if(od.yontem==='havale' && od.banka_id){
+          const b=bankalar.find(x=>x.id==od.banka_id);
+          if(b){
+            const yb=(parseFloat(b.bakiye)||0)-od.tutar;
+            await sb.from('bt_bankalar').update({bakiye:yb}).eq('id',b.id);
+            b.bakiye=yb;
+          }
+        }
+        // bt_islemler'den de sil
+        await sb.from('bt_islemler').delete().eq('ref_odeme_id',od.id);
+      }
+      // bt_odemeler'den sil
+      await sb.from('bt_odemeler').delete().eq('is_id',isId);
+    }
+
+    // 3. bt_islemler'de ref_is_id ile kalan kayıtları da sil
+    await sb.from('bt_islemler').delete().eq('ref_is_id',isId);
+
+    // 4. İşi sil
+    await sb.from('bt_isler').delete().eq('id',isId);
+    isler=isler.filter(x=>x.id!==isId);
+
+    closeModal('detayModal');
+    toast('🗑 İş ve ödemeler silindi, bakiyeler düzeltildi');
+    takvimCiz();renderIsler();
+  }catch(e){
+    toast('❌ Hata: '+e.message,'err');
+    console.error(e);
+  }
+}
+
+// ─── ÖDEME ───
+function odemeModalAc(isId){
+  aktifIsId=isId;
+  const is=isler.find(x=>x.id===isId);if(!is)return;
+  const kalan=Math.max(0,(parseFloat(is.iscilik)||0)-(parseFloat(is.odenen)||0));
+  document.getElementById('odemeOzet').innerHTML=
+    `<b>${is.musteri_ad}</b> · ${is.aciklama||''}<br>
+     İşçilik: <b>${fmt(is.iscilik)}</b> · Ödenen: <b>${fmt(is.odenen)}</b> · <span style="color:var(--orange)">Kalan: <b>${fmt(kalan)}</b></span>`;
+  document.getElementById('odemeTutar').value=kalan>0?kalan:'';
+  document.getElementById('odemeAciklama').value='';
+  document.getElementById('odemeTarih').value=tStr(bugun);
+  oYon('nakit',0);
+  closeModal('detayModal');
+  openModal('odemeModal');
+}
+
+function oYon(y,idx){
+  odemeYontem=y;
+  [0,1,2].forEach(i=>document.getElementById('oBtn'+i).className='btn btn-sm btn-ghost');
+  document.getElementById('oBtn'+idx).className='btn btn-sm btn-primary';
+  document.getElementById('bankaSecWrap').style.display=y==='havale'?'block':'none';
+  document.getElementById('posSecWrap').style.display=y==='pos'?'block':'none';
+  if(y==='pos') posCariDoldur();
+}
+
+function posCariDoldur(){
+  const sel=document.getElementById('odemePosKim');
+  // bt_cariler zaten yüklendi - hepsiniYukle içinde ekliyoruz
+  const cariler=window._cariler||[];
+  sel.innerHTML='<option value="">— Toptancı Seç —</option>'
+    +cariler.map(c=>'<option value="'+c.id+'">'+c.ad+' (Borç: '+fmt(c.borc)+')</option>').join('');
+  sel.onchange=function(){
+    const id=parseInt(this.value)||0;
+    const el=document.getElementById('posAlacakInfo');
+    if(!id){el.style.display='none';return;}
+    const cari=cariler.find(x=>x.id===id);
+    if(!cari){el.style.display='none';return;}
+    const tutar=parseFloat(document.getElementById('odemeTutar').value)||0;
+    const yeniBakiye=(parseFloat(cari.borc)||0)-tutar;
+    el.style.display='block';
+    if(yeniBakiye<0){
+      el.style.background='rgba(59,130,246,.1)';
+      el.style.color='var(--accent)';
+      el.textContent='Mevcut borç: '+fmt(cari.borc)+' → Yeni: '+fmt(yeniBakiye)+' (Alacaklı olacaksın ✅)';
+    } else {
+      el.style.background='rgba(16,185,129,.1)';
+      el.style.color='var(--green)';
+      el.textContent='Mevcut borç: '+fmt(cari.borc)+' → Kalan borç: '+fmt(yeniBakiye);
+    }
+  };
+  document.getElementById('odemeTutar').addEventListener('input',function(){
+    if(document.getElementById('odemePosKim').value)
+      document.getElementById('odemePosKim').dispatchEvent(new Event('change'));
+  });
+}
+
+async function odemeKaydet(){
+  const tutar=parseFloat(document.getElementById('odemeTutar').value)||0;
+  if(tutar<=0){toast('Tutar girin!','err');return}
+  const is=isler.find(x=>x.id===aktifIsId);if(!is)return;
+  const tarih=document.getElementById('odemeTarih').value||tStr(bugun);
+  const aciklama=document.getElementById('odemeAciklama').value.trim();
+  let banka_id=null;
+  if(odemeYontem==='havale'){
+    banka_id=parseInt(document.getElementById('odemeBanka').value)||null;
+    if(!banka_id){toast('Banka seçin!','err');return}
+  }
+
+  // 1. Ödeme kaydı
+  const {data:od}=await sb.from('bt_odemeler').insert({
+    is_id:aktifIsId,tutar,yontem:odemeYontem,banka_id,aciklama:aciklama||null,tarih
+  }).select().single();
+
+  // 2. İş güncelle
+  const yeniOdenen=(parseFloat(is.odenen)||0)+tutar;
+  const yeniDur=yeniOdenen>=(parseFloat(is.iscilik)||0)?'odendi':yeniOdenen>0?'kismi':'odenmedi';
+  await sb.from('bt_isler').update({odenen:yeniOdenen,odeme_durum:yeniDur}).eq('id',aktifIsId);
+  isler=isler.map(x=>x.id===aktifIsId?{...x,odenen:yeniOdenen,odeme_durum:yeniDur}:x);
+
+  // 3. Cüzdan kaydı — HİÇ KOPUKLUK YOK
+  await sb.from('bt_islemler').insert({
+    tarih,tur:'gelir',tip:odemeYontem==='havale'?'havale':odemeYontem==='pos'?'pos':'nakit',
+    tutar,
+    aciklama:aciklama||(mAd(is.modul||'tamir')+' Tahsilatı: '+is.musteri_ad),
+    kategori:is.kaynak_modul||is.modul||'tamir',
+    banka_id,kaynak:is.modul||'tamir',
+    ref_is_id:aktifIsId,ref_odeme_id:od?.id||null
+  });
+
+  // 4. Banka bakiyesi güncelle
+  const nakit=bankalar.find(x=>x.tip==='nakit');
+  if(odemeYontem==='nakit'&&nakit){
+    const yb=(parseFloat(nakit.bakiye)||0)+tutar;
+    await sb.from('bt_bankalar').update({bakiye:yb}).eq('id',nakit.id);
+    nakit.bakiye=yb;
+  } else if(odemeYontem==='havale'&&banka_id){
+    const b=bankalar.find(x=>x.id==banka_id);
+    if(b){const yb=(parseFloat(b.bakiye)||0)+tutar;await sb.from('bt_bankalar').update({bakiye:yb}).eq('id',b.id);b.bakiye=yb;}
+    bankaSelectDoldur();
+  } else if(odemeYontem==='pos'){
+    // POS — toptancı cari borcundan düş (negatife gidebilir = alacaklı)
+    const cariId=parseInt(document.getElementById('odemePosKim').value)||0;
+    if(cariId){
+      const cariler=window._cariler||[];
+      const cari=cariler.find(x=>x.id===cariId);
+      if(cari){
+        const yeniBorç=(parseFloat(cari.borc)||0)-tutar; // negatif olabilir
+        await sb.from('bt_cariler').update({borc:yeniBorç}).eq('id',cariId);
+        cari.borc=yeniBorç;
+      }
+    }
+  }
+
+  closeModal('odemeModal');
+  toast('✅ '+fmt(tutar)+' ödeme kaydedildi!');
+  takvimCiz();
+}
+
+// ─── MÜŞTERİ ───
+function mOneri(v,listId){
+  const q=(v||'').toLowerCase().trim();
+  const el=document.getElementById(listId);
+  if(q.length<2){el.style.display='none';return}
+  const r=musteriler.filter(m=>(m.ad||'').toLowerCase().includes(q)).slice(0,6);
+  if(!r.length){el.style.display='none';return}
+  el.innerHTML=r.map(m=>`<div class="oneri-item" onclick="mSec(${m.id},'${listId}')">
+    <div style="font-weight:700">${m.ad}</div>
+    <div style="font-size:11px;color:var(--muted)">${m.telefon||''}${m.adres?' · '+m.adres:''}</div>
+  </div>`).join('');
+  el.style.display='block';
+}
+function mOneriTel(v,listId){
+  const q=(v||'').replace(/\D/g,'');
+  const el=document.getElementById(listId);
+  if(q.length<4){el.style.display='none';return}
+  const r=musteriler.filter(m=>(m.telefon||'').replace(/\D/g,'').includes(q)).slice(0,6);
+  if(!r.length){el.style.display='none';return}
+  el.innerHTML=r.map(m=>`<div class="oneri-item" onclick="mSec(${m.id},'${listId}')">
+    <div style="font-weight:700">${m.ad}</div>
+    <div style="font-size:11px;color:var(--muted)">${m.telefon||''}</div>
+  </div>`).join('');
+  el.style.display='block';
+}
+function mSec(id,listId){
+  const m=musteriler.find(x=>x.id===id);if(!m)return;
+  document.getElementById('isMusteriAd').value=m.ad||'';
+  document.getElementById('isTel').value=m.telefon||'';
+  document.getElementById('isMusteriId').value=m.id;
+  document.getElementById('isAdres').value=m.adres||'';
+  document.getElementById(listId).style.display='none';
+  document.getElementById('oneriAd').style.display='none';
+  document.getElementById('oneriTel').style.display='none';
+}
+function musteriAra(v){
+  const q=(v||'').toLowerCase().trim();
+  renderMusteriler(musteriler.filter(m=>(m.ad||'').toLowerCase().includes(q)||(m.telefon||'').includes(q)||(m.adres||'').toLowerCase().includes(q)));
+}
+function renderMusteriler(liste=musteriler){
+  const el=document.getElementById('musteriListesi');
+  if(!liste.length){el.innerHTML='<div class="empty">Müşteri yok</div>';return}
+  el.innerHTML=liste.map(m=>`<div class="card" style="cursor:pointer" onclick="musteriGecmis(${m.id})">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div style="font-size:15px;font-weight:700">${m.ad}</div>
+        ${m.telefon?`<div style="font-size:12px;color:var(--muted)">${m.telefon}</div>`:''}
+        ${m.adres?`<div style="font-size:12px;color:var(--muted)">${m.adres}</div>`:''}
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();musteriDuzenle(${m.id})">✏️</button>
+    </div>
+  </div>`).join('');
+}
+async function musteriKaydet(){
+  const editId=parseInt(document.getElementById('mEditId').value)||0;
+  const ad=document.getElementById('mAd').value.trim();
+  if(!ad){toast('Ad girin!','err');return}
+  const payload={ad,telefon:document.getElementById('mTel').value.trim()||null,adres:document.getElementById('mAdres').value.trim()||null,notlar:document.getElementById('mNot').value.trim()||null};
+  if(editId){await sb.from('bt_musteriler').update(payload).eq('id',editId);musteriler=musteriler.map(x=>x.id===editId?{...x,...payload}:x);toast('✅ Güncellendi');}
+  else{const {data}=await sb.from('bt_musteriler').insert(payload).select().single();if(data)musteriler.push(data);toast('✅ Müşteri eklendi');}
+  closeModal('musteriModal');renderMusteriler();
+}
+function musteriDuzenle(id){
+  const m=musteriler.find(x=>x.id===id);if(!m)return;
+  document.getElementById('mEditId').value=m.id;
+  document.getElementById('mAd').value=m.ad||'';
+  document.getElementById('mTel').value=m.telefon||'';
+  document.getElementById('mAdres').value=m.adres||'';
+  document.getElementById('mNot').value=m.notlar||'';
+  openModal('musteriModal');
+}
+function musteriGecmis(mId){
+  const m=musteriler.find(x=>x.id===mId);if(!m)return;
+  const mIsler=isler.filter(i=>i.musteri_id===mId);
+  document.getElementById('mgBaslik').textContent='👤 '+m.ad;
+  document.getElementById('mgIcerik').innerHTML=`
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px">${m.telefon||''} ${m.adres?' · '+m.adres:''}</div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-lbl">Toplam İş</div><div class="stat-val b">${mIsler.length}</div></div>
+      <div class="stat-card"><div class="stat-lbl">Toplam Ciro</div><div class="stat-val g">${fmt(mIsler.reduce((s,i)=>s+(parseFloat(i.iscilik)||0),0))}</div></div>
+    </div>
+    ${mIsler.map(isKartHtml).join('')}`;
+  openModal('mgModal');
+}
+
+// ─── TEKLİFLER ───
+function renderTeklifler(){
+  const list=isler.filter(i=>i.durum==='teklif');
+  const el=document.getElementById('teklifListesi');
+  el.innerHTML=list.length?list.map(isKartHtml).join(''):`<div class="empty">Teklif yok</div>`;
+}
+
+// ─── GARANTİLER ───
+let garantiFiltre='', garantiAraQ='', tumGarantiler=[];
+
+function setGarantiFiltre(filtre, el){
+  garantiFiltre=filtre;
+  document.querySelectorAll('#page-garantiler .stat-card').forEach(c=>c.style.borderColor='');
+  if(el){
+    const renkler={aktif:'rgba(16,185,129,.5)',yaklasan:'rgba(245,158,11,.5)',bitti:'rgba(100,116,139,.4)','':`var(--accent)`};
+    el.style.borderColor=renkler[filtre]||'var(--accent)';
+  }
+  renderGarantiler();
+}
+function garantiAra(v){garantiAraQ=(v||'').toLowerCase().trim();renderGarantiler()}
+
+function renderGarantiler(){
+  let liste=[...tumGarantiler];
+  if(garantiFiltre) liste=liste.filter(g=>g._dur===garantiFiltre);
+  if(garantiAraQ) liste=liste.filter(g=>{
+    const ad=(g.bt_isler?.musteri_ad||'').toLowerCase();
+    const tel=(g.bt_isler?.musteri_tel||'').toLowerCase();
+    const tur=(g.tur||'').toLowerCase();
+    const acik=(g.bt_isler?.aciklama||'').toLowerCase();
+    return ad.includes(garantiAraQ)||tel.includes(garantiAraQ)||tur.includes(garantiAraQ)||acik.includes(garantiAraQ);
+  });
+  const el=document.getElementById('garantiListesi');
+  if(!liste.length){el.innerHTML='<div class="empty">Kayıt yok</div>';return}
+  el.innerHTML=liste.map(g=>{
+    const dur=g._dur, kln=g._kln, bitStr=g._bitStr;
+    const tel=g.bt_isler?.musteri_tel||'';
+    const ad=g.bt_isler?.musteri_ad||'Müşteri';
+    const acik=g.bt_isler?.aciklama||'';
+    const durLabel=dur==='aktif'?'✅ Aktif':dur==='yaklasan'?'⚠️ Yaklaşıyor':'⏱ Bitti';
+    const kritikStil=kln<=7&&kln>=0?';border-left-color:var(--red)':'';
+    let h=`<div class="garanti-kart ${dur}" style="cursor:default${kritikStil}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div>
+          <div style="font-size:15px;font-weight:700">${ad}</div>
+          <div style="font-size:12px;color:var(--muted)">${g.tur}${acik?' · '+acik:''}</div>
+        </div>
+        <span class="garanti-badge ${dur}">${durLabel}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:7px">
+        ${g.sure_ay} ay · ${g.baslangic} → ${bitStr} · 
+        <b style="color:${kln<0?'var(--muted)':kln<=7?'var(--red)':kln<=30?'var(--orange)':'var(--green)'}">
+          ${kln>0?kln+' gün kaldı':kln===0?'Bugün doluyor':Math.abs(kln)+' gün geçti'}
+        </b>
+      </div>`;
+    if(g.garanti_kapsamı) h+=`<div style="font-size:11px;color:var(--muted);margin-bottom:6px">📋 ${g.garanti_kapsamı}</div>`;
+    if(g.uzatildi_mi) h+=`<div style="font-size:11px;color:var(--purple);margin-bottom:6px;font-weight:700">♻️ Uzatıldı${g.uzatma_ucreti?' — '+fmt(g.uzatma_ucreti):''}</div>`;
+    h+=`<div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="guk-btn detay" onclick="isDetayAc(${g.is_id});closeModal('detayModal');setTimeout(()=>isDetayAc(${g.is_id}),50)">🔍 İşi Aç</button>`;
+    if(tel) h+=`<button class="guk-btn" style="background:rgba(59,130,246,.1);color:var(--accent);border:1px solid rgba(59,130,246,.2)" onclick="window.open('tel:${tel}')">📞 Ara</button>`;
+    if(tel) h+=`<button class="guk-btn wa" onclick="garantiDetayWaHatirlatma('${tel}','${ad}','${g.tur}','${bitStr}',${kln})">📱 WA</button>`;
+    h+=`<button class="guk-btn uzat" onclick="garantiUzatmaAc(${g.id})">💼 Uzat</button>`;
+    if(dur==='bitti') h+=`<button class="guk-btn" style="background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2)" onclick="garantiKapat(${g.id})">🔒 Kapat</button>`;
+    h+=`</div></div>`;
+    return h;
+  }).join('');
+}
+
+async function loadGarantiler(){
+  const {data}=await sb.from('bt_garantiler').select('*,bt_isler(id,musteri_ad,musteri_tel,aciklama)').order('baslangic',{ascending:false});
+  tumGarantiler=(data||[]).map(g=>{
+    const bit=new Date(g.baslangic+'T12:00:00');bit.setMonth(bit.getMonth()+(parseInt(g.sure_ay)||0));
+    const kln=Math.floor((bit-bugun)/(1000*60*60*24));
+    const dur=kln<0?'bitti':kln<=30?'yaklasan':'aktif';
+    return {...g, _dur:dur, _kln:kln, _bitStr:tStr(bit)};
+  });
+  // Özet sayaçlar
+  const sayAktif=tumGarantiler.filter(g=>g._dur==='aktif').length;
+  const sayYak=tumGarantiler.filter(g=>g._dur==='yaklasan').length;
+  const sayBitti=tumGarantiler.filter(g=>g._dur==='bitti').length;
+  document.getElementById('gSayToplam').textContent=tumGarantiler.length;
+  document.getElementById('gSayAktif').textContent=sayAktif;
+  document.getElementById('gSayYaklasan').textContent=sayYak;
+  document.getElementById('gSayBitti').textContent=sayBitti;
+  renderGarantiler();
+}
+// ─── MALİYET ───
+function maliyetModalAc(isId, mevcutMaliyet){
+  document.getElementById('maliyetIsId').value=isId;
+  document.getElementById('maliyetTutar').value=mevcutMaliyet||'';
+  closeModal('detayModal');
+  openModal('maliyetModal');
+}
+async function maliyetKaydet(){
+  const isId=parseInt(document.getElementById('maliyetIsId').value);
+  const tutar=parseFloat(document.getElementById('maliyetTutar').value)||0;
+  if(tutar<0){toast('Geçersiz tutar!','err');return;}
+  await sb.from('bt_isler').update({maliyet:tutar}).eq('id',isId);
+  isler=isler.map(x=>x.id===isId?{...x,maliyet:tutar}:x);
+  closeModal('maliyetModal');
+  toast('✅ Maliyet kaydedildi');
+  isDetayAc(isId);
+}
+
+function garantiAc(isId){
+  const is=isler.find(x=>x.id===isId)||{};
+  document.getElementById('gIsId').value=isId;
+  document.getElementById('gIsTarih').value=is.tarih||tStr(bugun);
+  document.getElementById('gTur').value='';
+  // Dinamik sure doldur
+  gSureDoldur();
+  document.getElementById('gSure').value='12';
+  document.getElementById('gBaslangic').value=tStr(bugun);
+  document.getElementById('gNot').value='';
+  document.getElementById('gKapsam').value='';
+  openModal('garantiModal');
+}
+function gIsTarihineAyarla(){
+  const t=document.getElementById('gIsTarih').value;
+  if(t) document.getElementById('gBaslangic').value=t;
+  else toast('İşin tarihi kayıtlı değil','err');
+}
+async function garantiKaydet(){
+  const isId=parseInt(document.getElementById('gIsId').value)||0;
+  const tur=document.getElementById('gTur').value;
+  if(!tur){toast('Garanti türü seçin!','err');return}
+  if(!isId){toast('İş bulunamadı!','err');return}
+  const sure=parseInt(document.getElementById('gSure').value)||12;
+  const bas=document.getElementById('gBaslangic').value||tStr(bugun);
+  // bitis_tarihi hesapla
+  const bitObj=new Date(bas+'T12:00:00');
+  bitObj.setMonth(bitObj.getMonth()+sure);
+  const bitTarih=tStr(bitObj);
+  const payload={
+    is_id:isId, tur,
+    sure_ay:sure,
+    baslangic:bas,
+    bitis_tarihi:bitTarih,
+    not:document.getElementById('gNot').value.trim()||null
+  };
+  const kapsam=document.getElementById('gKapsam').value.trim();
+  if(kapsam) payload.garanti_kapsamı=kapsam;
+  const {error}=await sb.from('bt_garantiler').insert(payload);
+  if(error){toast('❌ Kayıt hatası: '+error.message,'err');return}
+  closeModal('garantiModal');
+  toast('✅ Garanti eklendi!');
+  loadGarantiler();
+  if(aktifIsId) isDetayAc(aktifIsId);
+}
+
+
+// ─── GARANTİ WA & UZATMA & UYARI ───
+function garantiDetayWaHatirlatma(tel,ad,tur,bitTarih,kalanGun){
+  if(!tel){toast('Telefon numarası yok!','err');return}
+  const no=telWaNo(tel);
+  const msg='🛡 *Biga Tamir — Garanti Hatırlatması*\n\nSayın '+ad+',\n\n'+tur+' garantinizin bitiş tarihi *'+bitTarih+'* olup '+(kalanGun>0?'yalnızca *'+kalanGun+' gün* kalmaktadır':'dolmuştur')+'.\n\nHerhangi bir sorun yaşamadan önce bizi arayabilirsiniz.\n\n📞 0541 345 00 17\nBiga Tamir';
+  window.open('https://wa.me/'+no+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+function garantiUzatmaWaGonder(){
+  const gId=parseInt(document.getElementById('uzatmaGarantiId').value)||0;
+  const g=tumGarantiler.find(x=>x.id===gId);
+  if(!g)return;
+  const tel=g.bt_isler?.musteri_tel||'';
+  const ad=g.bt_isler?.musteri_ad||'Müşteri';
+  const tur=g.tur||'Garanti';
+  if(!tel){toast('Telefon numarası yok!','err');return}
+  const no=telWaNo(tel);
+  const sure=document.getElementById('uzatmaSureAy').value;
+  const ucret=parseInt(document.getElementById('uzatmaUcret').value)||0;
+  const msg='🎯 *Biga Tamir — Garanti Uzatma Teklifi*\n\nSayın '+ad+',\n\n'+tur+' garantinizin süresi dolmak üzeredir.\n\nSize özel teklifimiz: Garantinizi *'+sure+' ay daha uzatmak* ister misiniz?\n\n💰 *Uzatma bedeli: '+fmt(ucret)+'*\n\nTeklif hakkında bilgi almak için bizi arayabilirsiniz:\n📞 0541 345 00 17\nBiga Tamir';
+  window.open('https://wa.me/'+no+'?text='+encodeURIComponent(msg),'_blank');
+  sb.from('bt_garantiler').update({son_hatirlatma:tStr(bugun)}).eq('id',gId).then(()=>{});
+}
+
+// ─── GARANTİ AYARLARI ───
+let gAyarlar = {
+  sureler: [3, 6, 12, 24],
+  uzatmaYuzde: 10
+};
+
+async function loadGarantiAyarlar() {
+  try {
+    const {data} = await sb.from('bt_ayarlar').select('value').eq('key','garanti_ayarlar').single();
+    if (data && data.value) {
+      const parsed = JSON.parse(data.value);
+      gAyarlar = {...gAyarlar, ...parsed};
+    }
+  } catch(e) {}
+  gSureDoldur();
+}
+
+function gSureDoldur() {
+  const sel = document.getElementById('gSure');
+  if (!sel) return;
+  const mevcut = sel.value;
+  sel.innerHTML = gAyarlar.sureler.map(s =>
+    `<option value="${s}"${s==12?' selected':''}>${s} Ay</option>`
+  ).join('');
+  if (mevcut) sel.value = mevcut;
+}
+
+function garantiAyarlarAc() {
+  renderGAyarSureler();
+  renderGAyarYuzdeler();
+  openModal('garantiAyarlarModal');
+}
+
+function renderGAyarSureler() {
+  const el = document.getElementById('gAyarSureListe');
+  el.innerHTML = [...gAyarlar.sureler].sort((a,b)=>a-b).map(s =>
+    `<div class="garanti-ayar-sure-chip">${s} Ay <span class="sil" onclick="gAyarSureSil(${s})">×</span></div>`
+  ).join('');
+}
+
+function renderGAyarYuzdeler() {
+  const secenekler = [5, 10, 15, 20];
+  const el = document.getElementById('gAyarYuzdeListe');
+  el.innerHTML = secenekler.map(y =>
+    `<div class="uzatma-yuzdesi-chip${gAyarlar.uzatmaYuzde==y?' secili':''}" onclick="gAyarYuzdeSeç(${y},this)">%${y}</div>`
+  ).join('');
+  document.getElementById('gAyarOzelYuzde').value = secenekler.includes(gAyarlar.uzatmaYuzde) ? '' : gAyarlar.uzatmaYuzde;
+}
+
+function gAyarYuzdeSeç(y, el) {
+  gAyarlar.uzatmaYuzde = y;
+  document.querySelectorAll('#gAyarYuzdeListe .uzatma-yuzdesi-chip').forEach(c => c.classList.remove('secili'));
+  el.classList.add('secili');
+  document.getElementById('gAyarOzelYuzde').value = '';
+}
+
+function gAyarOzelYuzdeUygula() {
+  const v = parseInt(document.getElementById('gAyarOzelYuzde').value);
+  if (!v || v < 1 || v > 100) { toast('Geçerli % girin (1-100)', 'err'); return; }
+  gAyarlar.uzatmaYuzde = v;
+  document.querySelectorAll('#gAyarYuzdeListe .uzatma-yuzdesi-chip').forEach(c => c.classList.remove('secili'));
+}
+
+function gAyarSureEkle() {
+  const v = parseInt(document.getElementById('gAyarYeniSure').value);
+  if (!v || v < 1 || v > 120) { toast('Geçerli ay girin (1-120)', 'err'); return; }
+  if (gAyarlar.sureler.includes(v)) { toast('Bu süre zaten var', 'err'); return; }
+  gAyarlar.sureler.push(v);
+  gAyarlar.sureler.sort((a,b) => a-b);
+  document.getElementById('gAyarYeniSure').value = '';
+  renderGAyarSureler();
+  gSureDoldur();
+}
+
+function gAyarSureSil(s) {
+  if (gAyarlar.sureler.length <= 1) { toast('En az 1 süre kalmalı', 'err'); return; }
+  gAyarlar.sureler = gAyarlar.sureler.filter(x => x !== s);
+  renderGAyarSureler();
+  gSureDoldur();
+}
+
+async function garantiAyarlarKaydet() {
+  const json = JSON.stringify(gAyarlar);
+  // upsert
+  const {data: mevcut} = await sb.from('bt_ayarlar').select('id').eq('key','garanti_ayarlar').single().catch(()=>({data:null}));
+  if (mevcut) {
+    await sb.from('bt_ayarlar').update({value: json}).eq('key','garanti_ayarlar');
+  } else {
+    await sb.from('bt_ayarlar').insert({key:'garanti_ayarlar', value: json});
+  }
+  gSureDoldur();
+  closeModal('garantiAyarlarModal');
+  toast('✅ Garanti ayarları kaydedildi');
+}
+
+function uzatmaSecFiyat(sure, ucret, el) {
+  document.querySelectorAll('.uzatma-fiyat-kart').forEach(k => k.classList.remove('secili'));
+  el.classList.add('secili');
+  document.getElementById('uzatmaSureAy').value = sure;
+  // Yüzdesel hesapla
+  const g = tumGarantiler.find(x => x.id === parseInt(document.getElementById('uzatmaGarantiId').value));
+  uzatmaHesapGoster(sure, g);
+}
+
+function uzatmaUcretManuel() {
+  // Manuel giriş yapıldı, info kutusunu temizle
+  document.getElementById('uzatmaHesapInfo').style.display = 'none';
+}
+
+function uzatmaHesapGoster(sure, g) {
+  if (!g) return;
+  const infoEl = document.getElementById('uzatmaHesapInfo');
+  // İş tutarını bul
+  const is = isler.find(x => x.id === g.is_id);
+  const tutar = is?.ucret || is?.toplam_tutar || 0;
+  if (tutar > 0) {
+    const hesap = Math.round(tutar * (gAyarlar.uzatmaYuzde / 100));
+    document.getElementById('uzatmaUcret').value = hesap;
+    infoEl.style.display = 'block';
+    infoEl.textContent = `💡 İş tutarı ${fmt(tutar)} × %${gAyarlar.uzatmaYuzde} = ${fmt(hesap)} (düzenleyebilirsiniz)`;
+  } else {
+    document.getElementById('uzatmaUcret').value = '';
+    infoEl.style.display = 'block';
+    infoEl.textContent = '💡 İş tutarı bulunamadı. Ücreti manuel girin.';
+    infoEl.style.color = 'var(--muted)';
+  }
+}
+
+async function garantiUzatmaAc(garantiId){
+  const g=tumGarantiler.find(x=>x.id===garantiId);
+  let gData=g;
+  if(!gData){
+    const {data}=await sb.from('bt_garantiler').select('*,bt_isler(id,musteri_ad,musteri_tel,aciklama)').eq('id',garantiId).single();
+    if(data){
+      const bit=new Date(data.baslangic+'T12:00:00');bit.setMonth(bit.getMonth()+(parseInt(data.sure_ay)||0));
+      const kln=Math.floor((bit-bugun)/(1000*60*60*24));
+      gData={...data,_dur:kln<0?'bitti':kln<=30?'yaklasan':'aktif',_kln:kln,_bitStr:tStr(bit)};
+    }
+  }
+  if(!gData)return;
+  document.getElementById('uzatmaGarantiId').value=garantiId;
+  const ad=gData.bt_isler?.musteri_ad||'Müşteri';
+  document.getElementById('uzatmaGarantiBilgi').innerHTML=
+    '<b>'+ad+'</b> · '+gData.tur+
+    '<br><span style="color:var(--muted);font-size:12px">Bitiş: '+gData._bitStr+' · '+(gData._kln>0?gData._kln+' gün kaldı':Math.abs(gData._kln)+' gün geçti')+'</span>';
+  // Dinamik süre kartları oluştur
+  const grid=document.getElementById('uzatmaFiyatGrid');
+  grid.innerHTML=gAyarlar.sureler.map((s,i)=>
+    `<div class="uzatma-fiyat-kart${i===0?' secili':''}" onclick="uzatmaSecFiyat(${s},0,this)">
+      <div class="ufk-sure">${s} Ay</div>
+      <div class="ufk-fiyat" style="font-size:12px;color:var(--muted)">%${gAyarlar.uzatmaYuzde}</div>
+    </div>`
+  ).join('');
+  // İlk süreyi seç ve fiyat hesapla
+  const ilkSure=gAyarlar.sureler[0]||6;
+  document.getElementById('uzatmaSureAy').value=ilkSure;
+  uzatmaHesapGoster(ilkSure, gData);
+  openModal('garantiUzatmaModal');
+}
+
+async function garantiUzatmaKaydet(){
+  const gId=parseInt(document.getElementById('uzatmaGarantiId').value)||0;
+  const sure=parseInt(document.getElementById('uzatmaSureAy').value)||6;
+  const ucret=parseInt(document.getElementById('uzatmaUcret').value)||0;
+  const g=tumGarantiler.find(x=>x.id===gId);
+  if(!g){toast('Garanti bulunamadı','err');return}
+  const yeniBas=g._bitStr;
+  const yeniBitObj=new Date(yeniBas+'T12:00:00');
+  yeniBitObj.setMonth(yeniBitObj.getMonth()+sure);
+  const yeniBit=tStr(yeniBitObj);
+  const {error}=await sb.from('bt_garantiler').update({
+    uzatildi_mi:true,
+    uzatma_ucreti:ucret,
+    sure_ay:g.sure_ay+sure,
+    bitis_tarihi:yeniBit
+  }).eq('id',gId);
+  if(error){toast('❌ Hata: '+error.message,'err');return}
+  closeModal('garantiUzatmaModal');
+  toast('✅ Garanti uzatıldı! (+'+sure+' ay)');
+  loadGarantiler();
+  if(aktifIsId) isDetayAc(aktifIsId);
+}
+
+async function garantiKapat(garantiId){
+  if(!confirm('Bu garantiyi kapatmak istiyor musunuz?'))return;
+  const {error}=await sb.from('bt_garantiler').update({durum:'kapali'}).eq('id',garantiId);
+  if(error){toast('❌ Hata','err');return}
+  toast('🔒 Garanti kapatıldı');
+  loadGarantiler();
+  if(aktifIsId) isDetayAc(aktifIsId);
+}
+
+// ─── GARANTİ UYARI BARI (Ana Ekran Üstü) ───
+let _uyariKapatildi=false;
+function garantiUyariBarKapat(){
+  document.getElementById('garantiUyariBar').classList.remove('goster');
+  _uyariKapatildi=true;
+}
+
+async function garantiUyariBarGoster(){
+  if(_uyariKapatildi) return;
+  const {data}=await sb.from('bt_garantiler')
+    .select('*,bt_isler(id,musteri_ad,musteri_tel,aciklama)')
+    .order('baslangic',{ascending:false});
+  if(!(data||[]).length) return;
+  const yaklasanlar=(data||[]).filter(g=>{
+    const bit=new Date(g.baslangic+'T12:00:00');bit.setMonth(bit.getMonth()+(parseInt(g.sure_ay)||0));
+    const kln=Math.floor((bit-bugun)/(1000*60*60*24));
+    return kln>=0 && kln<=30;
+  }).map(g=>{
+    const bit=new Date(g.baslangic+'T12:00:00');bit.setMonth(bit.getMonth()+(parseInt(g.sure_ay)||0));
+    const kln=Math.floor((bit-bugun)/(1000*60*60*24));
+    return {...g,_kln:kln,_bitStr:tStr(bit),_dur:kln<=7?'kritik':'yaklasan'};
+  }).sort((a,b)=>a._kln-b._kln);
+  if(!yaklasanlar.length) return;
+  const el=document.getElementById('garantiUyariBarIcerik');
+  el.innerHTML=yaklasanlar.map(g=>{
+    const ad=g.bt_isler?.musteri_ad||'Müşteri';
+    const tel=g.bt_isler?.musteri_tel||'';
+    const kritik=g._dur==='kritik';
+    return `<div class="garanti-uyari-karti${kritik?' kritik':''}">
+      <div class="guk-ust">
+        <span class="guk-ad">${ad}</span>
+        <span class="guk-rozet${kritik?' kritik':''}">${kritik?'🔴 '+g._kln+' gün':'⚠️ '+g._kln+' gün'}</span>
+      </div>
+      <div class="guk-tur">${g.tur}</div>
+      <div class="guk-alt">Bitiş: ${g._bitStr}</div>
+      <div class="guk-butonlar">
+        <button class="guk-btn detay" onclick="isDetayAc(${g.is_id})">🔍 Detay</button>
+        ${tel?`<button class="guk-btn wa" onclick="garantiDetayWaHatirlatma('${tel}','${ad}','${g.tur}','${g._bitStr}',${g._kln})">📱 WA Yaz</button>`:''}
+        <button class="guk-btn uzat" onclick="garantiUzatmaAc(${g.id})">💼 Uzat Teklif</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('garantiUyariBar').classList.add('goster');
+}
+// ─── FOTOĞRAF ───
+async function fotoYukle(input){
+  const file=input.files[0];if(!file)return;
+  toast('⏳ Yükleniyor...');
+  const ext=file.name.split('.').pop();
+  const path=`isler/${aktifIsId}/${Date.now()}.${ext}`;
+  const {error}=await sb.storage.from('is-fotograflari').upload(path,file,{upsert:true});
+  if(error){toast('❌ Yükleme hatası','err');return}
+  const {data:u}=sb.storage.from('is-fotograflari').getPublicUrl(path);
+  const etiket=confirm('Önce mi Sonra mı?\nTamam = Önce  İptal = Sonra')?'oncesi':'sonrasi';
+  await sb.from('bt_fotolar').insert({is_id:aktifIsId,url:u.publicUrl,etiket,path});
+  toast('✅ Fotoğraf eklendi');
+  isDetayAc(aktifIsId);
+}
+function fotoBuyut(url){document.getElementById('fotoImg').src=url;openModal('fotoBuyukModal')}
+async function fotoSil(id,e){
+  e.stopPropagation();
+  if(!confirm('Fotoğrafı sil?'))return;
+  await sb.from('bt_fotolar').delete().eq('id',id);
+  toast('🗑 Silindi');isDetayAc(aktifIsId);
+}
+
+// ─── WHATSAPP ───
+// ─── WA TEKLİF FORMU ───
+async function waTeklifGonder(isId){
+  const is=isler.find(x=>x.id===isId);if(!is)return;
+  const tel=(is.musteri_tel||'').replace(/\D/g,'');
+  if(!tel){toast('Telefon yok!','err');return}
+  const no=tel.startsWith('90')?tel:'90'+tel.replace(/^0/,'');
+
+  let hizmetDetay='';
+  const modul=is.modul||'tamir';
+  const baslik={tamir:'TAMİR',dusakabin:'DUŞAKABIN',kornis:'KORNİŞ',sineklik:'SİNEKLİK',boya:'EV BOYAMA & BADANA',cambalkon:'CAM BALKON',pvc:'PVC DOĞRAMA',perde:'PERDE'}[modul]||'TAMİR';
+  const emoji={tamir:'🔧',dusakabin:'🚿',kornis:'🪟',sineklik:'🪲',boya:'🎨',cambalkon:'🏗️',pvc:'🪟',perde:'🪟'}[modul]||'🔧';
+
+  // Modüle özel detayları çek
+  if(modul==='dusakabin'){
+    const {data:dd}=await sb.from('bt_dusakabin').select('*').eq('is_id',isId).single();
+    if(dd){
+      hizmetDetay=`• Ürün: ${dd.urun_adi||'—'}`;
+      if(dd.olcu) hizmetDetay+=`\n• Ölçü: ${dd.olcu}`;
+      if(dd.cam_tipi) hizmetDetay+=`\n• Cam: ${dd.cam_tipi}`;
+      if(dd.profil_rengi) hizmetDetay+=`\n• Profil: ${dd.profil_rengi}`;
+      if(dd.ekstralar_json&&dd.ekstralar_json.length) hizmetDetay+=`\n\n🔧 Ek Hizmetler:\n`+dd.ekstralar_json.map(e=>`• ${e.label||e.ad||''} — ${fmt(e.fiyat||e.tutar||0)}`).join('\n');
+    }
+  } else if(modul==='kornis'){
+    const {data:kd}=await sb.from('bt_kornis').select('*').eq('is_id',isId).single();
+    if(kd){
+      hizmetDetay=`• ${kd.model_adi||'—'} — ${kd.toplam_metre||0}m`;
+      if(kd.rooms_json&&kd.rooms_json.length){
+        hizmetDetay+=`\n`+kd.rooms_json.map(r=>`• ${r.name||r.oda||'Oda'}: ${r.metre||0}m`).join('\n');
+      }
+      if(kd.ekler_json&&kd.ekler_json.length){
+        hizmetDetay+=`\n`+kd.ekler_json.map(e=>`• ${e.label||e.ad||''} — ${fmt(e.fiyat||e.tutar||0)}`).join('\n');
+      }
+    }
+  } else if(modul==='sineklik'){
+    const {data:sd}=await sb.from('bt_sineklik').select('*').eq('is_id',isId).single();
+    if(sd){
+      const urunler=sd.urunler_json||[];
+      const tamirler=sd.tamirler_json||[];
+      const ekler=sd.ekler_json||[];
+
+      // Ürünleri sade grupla: tip+alt bazında adet topla
+      // Örn: "17x25 Pencere — 3 adet", "Pileli Kapı — 2 adet"
+      if(urunler.length){
+        const grupMap={};
+        urunler.forEach(u=>{
+          const tip=u.tip==='1725'?'17x25':u.tip==='pileli'?'Pileli':'Platin';
+          const alt=u.alt==='pencere'?'Pencere Sinekliği':u.alt==='kapi'?'Kapı Sinekliği':u.alt==='tek'?'Tek Sürgü Sinekliği':'Çift Sürgü Sinekliği';
+          const key=tip+' '+alt;
+          grupMap[key]=(grupMap[key]||0)+(u.adet||1);
+        });
+        hizmetDetay+='🪲 Sineklik:\n';
+        Object.entries(grupMap).forEach(([tip,adet])=>{
+          hizmetDetay+=`• ${tip} — ${adet} adet\n`;
+        });
+      }
+
+      // Tamir — sadece tip adı, fiyat yok
+      if(tamirler.length){
+        hizmetDetay+=(hizmetDetay?'\n':'')+'🔩 Tül Değişimi:\n';
+        tamirler.forEach(t=>{
+          // "Pileli Tül Değişimi — Pencere" → "Pileli Pencere Tül Değişimi"
+          const lbl=(t.label||'Tamir')
+            .replace(' — Normal','').replace(' — Kedi Tüllü',' (Kedi Tüllü)')
+            .replace('17x25 Tül Değişimi — ','17x25 ')
+            .replace('Pileli Tül Değişimi — ','Pileli ')
+            .replace('Pencere','Pencere Tül Değişimi')
+            .replace('Kapı','Kapı Tül Değişimi');
+          hizmetDetay+=`• ${lbl}\n`;
+        });
+      }
+
+      // Ek hizmetler — sadece isim, fiyat yok
+      if(ekler.length){
+        hizmetDetay+=(hizmetDetay?'\n':'')+'🔧 Ek Hizmetler:\n';
+        ekler.forEach(e=>{
+          hizmetDetay+=`• ${e.label||e.ad||''}\n`;
+        });
+      }
+    }
+  } else if(modul==='boya'){
+    hizmetDetay=(is.aciklama||'Ev Boyama & Badana').split(',').map(s=>`• ${s.trim()}`).join('\n');
+  } else if(modul==='cambalkon'){
+    hizmetDetay=(is.aciklama||'Cam Balkon').split(',').map(s=>`• ${s.trim()}`).join('\n');
+  } else if(modul==='pvc'){
+    // "PVC — Pencere 158×136, Kapı 125×209 (PVC-...)" → her ürün alt satıra
+    const pvcAcik=is.aciklama||'PVC Doğrama';
+    const pvcOnce=pvcAcik.replace(/^PVC — /,'');
+    // Parantez içindeki sipariş nosunu çıkar
+    const pvcTemiz=pvcOnce.replace(/\s*\([^)]*\)\s*$/,'');
+    hizmetDetay=pvcTemiz.split(',').map(s=>`• ${s.trim()}`).join('\n');
+  } else {
+    // Tamir — virgülle ayrılmışsa alt satırlara böl
+    hizmetDetay=(is.aciklama||'Tamir hizmeti').split(',').map(s=>`• ${s.trim()}`).join('\n');
+  }
+
+  const tarihStr=bugun.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+  const msg=`📋 *BİGA TAMİR*
+*${baslik}*
+*TEKLİF FORMU*
+──────────────────
+
+👤 ${is.musteri_ad||'—'}
+📞 ${is.musteri_tel||'—'}
+${is.adres?`📍 ${is.adres}\n`:''}📅 ${tarihStr}
+
+${emoji} ${hizmetDetay||is.aciklama||'—'}
+
+──────────────────
+💰 *${fmt(is.iscilik)}*
+
+▪ KDV dahil değildir.
+▪ 15 gün geçerlidir.
+
+Biga Tamir
+bigatamir.com
+0541 345 00 17`;
+
+  window.open('https://wa.me/'+no+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+// ─── RANDEVUYA DÖNÜŞTÜR ───
+let _randevuIsId=null;
+
+function randevuyaDonustur(isId){
+  const is=isler.find(x=>x.id===isId);if(!is)return;
+  _randevuIsId=isId;
+  // Modal aç, bugünü veya mevcut tarihi göster
+  document.getElementById('randevuTarihInp').value=is.tarih||tStr(bugun);
+  closeModal('detayModal');
+  openModal('randevuModal');
+}
+
+async function randevuOnayla(){
+  const isId=_randevuIsId;if(!isId)return;
+  const yeniTarih=document.getElementById('randevuTarihInp').value;
+  if(!yeniTarih){alert('Lütfen bir tarih seçin');return;}
+  const is=isler.find(x=>x.id===isId);if(!is)return;
+
+  const r=await fetch(`${SURL}/rest/v1/bt_isler?id=eq.${isId}`,{
+    method:'PATCH',
+    headers:{'apikey':SKEY,'Authorization':'Bearer '+SKEY,'Content-Type':'application/json','Prefer':'return=representation'},
+    body:JSON.stringify({durum:'bekliyor',tarih:yeniTarih})
+  });
+  if(!r.ok){alert('Hata: '+(await r.text()));return;}
+  isler=isler.map(x=>x.id===isId?{...x,durum:'bekliyor',tarih:yeniTarih}:x);
+  closeModal('randevuModal');
+  takvimCiz();
+  renderIsler();
+  toast('📅 Randevu oluşturuldu!');
+
+  // WA randevu onayı gönder
+  const tel=(is.musteri_tel||'').replace(/\D/g,'');
+  if(tel){
+    const no=tel.startsWith('90')?tel:'90'+tel.replace(/^0/,'');
+    const tarihGoster=new Date(yeniTarih+'T12:00:00').toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
+    const msg=`✅ *Biga Tamir — Randevu Onayı*
+
+Sayın ${is.musteri_ad},
+
+Randevunuz oluşturulmuştur.
+
+📅 Tarih: ${tarihGoster}${is.saat?'\n⏰ Saat: '+is.saat:''}
+${is.adres?'📍 Adres: '+is.adres+'\n':''}💰 Tutar: ${fmt(is.iscilik)}
+
+Herhangi bir soru için arayabilirsiniz.
+Teşekkürler 🙏
+
+Biga Tamir
+0541 345 00 17`;
+    window.open('https://wa.me/'+no+'?text='+encodeURIComponent(msg),'_blank');
+  }
+}
+
+
+// ─── WA RANDEVU HATIRLATMASI ───
+function waRandevuHatirlatma(isId){
+  const is=isler.find(x=>x.id===isId);if(!is)return;
+  const tel=(is.musteri_tel||'').replace(/\D/g,'');
+  if(!tel){toast('Telefon yok!','err');return}
+  const no=tel.startsWith('90')?tel:'90'+tel.replace(/^0/,'');
+  const emoji={tamir:'🔧',dusakabin:'🚿',kornis:'🪟',sineklik:'🪲'}[is.modul||'tamir']||'🔧';
+  const tarihGoster=is.tarih?new Date(is.tarih+'T12:00:00').toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'}):'';
+  const msg=emoji+' *Biga Tamir — Randevu Hatırlatması*\n\nSayın '+is.musteri_ad+',\n\n'
+    +(is.aciklama||'Randevunuz')+(tarihGoster?' için yarın görüşmek üzere:':'hakkında bilgi:')+'\n\n'
+    +(tarihGoster?'📅 Tarih: '+tarihGoster+'\n':'')
+    +(is.saat?'⏰ Saat: '+is.saat+'\n':'')
+    +(is.adres?'📍 Adres: '+is.adres+'\n':'')
+    +'💰 Tutar: '+fmt(is.iscilik)+'\n\nHerhangi bir sorunuz olursa arayabilirsiniz.\nTeşekkürler 🙏\n\nBiga Tamir\n0541 345 00 17';
+  window.open('https://wa.me/'+no+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+function waGonder(isId){
+  const is=isler.find(x=>x.id===isId);if(!is)return;
+  const tel=(is.musteri_tel||'').replace(/\D/g,'');
+  if(!tel){toast('Telefon yok!','err');return}
+  const kalan=Math.max(0,(parseFloat(is.iscilik)||0)-(parseFloat(is.odened||is.odenen)||0));
+  const msg='🔧 *Biga Tamir*\n\nSayın '+is.musteri_ad+',\n\n'+(is.aciklama||'İşiniz')+' hk. bilgi:\n💰 Toplam: '+fmt(is.iscilik)+'\n✅ Ödenen: '+fmt(is.odened||is.odenen)+(kalan>0?'\n⏳ Kalan: '+fmt(kalan):'\n✅ Tüm Ödeme Alındı')+'\n\nTeşekkürler 🙏';
+  const no=tel.startsWith('90')?tel:'90'+tel.replace(/^0/,'');
+  window.open('https://wa.me/'+no+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+// ─── WA TAMAMLANDI + YORUM İSTEĞİ ───
+function waYorumIste(isId){
+  const is=isler.find(x=>x.id===isId);if(!is)return;
+  const tel=(is.musteri_tel||'').replace(/\D/g,'');
+  if(!tel){toast('Telefon yok!','err');return}
+  const no=tel.startsWith('90')?tel:'90'+tel.replace(/^0/,'');
+  const emoji={tamir:'🔧',dusakabin:'🚿',kornis:'🪟',sineklik:'🪲'}[is.modul||'tamir']||'🔧';
+  const msg=emoji+' *Biga Tamir — İş Tamamlandı*\n\nSayın '+is.musteri_ad+',\n\n'+(is.aciklama||'İşiniz')+' başarıyla tamamlanmıştır. 🎉\n\nMemnuniyetiniz bizim için çok önemli. Hizmetimizi değerlendirirseniz seviniriz 🙏\n\n⭐ Google Yorum Bırakmak İçin:\nhttps://search.google.com/local/writereview?placeid=ChIJGc1S5ZezthQRzI7FZjVN_cU\n\nTeşekkürler!\nBiga Tamir\n0541 345 00 17';
+  window.open('https://wa.me/'+no+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+// ─── INIT ───
+document.getElementById('tarihBadge').textContent=bugun.toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'long'});
+window.addEventListener('load',async()=>{
+  await loadGarantiAyarlar();
+  await hepsiniYukle();
+  takvimCiz();
+  setTimeout(garantiUyariBarGoster, 1200);
+  // Modüllerden gelen ?is_id= parametresini işle
+  const params=new URLSearchParams(window.location.search);
+  const isIdParam=parseInt(params.get('is_id'))||0;
+  if(isIdParam){
+    // İş listesinde varsa direkt detay aç
+    const mevcut=isler.find(x=>x.id===isIdParam);
+    if(mevcut){
+      isDetayAc(isIdParam);
+    } else {
+      // Yoksa DB'den çek (modülden yeni eklendi)
+      const {data}=await sb.from('bt_isler').select('*').eq('id',isIdParam).single();
+      if(data){isler.unshift(data);isDetayAc(isIdParam);}
+    }
+    // URL'yi temizle (geri tuşu sorun çıkarmasın)
+    window.history.replaceState({},'',window.location.pathname);
+  }
+});
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>

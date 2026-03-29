@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Biga Tamir">
+<meta name="theme-color" content="#0d1526">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Biga Tamir — Ana Menü</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0d1526;
+  --bg2:#101b31;
+  --card:#121d33;
+  --card2:#16233b;
+  --text:#eef2ff;
+  --muted:#c6cfdd;
+  --line:rgba(255,255,255,.065);
+  --gold:rgba(216,181,98,.65);
+  --goldSoft:rgba(216,181,98,.18);
+  --blueGlow:rgba(59,130,246,.18);
+  --shadow:0 14px 34px rgba(0,0,0,.34);
+}
+body{
+  font-family:'Outfit',system-ui,sans-serif;
+  min-height:100vh;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(59,130,246,.12), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(99,102,241,.10), transparent 26%),
+    linear-gradient(180deg,#09111f 0%, #0d1526 35%, #0f1830 100%);
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent 18%,transparent 82%,rgba(255,255,255,.015));}
+.app{max-width:520px;margin:0 auto;padding:18px 14px 34px;position:relative;z-index:1}
+.header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.logo-box{width:96px;height:96px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.logo-box img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18));background:transparent}
+.brand{padding-top:8px;min-width:0}
+.brand h1{font-size:clamp(36px,8vw,56px);line-height:.95;font-weight:900;letter-spacing:-1.5px;color:#f4e8b6;text-shadow:0 2px 0 rgba(0,0,0,.10)}
+.brand p{margin-top:10px;font-size:clamp(15px,3.2vw,19px);color:var(--muted);font-weight:500;letter-spacing:.1px}
+.hero{display:block;text-decoration:none;color:inherit;background:linear-gradient(180deg,rgba(255,255,255,.026),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.03);padding:0;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;left:20px;right:20px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.88;z-index:2}
+.hero::before{top:0}.hero::after{bottom:0}
+.hero::selection{background:transparent}
+.hero-inner{display:flex;flex-direction:column}
+.hero-visual{width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-visual img{width:100%;height:auto;display:block;border-radius:28px}
+.hero-title{display:none}
+.modules{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mod{background:linear-gradient(180deg,rgba(255,255,255,.024),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:24px;padding:16px 10px 14px;text-decoration:none;color:inherit;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-shadow:0 10px 26px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.02);transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;position:relative;overflow:hidden}
+.mod::after{content:"";position:absolute;bottom:0;left:16px;right:16px;height:2px;background:linear-gradient(90deg,transparent,var(--goldSoft),transparent)}
+.mod:hover{border-color:rgba(216,181,98,.18)}
+.mod:active{transform:scale(.985);border-color:rgba(216,181,98,.28);box-shadow:0 12px 26px rgba(0,0,0,.30)}
+.mod-visual{width:100%;height:112px;display:flex;align-items:center;justify-content:center}
+.mod-visual img{max-width:92%;max-height:110px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.22))}
+.mod-label{font-size:17px;font-weight:800;color:#f3f5f8;text-align:center;letter-spacing:-.2px;line-height:1.1;margin-top:6px}
+@media (max-width:430px){
+  .app{padding:16px 12px 28px}
+  .header{gap:12px}
+  .logo-box{width:84px;height:84px}
+  .hero{border-radius:28px}
+  .modules{gap:10px}
+  .mod{min-height:160px;padding:12px 8px 12px;border-radius:20px}
+  .mod-visual{height:90px}
+  .mod-visual img{max-height:88px}
+  .mod-label{font-size:14px}
+}
+</style>
+<!-- Sayfa geçişlerini hızlandırmak için arka planda prefetch -->
+<link rel="prefetch" href="is-takip.html">
+<link rel="prefetch" href="dusakabin.html">
+<link rel="prefetch" href="sineklik.html">
+<link rel="prefetch" href="kornish.html">
+<link rel="prefetch" href="stok-takip.html">
+<link rel="prefetch" href="gelir-gider.html">
+<link rel="prefetch" href="musteri.html">
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="logo-box"><img src="logo-rozet-clean.png" alt="Biga Tamir Usta Logo"></div>
+    <div class="brand">
+      <h1>Biga Tamir</h1>
+      <p>Ev Tamir Hizmetleri</p>
+    </div>
+  </header>
+
+  <a class="hero" href="is-takip.html" aria-label="Tamir Defteri">
+    <div class="hero-inner">
+      <div class="hero-visual"><img src="tamir-defteri-hero.png" alt="Tamir Defteri"></div>
+      
+    </div>
+  </a>
+
+  <section class="modules" aria-label="Ana Modüller">
+    <a class="mod" href="dusakabin.html"><div class="mod-visual"><img src="dusakabin.png" alt="Duşakabin"></div><div class="mod-label">Duşakabin</div></a>
+    <a class="mod" href="sineklik.html"><div class="mod-visual"><img src="sineklik.png" alt="Sineklik"></div><div class="mod-label">Sineklik</div></a>
+    <a class="mod" href="kornish.html"><div class="mod-visual"><img src="kornis.png" alt="Korniş"></div><div class="mod-label">Korniş</div></a>
+    <a class="mod" href="theo.html"><div class="mod-visual"><img src="theo.png" alt="THEO"></div><div class="mod-label">THEO</div><div style="font-size:9px;color:rgba(245,196,0,.6);font-weight:700;letter-spacing:.5px;margin-top:-2px">CAM · PVC · BOYA</div></a>
+    <a class="mod" href="perde.html"><div class="mod-visual" style="background:rgba(240,136,62,.07);border-radius:14px;padding:8px"><img src="biga-perde-logo.png" alt="Biga Perde" style="max-height:96px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))"></div><div class="mod-label" style="color:#f0883e">Biga Perde</div></a>
+    <a class="mod" href="stok-takip.html"><div class="mod-visual"><img src="depo.png" alt="Depo"></div><div class="mod-label">Depo</div></a>
+    <a class="mod" href="finans.html"><div class="mod-visual"><img src="finans.png" alt="Finans"></div><div class="mod-label">Finans</div></a>
+  </section>
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+      if (reg.update) reg.update().catch(() => {});
+    } catch (err) {
+      console.warn('Service worker kaydı başarısız:', err);
+    }
+  });
+}
+</script>
+</body>
+</html>
